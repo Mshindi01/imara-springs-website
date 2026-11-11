@@ -1,0 +1,24 @@
+{
+  "leadPastors": [
+    {
+      "id": "pst-aluma",
+      "name": "Pst Aluma",
+      "role": "Lead Pastor",
+      "spouse": "[CONFIRM]",
+      "bio": "[CONFIRM: detailed bio]",
+      "photo": null,
+      "approved": false
+    },
+    {
+      "id": "pst-muthengi",
+      "name": "Pst Muthengi",
+      "role": "Lead Pastor",
+      "spouse": "[CONFIRM]",
+      "bio": "[CONFIRM: detailed bio]",
+      "photo": null,
+      "approved": false
+    }
+  ],
+  "pastorate": [],
+  "elders": []
+}

@@ -1,0 +1,81 @@
+{
+  "name": "Imara Springs Life Chapel",
+  "shortName": "Imara Springs",
+  "wordmark": "ImaraSprings",
+  "tagline": "Fervent · Faithful · Fearless",
+  "taglineWords": ["Fervent", "Faithful", "Fearless"],
+  "description": "Imara Springs Life Chapel is one church family with many homes: ImaraLIFE, SyokimauLIFE, EmbakasiLIFE and NarokLIFE.",
+  "lang": "en-KE",
+  "url": "",
+  "basePath": "",
+  "customDomain": null,
+  "allowIndexing": false,
+  "connectCardUrl": "https://imarasprings.churchtrac.com/card/45",
+  "leadPastors": ["Pst Aluma", "Pst Muthengi"],
+  "cta": {
+    "primary": { "label": "Get Connected", "href": "/im-new/" },
+    "give": { "label": "Give", "href": "/give/" },
+    "newHere": { "text": "New here? We'd love to meet you.", "label": "Start here", "href": "/im-new/" }
+  },
+  "nav": [
+    { "label": "Locations", "href": "/locations/", "menu": "locations" },
+    { "label": "Our Pillars", "href": "/pillars/", "menu": "pillars" },
+    { "label": "Ministries", "href": "/ministries/" },
+    { "label": "Watch", "href": "/watch/" },
+    { "label": "Events", "href": "/events/" },
+    {
+      "label": "About",
+      "href": "/about/",
+      "children": [
+        { "label": "History", "href": "/about/#history" },
+        { "label": "Vision & Mission", "href": "/about/#vision" },
+        { "label": "Our People", "href": "/about/our-people/" },
+        { "label": "Resources", "href": "/about/resources/" },
+        { "label": "Stories & Socials", "href": "/stories/" }
+      ]
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": "Visit",
+        "links": [
+          { "label": "Locations", "href": "/locations/" },
+          { "label": "Service times", "href": "/locations/" },
+          { "label": "Watch a sermon", "href": "/watch/" }
+        ]
+      },
+      {
+        "title": "About",
+        "links": [
+          { "label": "History", "href": "/about/#history" },
+          { "label": "Vision & Mission", "href": "/about/#vision" },
+          { "label": "Our People", "href": "/about/our-people/" },
+          { "label": "Stories & Socials", "href": "/stories/" }
+        ]
+      },
+      {
+        "title": "Get involved",
+        "links": [
+          { "label": "Our Pillars", "href": "/pillars/" },
+          { "label": "Ministries", "href": "/ministries/" },
+          { "label": "Events", "href": "/events/" },
+          { "label": "Give", "href": "/give/" }
+        ]
+      },
+      {
+        "title": "Resources & policies",
+        "links": [
+          { "label": "Resources", "href": "/about/resources/" },
+          { "label": "Privacy & data protection", "href": "/privacy/" }
+        ]
+      }
+    ],
+    "legal": [{ "label": "Privacy & data protection", "href": "/privacy/" }]
+  },
+  "social": [
+    { "platform": "youtube", "label": "YouTube", "url": "[CONFIRM: church-wide YouTube channel, if any]" },
+    { "platform": "instagram", "label": "Instagram", "url": "[CONFIRM: Instagram handle]" },
+    { "platform": "facebook", "label": "Facebook", "url": "[CONFIRM: Facebook page]" }
+  ]
+}

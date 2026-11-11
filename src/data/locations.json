@@ -1,0 +1,78 @@
+{
+  "intro": {
+    "title": "One church. Many homes.",
+    "lead": "[Draft] Four branches, one family. Find the home nearest you."
+  },
+  "branches": [
+    {
+      "slug": "imara",
+      "name": "ImaraLIFE",
+      "area": "[CONFIRM: area / neighbourhood]",
+      "welcome": "[CONFIRM: short welcome from the location pastors]",
+      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
+      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "pastors": [],
+      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
+      "give": { "writeup": "[CONFIRM]" },
+      "dreamTeam": [],
+      "image": "images/placeholders/location-imara.svg"
+    },
+    {
+      "slug": "syokimau",
+      "name": "SyokimauLIFE",
+      "area": "Syokimau",
+      "welcome": "[CONFIRM: short welcome from the location pastors]",
+      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
+      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "pastors": [],
+      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
+      "give": { "writeup": "[CONFIRM]" },
+      "dreamTeam": [],
+      "image": "images/placeholders/location-syokimau.svg"
+    },
+    {
+      "slug": "embakasi",
+      "name": "EmbakasiLIFE",
+      "area": "Embakasi",
+      "welcome": "[CONFIRM: short welcome from the location pastors]",
+      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
+      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "pastors": [],
+      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
+      "give": { "writeup": "[CONFIRM]" },
+      "dreamTeam": [],
+      "image": "images/placeholders/location-embakasi.svg"
+    },
+    {
+      "slug": "narok",
+      "name": "NarokLIFE",
+      "area": "Narok",
+      "welcome": "[CONFIRM: short welcome from the location pastors]",
+      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
+      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "pastors": [],
+      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
+      "give": { "writeup": "[CONFIRM]" },
+      "dreamTeam": [],
+      "image": "images/placeholders/location-narok.svg"
+    }
+  ],
+  "family": [
+    {
+      "slug": "kisima",
+      "name": "Kisima Christian School",
+      "url": "https://www.kisimalife.co.ke/",
+      "external": true,
+      "style": "green",
+      "blurb": "[CONFIRM: one-line description of Kisima Christian School]"
+    },
+    {
+      "slug": "compassion",
+      "name": "Compassion Ministries",
+      "url": "[CONFIRM: Compassion Ministries website]",
+      "external": true,
+      "style": "blue",
+      "blurb": "[CONFIRM: one-line description of Compassion Ministries]"
+    }
+  ]
+}

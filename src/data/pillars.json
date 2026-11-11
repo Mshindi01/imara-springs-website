@@ -1,0 +1,61 @@
+{
+  "intro": {
+    "title": "Four steps. One journey.",
+    "lead": "[Draft] Connect. Follow. Belong. Grow. Wherever you are on the journey, there's a next step for you."
+  },
+  "orderConfirmed": false,
+  "pillars": [
+    {
+      "slug": "connect",
+      "name": "Connect",
+      "color": "accent",
+      "position": "n",
+      "icon": "users",
+      "tagline": "[Draft] Find your people.",
+      "summary": "[Draft] It starts with hello. Come on a Sunday, meet the people around you and let us get to know you.",
+      "body": "[CONFIRM: the pastors' write-up for Connect]",
+      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "ways": [],
+      "photos": []
+    },
+    {
+      "slug": "follow",
+      "name": "Follow",
+      "color": "blue",
+      "position": "e",
+      "icon": "compass",
+      "tagline": "[Draft] Walk with Jesus every day.",
+      "summary": "[Draft] Following Jesus is a daily walk. Take your next step of faith, whether that's your first prayer or baptism.",
+      "body": "[CONFIRM: the pastors' write-up for Follow]",
+      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "ways": [],
+      "photos": []
+    },
+    {
+      "slug": "belong",
+      "name": "Belong",
+      "color": "sky",
+      "position": "s",
+      "icon": "heart",
+      "tagline": "[Draft] There's a place for you here.",
+      "summary": "[Draft] Church is a family, not an event. Find a group where people know your name and walk with you.",
+      "body": "[CONFIRM: the pastors' write-up for Belong]",
+      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "ways": [],
+      "photos": []
+    },
+    {
+      "slug": "grow",
+      "name": "Grow",
+      "color": "teal",
+      "position": "w",
+      "icon": "sprout",
+      "tagline": "[Draft] Become who God made you to be.",
+      "summary": "[Draft] Grow in your faith and use your gifts to serve others, at church and beyond.",
+      "body": "[CONFIRM: the pastors' write-up for Grow]",
+      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "ways": [],
+      "photos": []
+    }
+  ]
+}

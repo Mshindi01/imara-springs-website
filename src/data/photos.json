@@ -1,0 +1,15 @@
+{
+  "photos": [],
+  "placeholders": [
+    { "id": "hero", "label": "Sunday worship", "width": 1600, "height": 900, "tone": "deep" },
+    { "id": "church-family", "label": "The church family on a Sunday", "width": 1200, "height": 800, "tone": "blue" },
+    { "id": "welcome", "label": "Welcome team", "width": 1200, "height": 800, "tone": "accent" },
+    { "id": "kids", "label": "Kids church", "width": 1200, "height": 800, "tone": "sky" },
+    { "id": "small-group", "label": "Small groups", "width": 1200, "height": 800, "tone": "teal" },
+    { "id": "location-imara", "label": "ImaraLIFE", "width": 1200, "height": 800, "tone": "deep" },
+    { "id": "location-syokimau", "label": "SyokimauLIFE", "width": 1200, "height": 800, "tone": "blue" },
+    { "id": "location-embakasi", "label": "EmbakasiLIFE", "width": 1200, "height": 800, "tone": "teal" },
+    { "id": "location-narok", "label": "NarokLIFE", "width": 1200, "height": 800, "tone": "accent" },
+    { "id": "person", "label": "Photo coming soon", "width": 600, "height": 600, "tone": "mist" }
+  ]
+}

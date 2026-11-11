@@ -1,0 +1,20 @@
+{
+  "hero": { "title": "Generosity changes everything." },
+  "why": {
+    "body": "[CONFIRM: the pastors' write-up on why we give]",
+    "verse": { "reference": "2 Corinthians 9:7", "text": "[CONFIRM: in the church's preferred translation]" }
+  },
+  "destinations": [
+    { "id": "branches", "title": "Branches", "body": "[CONFIRM]" },
+    { "id": "kisima", "title": "Kisima", "body": "[CONFIRM]" },
+    { "id": "compassion", "title": "Compassion", "body": "[CONFIRM]" },
+    { "id": "missions", "title": "Missions & growth", "body": "[CONFIRM]" }
+  ],
+  "financePolicyResource": "finance-policy",
+  "faq": [
+    { "question": "What's the difference between a tithe and an offering?", "answer": "[CONFIRM]" },
+    { "question": "Can I give to a specific branch or ministry?", "answer": "[CONFIRM]" },
+    { "question": "How is the money reported?", "answer": "[CONFIRM]" }
+  ],
+  "providers": []
+}

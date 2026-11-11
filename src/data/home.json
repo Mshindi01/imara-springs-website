@@ -1,0 +1,32 @@
+{
+  "comingSoon": {
+    "eyebrow": "Imara Springs Life Chapel",
+    "title": "New website coming soon",
+    "lead": "[Draft] We're building a new home online for our whole church family, every branch in one place."
+  },
+  "hero": {
+    "eyebrow": "Imara Springs Life Chapel · One church, many homes",
+    "title": "[Draft] Find your place in God's family.",
+    "buttons": [
+      { "label": "Get Connected", "href": "/im-new/", "variant": "primary" },
+      { "label": "Find a location", "href": "/locations/", "variant": "outline" }
+    ]
+  },
+  "waysIn": [
+    { "title": "I'm new here", "href": "/im-new/", "icon": "sparkles" },
+    { "title": "Find a location", "href": "/locations/", "icon": "map-pin" },
+    { "title": "Watch a sermon", "href": "/watch/", "icon": "play" },
+    { "title": "Give", "href": "/give/", "icon": "hand-heart", "style": "deep" }
+  ],
+  "sections": {
+    "sunday": { "title": "Join us this Sunday", "linkLabel": "Directions & details" },
+    "pillars": { "title": "Connect. Follow. Belong. Grow.", "linkLabel": "Take your next step" },
+    "happening": { "title": "What's happening", "linkLabel": "Full calendar" },
+    "missedSunday": { "title": "Missed Sunday?", "lead": "Every branch shares its own messages." },
+    "ministries": { "title": "Our ministries" },
+    "locations": { "title": "One church. Many homes." },
+    "stories": { "title": "Stories of changed lives" },
+    "newsletter": { "title": "Stay in the loop" },
+    "bigCta": { "title": "Your next step starts with hello.", "label": "Get Connected", "href": "/im-new/" }
+  }
+}

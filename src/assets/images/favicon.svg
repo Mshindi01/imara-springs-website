@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Placeholder favicon in the brand colours. Replace with the official logo mark (Part B, brand-assets). -->
+  <rect width="64" height="64" rx="14" fill="#0E2A4F"/>
+  <path d="M34 14c9 6 15 13 15 22a15 15 0 0 1-30 0c0-4 1.5-7.5 4-10.5" fill="none" stroke="#4FB3E8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 22c3-5 8-7 13-6-2 4-6 7-13 6z" fill="#7AC943"/>
+</svg>

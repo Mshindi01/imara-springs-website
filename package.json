@@ -1,0 +1,19 @@
+{
+  "name": "imara-springs-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Imara Springs Life Chapel website: static build (Part A), deployed to Netlify.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/serve.mjs --watch",
+    "check": "node tools/check.mjs",
+    "icons": "node tools/build-icons.mjs"
+  },
+  "devDependencies": {
+    "lucide-static": "1.58.0"
+  }
+}

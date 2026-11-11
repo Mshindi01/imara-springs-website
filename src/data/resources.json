@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "id": "constitution", "title": "Our Constitution", "type": "PDF", "file": null, "summary": "[CONFIRM]" },
+    { "id": "finance-policy", "title": "Our Finance Policy", "type": "PDF", "file": null, "summary": "[CONFIRM]" },
+    { "id": "data-protection-policy", "title": "Data Protection Policy", "type": "PDF", "file": null, "summary": "[CONFIRM]" },
+    { "id": "statement-of-faith", "title": "Statement of Faith", "type": "PDF", "file": null, "summary": "[CONFIRM]" }
+  ]
+}

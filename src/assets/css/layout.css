@@ -1,0 +1,74 @@
+/* Layout primitives. One idea per section; plenty of white. */
+
+@layer layout {
+  .container {
+    width: min(100% - 2 * var(--gutter), var(--container));
+    margin-inline: auto;
+  }
+
+  .container--narrow {
+    width: min(100% - 2 * var(--gutter), 760px);
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--section-pad);
+  }
+
+  .section--mist {
+    background: var(--mist);
+  }
+
+  .section--deep {
+    background: var(--deep);
+    color: var(--on-deep);
+  }
+
+  .section--deep :is(h1, h2, h3, h4) {
+    color: var(--white);
+  }
+
+  /* Vertical rhythm: .stack > * + * gets a top margin. */
+  .stack > * + * {
+    margin-block-start: var(--stack-space, var(--space-4));
+  }
+
+  .stack--lg {
+    --stack-space: var(--space-6);
+  }
+
+  /* Wrapping row of items. */
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cluster-gap, var(--space-4));
+  }
+
+  /* Willow split: headline on one side, text + one button on the other. */
+  .split {
+    display: grid;
+    gap: clamp(var(--space-5), 4vw, var(--space-8));
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Responsive card grid. */
+  .grid {
+    display: grid;
+    gap: var(--grid-gap, var(--space-5));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 240px)), 1fr));
+  }
+
+  .site-footer {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+}

@@ -1,0 +1,14 @@
+/*
+ * The stylesheet bundle. tools/build.mjs inlines these @imports (in order) into
+ * dist/assets/css/site.css. theme.css (the theme of the year) is generated from
+ * src/data/theme.json and linked separately, after site.css.
+ */
+
+@layer reset, base, layout, components, sections, pages, utilities;
+
+@import "fonts.css";
+@import "tokens.css";
+@import "motion.css";
+@import "base.css";
+@import "layout.css";
+@import "pages/coming-soon.css";

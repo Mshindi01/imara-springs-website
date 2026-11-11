@@ -1,0 +1,225 @@
+// @ts-check
+/**
+ * JSDoc types for src/data/*.json, the build context and page modules.
+ * Nothing is exported at runtime. Import types with:
+ *   /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext *\/
+ *
+ * Conventions in the data files:
+ *  - Unknown facts are the string "[CONFIRM]" or "[CONFIRM: what we need]".
+ *  - Draft copy we wrote (not yet approved) starts with "[Draft] ".
+ *  - Unknown lists are empty arrays; sections hide themselves when a list is empty.
+ *  - Colours are token names ("accent", "blue", "sky", "teal"), never hex.
+ */
+
+/** @typedef {{ label: string, href: string }} Link */
+/** @typedef {Link & { menu?: 'locations' | 'pillars', children?: Link[] }} NavItem */
+
+/**
+ * @typedef {object} Site
+ * @property {string} name
+ * @property {string} shortName
+ * @property {string} wordmark
+ * @property {string} tagline
+ * @property {string[]} taglineWords
+ * @property {string} description
+ * @property {string} lang
+ * @property {string} url              Production URL. Netlify's URL env var overrides it at build time.
+ * @property {string} basePath         "" at a domain root, "/sub" under a sub-path.
+ * @property {string | null} customDomain
+ * @property {boolean} allowIndexing   false while the site is a draft: noindex everywhere.
+ * @property {string} connectCardUrl   ChurchTrac connect card (used only on /im-new/).
+ * @property {string[]} leadPastors
+ * @property {{ primary: Link, give: Link, newHere: Link & { text: string } }} cta
+ * @property {NavItem[]} nav
+ * @property {{ columns: { title: string, links: Link[] }[], legal: Link[] }} footer
+ * @property {{ platform: string, label: string, url: string }[]} social
+ */
+
+/**
+ * @typedef {object} Theme  The theme of the year.
+ * @property {number} year
+ * @property {string} name
+ * @property {string} accent  hex
+ * @property {string} deep    hex
+ * @property {string} sky     hex
+ * @property {string} heroImage  path inside assets/
+ * @property {string} tagline
+ */
+
+/**
+ * @typedef {object} Pillar
+ * @property {string} slug
+ * @property {string} name
+ * @property {'accent' | 'blue' | 'sky' | 'teal'} color
+ * @property {'n' | 'e' | 's' | 'w'} position
+ * @property {string} icon
+ * @property {string} tagline
+ * @property {string} summary
+ * @property {string} body
+ * @property {{ reference: string, text: string }} scripture
+ * @property {{ title: string, body: string, href?: string }[]} ways
+ * @property {string[]} photos  ids from photos.json
+ */
+
+/**
+ * @typedef {object} Person
+ * @property {string} id
+ * @property {string} name
+ * @property {string} role
+ * @property {string} [spouse]
+ * @property {string} [bio]
+ * @property {string | null} [photo]
+ * @property {boolean} [executive]
+ * @property {boolean} approved  Only approved people (photo + bio) are published.
+ */
+
+/**
+ * @typedef {object} Branch
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} area
+ * @property {string} welcome
+ * @property {{ day: string, time: string, name: string }[]} services
+ * @property {{ name: string, address: string, directionsUrl: string, mapQuery: string }} venue
+ * @property {Person[]} pastors
+ * @property {{ channelUrl: string, latest: { id: string, title: string, date: string }[] }} youtube
+ * @property {{ writeup: string }} give
+ * @property {Person[]} dreamTeam  The section hides when this is empty.
+ * @property {string} image
+ */
+
+/**
+ * @typedef {object} FamilyEntry  Kisima / Compassion (their own websites).
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} url
+ * @property {boolean} external
+ * @property {'green' | 'blue'} style
+ * @property {string} blurb
+ */
+
+/**
+ * @typedef {object} Ministry
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} summary
+ * @property {string} forWho
+ * @property {string} meets
+ * @property {string} [image]
+ */
+
+/**
+ * @typedef {object} Announcement
+ * @property {string} id
+ * @property {boolean} [sample]  true for Part A sample data
+ * @property {boolean} featured
+ * @property {string} title
+ * @property {string} summary
+ * @property {string} date  YYYY-MM-DD
+ * @property {string} branch  branch slug or "all"
+ * @property {string | null} ministry
+ * @property {string | null} link
+ */
+
+/**
+ * @typedef {object} ChurchEvent
+ * @property {string} id
+ * @property {boolean} [sample]
+ * @property {string} title
+ * @property {string} summary
+ * @property {string} start  ISO date-time
+ * @property {string} [end]
+ * @property {string} branch
+ * @property {string | null} ministry
+ * @property {string} [venue]
+ */
+
+/**
+ * @typedef {object} Resource
+ * @property {string} id
+ * @property {string} title
+ * @property {string} type
+ * @property {string | null} file  path inside assets/docs/
+ * @property {string} summary
+ */
+
+/**
+ * @typedef {object} Story
+ * @property {string} slug
+ * @property {string} title
+ * @property {string} summary
+ * @property {string} body
+ * @property {string} [photo]
+ * @property {boolean} approved
+ */
+
+/**
+ * @typedef {object} Photo  A real photo. Children only with consent, never named.
+ * @property {string} id
+ * @property {string} file  path inside assets/images/
+ * @property {string} alt
+ * @property {boolean} children
+ * @property {boolean} consent
+ * @property {string} [credit]
+ */
+
+/**
+ * @typedef {object} Placeholder  A branded SVG generated by the build.
+ * @property {string} id
+ * @property {string} label
+ * @property {number} width
+ * @property {number} height
+ * @property {'deep' | 'blue' | 'accent' | 'sky' | 'teal' | 'mist'} tone
+ */
+
+/**
+ * @typedef {object} SiteData
+ * @property {Site} site
+ * @property {Theme} theme
+ * @property {any} home
+ * @property {{ intro: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
+ * @property {{ intro: any, branches: Branch[], family: FamilyEntry[] }} locations
+ * @property {{ intro: any, ministries: Ministry[] }} ministries
+ * @property {{ events: ChurchEvent[] }} events
+ * @property {{ announcements: Announcement[] }} announcements
+ * @property {{ leadPastors: Person[], pastorate: Person[], elders: Person[] }} people
+ * @property {{ resources: Resource[] }} resources
+ * @property {{ intro: any, stories: Story[] }} stories
+ * @property {any} give
+ * @property {{ photos: Photo[], placeholders: Placeholder[] }} photos
+ */
+
+/**
+ * @typedef {object} PageMeta
+ * @property {string} title        Page title (the site name is appended).
+ * @property {string} description  Meta description (50–160 characters).
+ * @property {string[]} [modules]  JS modules this page needs (see main.js).
+ * @property {string} [bodyClass]
+ * @property {boolean} [noindex]
+ * @property {boolean} [fullTitle] Use `title` as-is (don't append the site name).
+ */
+
+/**
+ * @typedef {object} BuildContext
+ * @property {Site} site
+ * @property {Theme} theme
+ * @property {SiteData} data
+ * @property {Record<string, string>} tokens  Custom properties from tokens.css (+ theme overrides).
+ * @property {string} route  The page's path, e.g. "/about/".
+ * @property {boolean} dev
+ */
+
+/**
+ * @typedef {object} PageModule
+ * @property {PageMeta} meta
+ * @property {(ctx: BuildContext) => import('./html.mjs').SafeHtml} render
+ */
+
+/**
+ * @typedef {object} GeneratedPage  Returned by src/templates/*.mjs routes().
+ * @property {string} route
+ * @property {PageMeta} meta
+ * @property {(ctx: BuildContext) => import('./html.mjs').SafeHtml} render
+ */
+
+export {};

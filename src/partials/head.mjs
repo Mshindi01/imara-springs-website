@@ -1,0 +1,45 @@
+// @ts-check
+import { html } from '../lib/html.mjs';
+import { asset, absoluteUrl } from '../lib/url.mjs';
+
+/** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
+/** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
+
+/** The two fonts preloaded on every page (DESIGN_SYSTEM §2). */
+const PRELOAD_FONTS = ['fonts/source-serif-4-roman.woff2', 'fonts/montserrat.woff2'];
+
+/**
+ * Everything inside <head>.
+ * @param {{ ctx: BuildContext, meta: PageMeta, is404?: boolean }} props
+ */
+export function head({ ctx, meta, is404 = false }) {
+  const { site, theme } = ctx;
+  const title = meta.fullTitle ? meta.title : `${meta.title} · ${site.name}`;
+  const noindex = !site.allowIndexing || meta.noindex || is404;
+  const canonical = is404 ? null : absoluteUrl(ctx.route);
+
+  return html`
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${title}</title>
+    <meta name="description" content="${meta.description}">
+    ${noindex ? html`<meta name="robots" content="noindex, nofollow">` : ''}
+    ${canonical ? html`<link rel="canonical" href="${canonical}">` : ''}
+    <meta name="theme-color" content="${theme.deep}">
+    <meta name="color-scheme" content="light">
+    <meta property="og:site_name" content="${site.name}">
+    <meta property="og:title" content="${title}">
+    <meta property="og:description" content="${meta.description}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_KE">
+    ${canonical ? html`<meta property="og:url" content="${canonical}">` : ''}
+    <link rel="icon" href="${asset('images/favicon.svg')}" type="image/svg+xml">
+    ${PRELOAD_FONTS.map(
+      (file) => html`<link rel="preload" href="${asset(file)}" as="font" type="font/woff2" crossorigin>`
+    )}
+    <link rel="stylesheet" href="${asset('css/site.css')}">
+    <link rel="stylesheet" href="${asset('css/theme.css')}">
+    <script src="${asset('js/boot.js')}"></script>
+    <script type="module" src="${asset('js/main.js')}"></script>
+  `;
+}
