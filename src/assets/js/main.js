@@ -64,6 +64,33 @@ const context = {
   },
 };
 
+/**
+ * Modules for components that usually sit below the fold: loaded only when one of
+ * their elements comes within 600px of the viewport (keeps the first load light).
+ * Their no-JS fallbacks are fully usable until then. Selectors must match elements
+ * that are visible before the module runs (hidden elements never intersect).
+ * @type {Record<string, string>}
+ */
+const LAZY = {
+  'pillar-circle': '[data-pillar-circle]',
+  carousel: '[data-carousel]',
+  chips: '[data-filter-item]', // the chips themselves stay hidden (never intersect) until JS runs
+  forms: 'form[data-coming-soon]',
+  facade: '[data-facade]',
+  tabs: '[data-tabs]',
+};
+
+/** @param {string} name @param {string} path */
+function load(name, path) {
+  import(path)
+    .then((mod) => mod.init?.(context))
+    .catch((error) => {
+      // Never leave content hidden because an enhancement failed.
+      root.classList.add('motion-failed');
+      console.error(`[main] Module "${name}" failed to load.`, error);
+    });
+}
+
 const requested = (document.body.dataset.modules ?? '').split(/\s+/).filter(Boolean);
 
 for (const name of new Set(requested)) {
@@ -72,11 +99,20 @@ for (const name of new Set(requested)) {
     console.warn(`[main] Unknown module "${name}" in data-modules.`);
     continue;
   }
-  import(path)
-    .then((mod) => mod.init?.(context))
-    .catch((error) => {
-      // Never leave content hidden because an enhancement failed.
-      root.classList.add('motion-failed');
-      console.error(`[main] Module "${name}" failed to load.`, error);
-    });
+  const selector = Object.hasOwn(LAZY, name) ? LAZY[name] : null;
+  if (!selector || !('IntersectionObserver' in window)) {
+    load(name, path);
+    continue;
+  }
+  const targets = document.querySelectorAll(selector);
+  if (!targets.length) continue;
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      load(name, path);
+    },
+    { rootMargin: '600px 0px' }
+  );
+  targets.forEach((t) => io.observe(t));
 }

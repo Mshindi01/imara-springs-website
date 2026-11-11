@@ -71,6 +71,14 @@ export function asset(path) {
 }
 
 /**
+ * An asset as an absolute URL (Open Graph and JSON-LD need absolute URLs).
+ * @param {string} path
+ */
+export function absoluteAsset(path) {
+  return `${config.siteUrl}${asset(path)}`;
+}
+
+/**
  * Whether an asset exists (for optional images).
  * @param {string} path
  */

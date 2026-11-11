@@ -15,6 +15,13 @@
     padding-block: var(--section-pad);
   }
 
+  /* Off-screen sections skip style, layout and paint until they near the viewport. */
+  main > .section,
+  main > .cta-band {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   .section--mist {
     background: var(--mist);
   }
@@ -68,6 +75,20 @@
   /* Sections that hold off-canvas decoration (the pillars circle) */
   .section--clip {
     overflow-x: clip;
+  }
+
+  /* Section header with a link on the right ("What's happening … Full calendar →") */
+  .section-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    margin-block-end: var(--space-6);
+  }
+
+  .section-bar > .stack {
+    max-width: 40rem;
   }
 
   .section-head {

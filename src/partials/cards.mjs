@@ -51,7 +51,8 @@ export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
 /**
  * Ministry card (image on top).
  * @param {BuildContext} ctx
- * @param {{ name: string, summary: string, forWho?: string, meets?: string, image?: string, href?: string }} m
+ * @param {{ name: string, summary: string, forWho?: string, meets?: string, image?: string, href?: string, note?: string }} m
+ *   note: a small tag, e.g. "To be confirmed"
  * @param {{ headingTag?: HeadingTag }} [opts]
  */
 export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
@@ -59,6 +60,7 @@ export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
   return html`<article class="card card--media card--ministry">
     <div class="card__media">${img(ctx, m.image ?? 'ministry', { decorative: true })}</div>
     <div class="card__body">
+      ${m.note ? html`<p class="card__chips"><span class="chip chip--sample">${m.note}</span></p>` : ''}
       ${heading(headingTag, 'card__title', title)}
       <p class="card__text">${stripDraft(m.summary)}</p>
       ${isKnown(m.forWho) || isKnown(m.meets)

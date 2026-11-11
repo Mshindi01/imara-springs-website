@@ -1,0 +1,236 @@
+/* Home (/) */
+
+@layer pages {
+  /* 3 · Join us this Sunday */
+  .home-sunday__grid {
+    align-items: center;
+  }
+
+  .home-sunday__text {
+    max-width: 26rem;
+    font-size: 1.125rem;
+  }
+
+  .home-sunday__panel {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .home-sunday__cards {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Swap mode (chips.js): the cards share one cell and crossfade */
+  .home-sunday__cards.is-stacked > * {
+    grid-area: 1 / 1;
+  }
+
+  .sunday-card {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--deep) 45%, transparent);
+  }
+
+  .sunday-card__name {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .sunday-card__area {
+    margin-block-start: calc(var(--space-2) * -1);
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .sunday-card__facts {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .sunday-card__facts div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+
+  .sunday-card__facts dt {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--mist);
+    color: var(--blue);
+  }
+
+  .sunday-card__facts dd {
+    display: grid;
+    align-self: center;
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .sunday-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-block-start: var(--space-2);
+  }
+
+  /* 4 · Pillars */
+  .home-pillars__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .home-pillars__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+  }
+
+  .home-pillars__text {
+    max-width: 30rem;
+  }
+
+  .home-pillars__lead {
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  .home-pillars__action {
+    margin-block-start: var(--space-5);
+  }
+
+  /* 6 · What's happening */
+  .home-happening__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 760px) {
+    .home-happening__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-happening__grid > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .home-happening__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+
+    .home-happening__grid > :first-child {
+      grid-column: auto;
+    }
+  }
+
+  /* 7 · Missed Sunday? */
+  .home-missed__text {
+    font-size: 1.25rem;
+  }
+
+  .home-missed__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+  }
+
+  /* 9 · Locations: 4 cards (a swipeable row on small screens) + family cards */
+  .home-locations__cards {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1040px) {
+    .home-locations__cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .home-locations__cards {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-block-end: var(--space-3);
+    }
+
+    .home-locations__cards > li {
+      scroll-snap-align: start;
+    }
+  }
+
+  .home-locations__family {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-4);
+  }
+
+  @media (min-width: 760px) {
+    .home-locations__family {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* 10 · Stories */
+  .home-stories__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .home-stories__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .home-stories__intro {
+    max-width: 28rem;
+  }
+
+  .home-stories__tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .home-stories__tile {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .home-stories__tile:nth-child(2) {
+    border-radius: var(--radius) var(--radius) var(--radius-lg) var(--radius);
+  }
+
+  .home-stories__tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 11 · Newsletter: tighter than a full section */
+  .home-newsletter {
+    padding-block-end: 0;
+  }
+}

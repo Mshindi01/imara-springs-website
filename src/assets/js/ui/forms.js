@@ -47,7 +47,7 @@ function setup(form) {
       status.innerHTML = '';
       const icon = form.querySelector('.btn__icon')?.cloneNode(true);
       const text = document.createElement('p');
-      text.textContent = `Thank you${name ? `, ${name}` : ''}! Sign-ups aren't switched on yet, so nothing was sent or saved. Please check back soon.`;
+      text.textContent = `Thank you${name ? `, ${name}` : ''}! ${form.dataset.success ?? "Sign-ups aren't switched on yet, so nothing was sent or saved."}`;
       if (icon instanceof SVGElement) {
         icon.setAttribute('class', 'icon');
         icon.querySelector('use')?.setAttribute('href', (icon.querySelector('use')?.getAttribute('href') ?? '').replace(/#i-[\w-]+$/, '#i-check'));

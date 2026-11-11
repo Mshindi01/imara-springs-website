@@ -1,8 +1,16 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A · A2 done → next A3 (Home).**
+> Updated at the end of every phase. **Current: Part A · A3 done → next A4 (Pillars, Locations & Watch).**
 
 ## Done
+
+### A3: Home (2026-11-11)
+- **Data-driven:** `src/data/home.json` → `meta` + an ordered `sections` list (`id`, `visible`, copy, image refs). Reorder or hide a section by editing JSON. Each section is a partial in `src/partials/sections/home-*.mjs`; `src/pages/index.page.mjs` maps ids to partials (unknown ids fail the build). The A1 coming-soon page and its CSS are gone.
+- **Sections (CONTENT §3):** hero (theme-of-year photo settling 1.1 → 1.0 over 1.6s, read-out headline, write-on tagline + flourish) · ways-in cards overlapping the hero (stagger) · Join us this Sunday (branch chips crossfade the times card; all four cards show without JS) · pillars (home circle + Take your next step) · "New here?" band right after it (the layout's band is off on Home) · What's happening (featured first, "Sample" tags) · Missed Sunday? (branch buttons → `/locations/<slug>/#sermons`, no videos) · ministries carousel (the suggested list tagged "To be confirmed" until `ministries.json` is filled) · locations (4 cards, a swipeable row on phones, + Kisima ↗ and Compassion "website coming soon") · stories (intro + 6 tiles) · newsletter ("Coming soon: we're setting up our newsletter", no request) · big CTA. Footer from the layout.
+- **SEO/share:** `npm run og` renders the branded 1200×630 share image with headless Chrome (`tools/build-og.mjs`, committed PNG); `og:image` + `twitter:card` on every page; JSON-LD `Church` on Home (name, url, description, slogan, image; `logo` and `sameAs` added once confirmed). Page `meta` may now be a function of the build context.
+- **Rules:** every Get Connected → `/im-new/`; `check` now fails if a ChurchTrac link appears on any page other than `/im-new/`.
+- **Performance work:** modules for below-the-fold components (pillar circle, carousel, chips, forms, facades, tabs) load only when they near the viewport; `content-visibility: auto` on sections; the reveal "hidden" selectors were rewritten so the browser doesn't test every element.
+- **Verified in headless Chrome:** 375 / 768 / 1280 / 1600px with no horizontal overflow; every section ≤ about one viewport at 1280×900; chips swap; newsletter message; Get Connected links; no ChurchTrac on Home; JS off: everything readable (four Sunday cards stacked, the pillars list); reduced motion: nothing hidden, no auto-advance, pause control hidden. **Lighthouse mobile on `/`: performance 92 / 92 / 97 over three runs, accessibility 100, best practices 100** (SEO is lowered only by the intentional draft `noindex`).
 
 ### A2: Design system, own motion library & the pillars circle (2026-11-11)
 - **Partials:** `header` + `nav-mega` (Locations · Our Pillars · About mega-panels; a full-screen deep mobile menu as a modal `<dialog>`), `footer` (deep; its `#footer-nav` is the no-JS fallback for the Menu button), `button` (primary · secondary · outline · on-dark · outline-on-dark · ghost, `arrowLink`, `eyebrow`), `hero` (read-out headline, write-on tagline, overlapping ways-in cards), `split` (Willow), `new-here-band`, `cta-band`, `cards` (announcement + featured, ministry, location, Kisima/Compassion stand-out ↗, person with role tag + spouse, resource, story), `ui` (chips `aria-pressed`, tabs, `<details>` FAQ, breadcrumbs), `forms` (field + the not-connected newsletter form), `video-facade`, `map-facade`, `carousel`, `pillar-circle`, `script-line`, `word-reveal`, `figure`. The layout now adds header, "New here?" band (not on `/im-new/`) and footer; `meta.chrome: false` keeps the A1 coming-soon Home minimal.
@@ -41,8 +49,8 @@
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: A3 (Home)
-The full home page from the approved sketch (CONTENT §3), built from the A2 partials. Replace the coming-soon Home and delete `css/pages/coming-soon.css` (and its `@import`). Links from Home to pages built in A4/A5 are reported by `check` as planned, not as errors.
+## Next: A4 (Pillars, Locations & Watch)
+`/pillars/` (the page-size circle drives the detail content via `pillarchange`, deep links `#connect`…), `/locations/` + the four generated branch pages (`src/templates/location.mjs`: times, map facade, pastors, `#sermons`, Dream Team hidden when empty, `#give`, branch announcements), and `/watch/`. Remove each built route from `plannedRoutes()` in `tools/lib/shared.mjs`.
 
 ## `[CONFIRM]` register
 
@@ -102,5 +110,10 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 33 | Stories / testimonies (with consent) | `stories.json` |
 | 34 | Photos (with consent for any children) | `photos.json` |
 
+### Share image & search
+| # | Item | Where |
+|---|---|---|
+| 35 | Official logo for the share image and Google (JSON-LD `logo`); re-run `npm run og` | `tools/build-og.mjs`, `index.page.mjs` |
+
 ### Draft copy awaiting approval
-Hero headline "Find your place in God's family.", the coming-soon line, the pillar taglines and summaries, and the section intros marked `[Draft]` in `src/data/`.
+Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.

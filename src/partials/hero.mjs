@@ -26,10 +26,12 @@ import { scriptLine } from './script-line.mjs';
  *
  * @param {BuildContext} ctx
  * @param {{ eyebrow: string, title: string, script?: string, buttons?: { label: string, href: string, variant?: any }[],
- *           image: string, waysIn?: WayIn[], headingTag?: 'h1' | 'h2', id?: string }} props
+ *           image: string, waysIn?: WayIn[], headingTag?: 'h1' | 'h2', id?: string, settle?: boolean, withWays?: boolean }} props
+ *   settle: the photo eases from 1.1 → 1.0 scale over 1.6s (CSS, --ease-out)
+ *   withWays: leave room for ways-in cards rendered separately right after the hero
  */
-export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn = [], headingTag = 'h1', id = 'hero-title' }) {
-  return html`<section${attrs({ class: ['hero', waysIn.length && 'hero--with-ways'], 'aria-labelledby': id })}>
+export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn = [], headingTag = 'h1', id = 'hero-title', settle = false, withWays = false }) {
+  return html`<section${attrs({ class: ['hero', (waysIn.length || withWays) && 'hero--with-ways', settle && 'hero--settle'], 'aria-labelledby': id })}>
     <div class="hero__media">${img(ctx, image, { decorative: true, eager: headingTag === 'h1' })}</div>
     <div class="container hero__content">
       <p class="eyebrow eyebrow--on-dark">${stripDraft(eyebrow)}</p>

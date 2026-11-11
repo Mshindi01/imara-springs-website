@@ -32,15 +32,22 @@ export function field({ id, name, label, type = 'text', required = false, hint, 
  * The newsletter form. In Part A it is NOT connected: nothing is sent or stored.
  * With JS (ui/forms.js) a submit shows an inline "coming soon" message.
  * Without JS the button stays disabled, so no address ever ends up in a URL.
- * @param {{ id?: string, title?: string, text?: string, variant?: 'leaf' | 'plain', headingTag?: 'h2' | 'h3' }} [props]
+ * @param {{ id?: string, title?: string, text?: string, variant?: 'leaf' | 'plain', headingTag?: 'h2' | 'h3', successMessage?: string }} [props]
  */
-export function newsletterForm({ id = 'newsletter', title = 'Stay in the loop', text = 'News, events and encouragement from across our church family.', variant = 'leaf', headingTag = 'h2' } = {}) {
+export function newsletterForm({
+  id = 'newsletter',
+  title = 'Stay in the loop',
+  text = 'News, events and encouragement from across our church family.',
+  variant = 'leaf',
+  headingTag = 'h2',
+  successMessage = "Coming soon: we're setting up our newsletter. Nothing was sent or saved, so please check back soon.",
+} = {}) {
   return html`<div${attrs({ class: ['newsletter', `newsletter--${variant}`] })}>
     <div class="newsletter__intro">
       ${headingTag === 'h3' ? html`<h3 id="${id}-title">${title}</h3>` : html`<h2 id="${id}-title">${title}</h2>`}
       <p>${text}</p>
     </div>
-    <form class="newsletter__form" data-coming-soon aria-labelledby="${id}-title" novalidate>
+    <form class="newsletter__form" data-coming-soon data-success="${successMessage}" aria-labelledby="${id}-title" novalidate>
       <div class="newsletter__fields">
         ${field({ id: `${id}-name`, name: 'name', label: 'First name', autocomplete: 'given-name' })}
         ${field({ id: `${id}-email`, name: 'email', label: 'Email address', type: 'email', required: true, autocomplete: 'email' })}

@@ -7,11 +7,13 @@ import { icon } from './icon.mjs';
  * Filter chips (aria-pressed). ui/chips.js shows the items in `target` whose
  * data-<key> matches the pressed chip ("all" always matches). Without JS the
  * chips stay hidden and every item shows.
- * @param {{ label: string, key: string, target: string, items: { value: string, label: string }[], initial?: string }} props
+ *  mode "filter" (default): show every matching item
+ *  mode "swap": exactly one item at a time, crossfading in place (target needs data-stack)
+ * @param {{ label: string, key: string, target: string, items: { value: string, label: string }[], initial?: string, mode?: 'filter' | 'swap' }} props
  */
-export function chips({ label, key, target, items, initial }) {
+export function chips({ label, key, target, items, initial, mode = 'filter' }) {
   const first = initial ?? items[0]?.value;
-  return html`<div class="chips" role="group" aria-label="${label}" data-chips data-key="${key}" data-target="${target}" hidden>
+  return html`<div class="chips" role="group" aria-label="${label}" data-chips data-key="${key}" data-target="${target}" data-mode="${mode}" hidden>
     ${items.map(
       (c) => html`<button type="button" class="chip-button" data-value="${c.value}" aria-pressed="${c.value === first ? 'true' : 'false'}">${c.label}</button>`
     )}

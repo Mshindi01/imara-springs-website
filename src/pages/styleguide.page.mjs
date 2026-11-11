@@ -4,6 +4,7 @@
  * noindex and excluded from the sitemap. Sample content is clearly labelled; no facts invented.
  */
 import { html } from '../lib/html.mjs';
+import { sectionById } from '../lib/data.mjs';
 import { contrast, CONTRAST_PAIRS } from '../lib/color.mjs';
 import { stripDraft, isKnown } from '../lib/format.mjs';
 import { icon } from '../partials/icon.mjs';
@@ -79,6 +80,11 @@ export function render(ctx) {
   const branches = data.locations.branches;
   const pillars = data.pillars.pillars;
   const ann = data.announcements.announcements;
+  const homeHero = sectionById(data.home, 'hero');
+  const homeWays = sectionById(data.home, 'ways-in');
+  const homePill = sectionById(data.home, 'pillars');
+  const homeMissed = sectionById(data.home, 'missed-sunday');
+  const homeCta = sectionById(data.home, 'cta');
 
   return html`
   <div class="sg-intro">
@@ -140,7 +146,7 @@ export function render(ctx) {
     'Type',
     html`
       <dl class="sg-type">
-        <div><dt>Hero · Source Serif 4 800 · clamp(2.6rem, 5.5vw, 4.6rem)</dt><dd class="sg-type__hero">${stripDraft(data.home.hero.title)}</dd></div>
+        <div><dt>Hero · Source Serif 4 800 · clamp(2.6rem, 5.5vw, 4.6rem)</dt><dd class="sg-type__hero">${stripDraft(homeHero.title)}</dd></div>
         <div><dt>H2 · Source Serif 4 800</dt><dd class="sg-type__h2">${data.locations.intro.title}</dd></div>
         <div><dt>H3 · Source Serif 4 800 · 1.5rem</dt><dd class="sg-type__h3">${data.pillars.intro.title}</dd></div>
         <div><dt>Quote · Source Serif 4 500 italic</dt><dd class="sg-type__quote">Whoever you are and wherever you're coming from, there's a seat saved for you.</dd></div>
@@ -197,12 +203,12 @@ export function render(ctx) {
       <p>A deep-blue gradient over the photo, the headline reading out word by word, the tagline writing itself on, and the four ways in overlapping the bottom edge.</p>
     </div>
     ${hero(ctx, {
-      eyebrow: data.home.hero.eyebrow,
-      title: data.home.hero.title,
+      eyebrow: homeHero.eyebrow,
+      title: homeHero.title,
       script: site.tagline,
-      buttons: data.home.hero.buttons,
+      buttons: homeHero.buttons,
       image: 'hero',
-      waysIn: data.home.waysIn,
+      waysIn: homeWays.items,
       headingTag: 'h2',
       id: 'sg-hero-demo',
     })}
@@ -212,22 +218,22 @@ export function render(ctx) {
     ${split({
       id: 'sg-split',
       eyebrow: 'Split section',
-      title: data.home.sections.pillars.title,
+      title: homePill.title,
       body: stripDraft(data.pillars.intro.lead),
-      action: { label: data.home.sections.pillars.linkLabel, href: '/pillars/' },
+      action: { label: homePill.button.label, href: '/pillars/' },
       tone: 'white',
     })}
     ${split({
       id: 'sg-split-deep',
       eyebrow: 'Split section · deep',
-      title: data.home.sections.missedSunday.title,
-      body: data.home.sections.missedSunday.lead,
+      title: homeMissed.title,
+      body: homeMissed.text,
       action: { label: 'Watch sermons', href: '/watch/' },
       tone: 'deep',
       reverse: true,
     })}
     <div class="container sg-note sg-note--inline">${icon('info')}<p>The <strong>"New here?" band</strong> appears just above the footer on every page except I'm New.</p></div>
-    ${ctaBand({ title: data.home.sections.bigCta.title, label: data.home.sections.bigCta.label, href: data.home.sections.bigCta.href, script: 'welcome home', id: 'sg-cta-title' })}
+    ${ctaBand({ title: homeCta.title, label: homeCta.button.label, href: homeCta.button.href, script: 'welcome home', id: 'sg-cta-title' })}
   </div>
 
   ${section(
@@ -368,7 +374,7 @@ export function render(ctx) {
       <div class="sg-lab__item sg-lab__item--wide">
         <div class="sg-lab__head"><h3>Read-out</h3><button type="button" class="btn btn--ghost btn--sm" data-replay="read-out" data-target="#sg-ro">${icon('rotate-ccw')}Replay</button></div>
         <div id="sg-ro" class="stack">
-          ${readOut('p', stripDraft(data.home.hero.title), { className: 'sg-ro-headline' })}
+          ${readOut('p', stripDraft(homeHero.title), { className: 'sg-ro-headline' })}
           ${readOut('p', "Whoever you are and wherever you're coming from, there's a seat saved for you. We're one church family across many homes, and we'd love to get to know you.", { mode: 'line', className: 'sg-ro-verse' })}
         </div>
       </div>

@@ -98,13 +98,15 @@
     transition-delay: calc(var(--i, 0) * var(--stagger-step));
   }
 
-  html.js:not(.reduced-motion, .motion-failed) :is([data-reveal], [data-reveal-stagger] > *):not(.is-in, .is-in > *) {
+  /* Rightmost part is an attribute / child match, so the browser only tests these elements. */
+  html.js:not(.reduced-motion):not(.motion-failed) [data-reveal]:not(.is-in),
+  html.js:not(.reduced-motion):not(.motion-failed) [data-reveal-stagger]:not(.is-in) > * {
     opacity: 0;
     transform: translateY(16px);
   }
 
   /* ── read-out.js: word by word ───────────────────────── */
-  html.js:not(.reduced-motion, .motion-failed) [data-read-out]:not(.ro-ready) {
+  html.js:not(.reduced-motion):not(.motion-failed) [data-read-out]:not(.ro-ready) {
     opacity: 0;
   }
 
@@ -124,7 +126,7 @@
   }
 
   /* ── write-on.js: handwriting ────────────────────────── */
-  html.js:not(.reduced-motion, .motion-failed) [data-write-on]:not(.wo-ready) {
+  html.js:not(.reduced-motion):not(.motion-failed) [data-write-on]:not(.wo-ready) {
     opacity: 0;
   }
 

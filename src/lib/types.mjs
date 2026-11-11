@@ -200,6 +200,8 @@
  * @property {boolean} [fullTitle] Use `title` as-is (don't append the site name).
  * @property {boolean} [chrome]    false → minimal shell without header / footer / bands.
  * @property {boolean} [newHere]   false → hide the "New here?" band on this page.
+ * @property {string} [ogImage]    share image inside assets/ (default images/og-default.png)
+ * @property {Record<string, unknown>} [jsonLd]  structured data for the page
  */
 
 /**
@@ -214,7 +216,7 @@
 
 /**
  * @typedef {object} PageModule
- * @property {PageMeta} meta
+ * @property {PageMeta | ((ctx: BuildContext) => PageMeta)} meta
  * @property {(ctx: BuildContext) => import('./html.mjs').SafeHtml} render
  */
 

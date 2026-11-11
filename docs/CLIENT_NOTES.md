@@ -4,6 +4,34 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 3: the home page
+
+**What you'll see:** the real home page has replaced "coming soon". From top to bottom:
+1. **A welcome** with "Find your place in God's family.", the tagline writing itself on, and two buttons: **Get Connected** and **Find a location**.
+2. **Four "ways in"**: I'm new here · Find a location · Watch a sermon · Give.
+3. **Join us this Sunday**: tap a branch to see its service times and venue.
+4. **Our Pillars** (Connect · Follow · Belong · Grow) in the turning circle.
+5. **"New here? We'd love to meet you."**
+6. **What's happening**: announcements (sample ones for now, clearly marked).
+7. **Missed Sunday?**: a button for each branch's sermons.
+8. **Our ministries**: a slider of ministries.
+9. **One church. Many homes.**: the four branches, plus Kisima Christian School and Compassion Ministries.
+10. **Stories of changed lives**: space for testimonies and photos.
+11. **Stay in the loop**: the newsletter sign-up (not switched on yet).
+12. **"Your next step starts with hello."** with Get Connected.
+
+Every **Get Connected** button takes visitors to the I'm New page (coming next), where they'll find the connect card.
+
+**Easy to change:** the order of the sections, their wording and which ones show are all in one simple file, so your feedback can be applied quickly.
+
+**When someone shares the site** on WhatsApp or Facebook, a branded preview card with the ImaraSprings name, the tagline and the four branches now appears.
+
+**Still needed from you:** service times and venues for each branch, the list of ministries (with a line about each), your photos, and approval of the welcome wording ("Find your place in God's family." and the short section introductions).
+
+**Next:** the Pillars page, a page for each branch, and the Watch page.
+
+---
+
 ## Update 2: the building blocks and the gentle animations
 
 **What you'll see:** a behind-the-scenes "styleguide" page (at `/styleguide/`) that shows every piece the website will be built from. It's for the team, not for visitors, and search engines won't list it.

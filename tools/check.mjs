@@ -172,6 +172,9 @@ function checkPage(page, pages, svgIds, basePath) {
 
     for (const [name, value] of a) {
       if (WHATSAPP.test(value)) errors.push(`${where}: WhatsApp link (${value}). Never link WhatsApp groups (PRIVACY.md)`);
+      if (/churchtrac\.com/i.test(value) && where !== 'im-new/index.html') {
+        errors.push(`${where}: ChurchTrac link (${value}). The connect card lives only on /im-new/; link Get Connected there instead`);
+      }
       if (/^\s*javascript:/i.test(value)) errors.push(`${where}: javascript: URL in ${name}`);
     }
 

@@ -126,6 +126,14 @@
     background: var(--mist);
   }
 
+  .card--location .card__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card--location .card__media img {
+    object-position: center bottom;
+  }
+
   .card__media img {
     width: 100%;
     height: 100%;

@@ -14,6 +14,7 @@ npm run dev        # build + watch + live reload → http://localhost:4000/
 npm run build      # src/ → dist/
 npm run check      # links, alt text, meta, contrast, privacy rules… (must be clean)
 npm run icons      # rebuild the icon sprite after editing src/assets/icons/icons.json
+npm run og         # re-render the 1200×630 share image (needs Chrome; set CHROME_PATH if not found)
 ```
 
 ## Where things live

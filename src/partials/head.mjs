@@ -1,12 +1,24 @@
 // @ts-check
-import { html } from '../lib/html.mjs';
-import { asset, absoluteUrl } from '../lib/url.mjs';
+import { html, raw } from '../lib/html.mjs';
+import { asset, absoluteUrl, absoluteAsset, hasAsset } from '../lib/url.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
 
 /** The two fonts preloaded on every page (DESIGN_SYSTEM §2). */
 const PRELOAD_FONTS = ['fonts/source-serif-4-roman.woff2', 'fonts/montserrat.woff2'];
+
+/** The branded share image (1200×630 PNG, `npm run og`). */
+const DEFAULT_OG = 'images/og-default.png';
+
+/**
+ * JSON-LD is data, not script: serialise safely (no "</script>" break-out).
+ * @param {unknown} data
+ */
+function jsonLd(data) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return html`<script type="application/ld+json">${raw(json)}</script>`;
+}
 
 /**
  * Everything inside <head>.
@@ -17,6 +29,8 @@ export function head({ ctx, meta, is404 = false }) {
   const title = meta.fullTitle ? meta.title : `${meta.title} · ${site.name}`;
   const noindex = !site.allowIndexing || meta.noindex || is404;
   const canonical = is404 ? null : absoluteUrl(ctx.route);
+  const ogPath = meta.ogImage ?? (hasAsset(DEFAULT_OG) ? DEFAULT_OG : null);
+  const ogImage = ogPath ? absoluteAsset(ogPath) : null;
 
   return html`
     <meta charset="utf-8">
@@ -33,6 +47,13 @@ export function head({ ctx, meta, is404 = false }) {
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_KE">
     ${canonical ? html`<meta property="og:url" content="${canonical}">` : ''}
+    ${ogImage
+      ? html`<meta property="og:image" content="${ogImage}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${site.name}: ${site.tagline}">
+    <meta name="twitter:card" content="summary_large_image">`
+      : ''}
     <link rel="icon" href="${asset('images/favicon.svg')}" type="image/svg+xml">
     ${PRELOAD_FONTS.map(
       (file) => html`<link rel="preload" href="${asset(file)}" as="font" type="font/woff2" crossorigin>`
@@ -41,5 +62,6 @@ export function head({ ctx, meta, is404 = false }) {
     <link rel="stylesheet" href="${asset('css/theme.css')}">
     <script src="${asset('js/boot.js')}"></script>
     <script type="module" src="${asset('js/main.js')}"></script>
+    ${meta.jsonLd ? jsonLd(meta.jsonLd) : ''}
   `;
 }

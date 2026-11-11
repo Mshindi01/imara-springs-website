@@ -11,7 +11,8 @@
     "build": "node tools/build.mjs",
     "dev": "node tools/serve.mjs --watch",
     "check": "node tools/check.mjs",
-    "icons": "node tools/build-icons.mjs"
+    "icons": "node tools/build-icons.mjs",
+    "og": "node tools/build-og.mjs"
   },
   "devDependencies": {
     "lucide-static": "1.58.0"

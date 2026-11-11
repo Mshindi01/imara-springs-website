@@ -29,7 +29,7 @@ import { layout } from '../src/partials/layout.mjs';
 
 /** @typedef {import('../src/lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../src/lib/types.mjs').PageMeta} PageMeta */
-/** @typedef {{ route: string, meta: PageMeta, render: (ctx: BuildContext) => any, source: string, is404?: boolean }} PageEntry */
+/** @typedef {{ route: string, meta: any, render: (ctx: BuildContext) => any, source: string, is404?: boolean }} PageEntry */
 
 const ASSETS_SRC = join(SRC, 'assets');
 const ASSETS_OUT = join(DIST, 'assets');
@@ -104,9 +104,11 @@ async function build() {
   }
 
   for (const entry of entries) {
-    validateMeta(entry);
     /** @type {BuildContext} */
     const ctx = { site, theme, data, tokens, route: entry.route, dev: process.env.IMARA_DEV === '1' };
+    // meta may be an object or a function of the context (copy from data, JSON-LD URLs)
+    if (typeof entry.meta === 'function') entry.meta = entry.meta(ctx);
+    validateMeta(entry);
     const body = entry.render(ctx);
     const page = layout({ ctx, meta: entry.meta, body, is404: entry.is404 });
     const out = entry.is404 ? join(DIST, '404.html') : join(DIST, ...entry.route.split('/').filter(Boolean), 'index.html');
