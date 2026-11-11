@@ -27,6 +27,7 @@ export function layout({ ctx, meta, body, is404 = false }) {
 <head>${head({ ctx, meta, is404 })}</head>
 <body${attrs({ class: meta.bodyClass, 'data-modules': [...modules].join(' ') || null })}>
   <a class="skip-link" href="#main">Skip to content</a>
+  ${chrome && ctx.site.reviewBanner?.enabled ? reviewBanner(ctx.site.reviewBanner) : ''}
   ${chrome ? header(ctx) : ''}
   <main id="main" tabindex="-1">
     ${body}
@@ -40,4 +41,19 @@ export function layout({ ctx, meta, body, is404 = false }) {
 </body>
 </html>
 `;
+}
+
+/**
+ * The optional "Draft preview: share your feedback" bar (site.reviewBanner.enabled).
+ * @param {{ text: string, linkLabel: string, href: string }} b
+ */
+function reviewBanner(b) {
+  const external = /^https?:/i.test(b.href);
+  return html`<div class="review-banner" role="note">
+    <p class="container review-banner__inner"><span>${b.text}</span>${
+      b.href
+        ? html` <a${attrs({ href: b.href, target: external ? '_blank' : null, rel: external ? 'noopener' : null })}>${b.linkLabel}${external ? html`<span class="sr-only"> (opens in a new tab)</span>` : ''}</a>`
+        : ''
+    }</p>
+  </div>`;
 }

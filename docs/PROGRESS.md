@@ -1,8 +1,78 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A · A5 done (every Part A page is built) → next A6 (polish & client kit).**
+> Updated at the end of every phase. **Current: Part A complete (A1–A6). ⏸ Waiting for client review → Part B rounds (`imara-springs-plan/prompts/part-b-client-rounds/`).**
 
 ## Done
+
+### A6: Polish & client review kit (2026-11-11)
+- **Motion pass** (DESIGN_SYSTEM §5 "Tuned values"): read-out now finishes within 1.6s per element (stagger capped at 1.0s + 600ms per word; it was up to 2.2s). Everything else checked against §5: no linear fades (only the timer arc and slow decorative rotations are linear, on purpose), reveals/read-outs/write-ons run once, transitions don't shift layout.
+- **Accessibility** (`docs/A11Y_REPORT.md`): **axe 0 violations on all 17 page types**. Fixed: duplicate landmark names (carousels), scrollable regions without focus (carousel track, sermon row), the styleguide log contrast, the header at 320px, About tabs wrapping on phones. 200% zoom and 320px reflow pass everywhere.
+- **Performance:**
+  - **Fonts:** trimmed with fonttools (`tools/subset-fonts.py`): variable axes limited to the weights in use (Source Serif 4 600–800 / opsz 16–60, Montserrat 400–700), Latin only. Total 254 → 193 KB; the preloaded serif is 122 → 78 KB. Still 2 preloads.
+  - **Metric-matched fallbacks** (Georgia/Arial with `size-adjust` and ascent/descent overrides) so nothing re-wraps when fonts arrive.
+  - **First section** always renders normally (content-visibility caused the 404's 0.11 CLS).
+  - **Images:** no `cwebp`/`avifenc` here, so no `tools/images.mjs`. `docs/IMAGES.md` gives the Squoosh workflow, and photos with `widths` render as `<picture>` (AVIF → WebP → JPEG) with `srcset`/`sizes` and intrinsic size (tested with throwaway files, then removed).
+- **SEO:** one JSON-LD `@graph` per page from `partials/head.mjs`: the site-wide `Church` (`@id <site>/#church`), an automatic `BreadcrumbList` from the route + page titles (the build now resolves every page's meta first and passes `ctx.titles`), plus the page's own nodes (`Church` + `Place` per branch once the address is known; `Event` per real event, never for samples). Unique titles/descriptions, canonical via `absoluteUrl()` (respects `basePath` and `URL`/custom domain), OG/Twitter image, sitemap, robots (draft: disallow + noindex until `allowIndexing`).
+- **Theme of the year:** `docs/THEME_OF_THE_YEAR.md`, two example themes in `docs/theme-examples/` (Sunrise, River), both passing all 16 contrast pairs, with Home + pillars screenshots for each and the current theme. `THEME_FILE=<file>` previews a theme in `build` and `check` without editing `theme.json`.
+- **Client kit:** `docs/CLIENT_NOTES.md` ("Start here"), `docs/FEEDBACK_TEMPLATE.md`, `docs/QUESTIONS_FOR_THE_CHURCH.md` (the whole `[CONFIRM]` register in plain language), `docs/PART_C_DECISIONS.md`.
+- **`site.reviewBanner`** (`enabled: false`): a slim "Draft preview: share your feedback" bar above the header; set `href` to a form or `mailto:` to add a "Send feedback" link.
+
+**Lighthouse mobile (final, every page type):**
+
+| Page | Perf | A11y | Best practices | SEO* | LCP | TBT | CLS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 97 | 100 | 100 | 69 | 2.4 s | 2 ms | 0.008 |
+| `/pillars/` | 97 | 100 | 100 | 69 | 2.5 s | 0 ms | 0.009 |
+| `/locations/` | 98 | 100 | 100 | 69 | 2.3 s | 0 ms | 0.000 |
+| `/locations/imara/` | 98 | 100 | 100 | 69 | 2.3 s | 0 ms | 0.000 |
+| `/watch/` | 98 | 100 | 100 | 69 | 2.3 s | 0 ms | 0.000 |
+| `/im-new/` | 97 | 100 | 100 | 69 | 2.3 s | 0 ms | 0.017 |
+| `/give/` | 97 | 100 | 100 | 66 | 2.4 s | 0 ms | 0.000 |
+| `/about/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/about/our-people/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/about/resources/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/ministries/` | 98 | 100 | 100 | 69 | 2.3 s | 0 ms | 0.000 |
+| `/events/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/events/sample-youth-night/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/stories/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/privacy/` | 98 | 100 | 100 | 66 | 2.3 s | 0 ms | 0.000 |
+| `/404.html` | 95 | 100 | 100 | 63 | 2.1 s | 0 ms | 0.111 → 0 after the fix |
+
+*SEO is lowered only by the deliberate draft `noindex` (`site.allowIndexing: false`); the only failing SEO audit is "page is blocked from indexing".
+
+**Page weight** (gzipped HTML + CSS + JS, counting every module the page may load; target < 150 KB):
+
+| Page | HTML | CSS | JS | Total (gzip, KB) |
+|---|---:|---:|---:|---:|
+| `/styleguide/` | 13.3 | 16.2 | 23.5 | **52.9** |
+| `/` | 8.0 | 16.2 | 20.7 | **44.9** |
+| `/pillars/` | 6.7 | 16.2 | 20.6 | **43.5** |
+| `/im-new/` | 5.5 | 16.2 | 15.1 | **36.7** |
+| `/about/` | 4.3 | 16.2 | 10.3 | **30.8** |
+| `/locations/syokimau/` | 5.2 | 16.2 | 9.1 | **30.5** |
+| `/ministries/` | 5.0 | 16.2 | 9.3 | **30.5** |
+| `/locations/embakasi/` | 5.2 | 16.2 | 9.1 | **30.4** |
+| `/locations/narok/` | 5.2 | 16.2 | 9.1 | **30.4** |
+| `/locations/imara/` | 5.1 | 16.2 | 9.1 | **30.4** |
+| `/events/` | 4.7 | 16.2 | 8.7 | **29.6** |
+| `/privacy/` | 4.6 | 16.2 | 7.5 | **28.3** |
+| `/about/our-people/` | 3.9 | 16.2 | 8.2 | **28.2** |
+| `/give/` | 4.6 | 16.2 | 7.5 | **28.2** |
+| `/stories/` | 4.2 | 16.2 | 7.5 | **27.8** |
+| `/locations/` | 4.1 | 16.2 | 7.5 | **27.7** |
+| `/events/sample-church-gathering/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-women-morning/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-men-gathering/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-couples-evening/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-embakasi-event/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-syokimau-event/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-narok-event/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/watch/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/events/sample-youth-night/` | 4.0 | 16.2 | 7.5 | **27.6** |
+| `/about/resources/` | 3.8 | 16.2 | 7.5 | **27.4** |
+| `/404.html` | 3.6 | 16.2 | 4.5 | **24.3** |
+
+Fonts (WOFF2, already compressed): montserrat.woff2 32.0 KB · pinyon-script.woff2 36.8 KB · source-serif-4-italic-500.woff2 44.2 KB · source-serif-4-roman.woff2 75.8 KB
 
 ### A5: I'm New, Give, About, Our People, Resources, Ministries, Events, Stories, Privacy (2026-11-11)
 - **`/im-new/`** (the only page with the ChurchTrac link; no "New here?" band): read-out "You're welcome here.", the church-wide welcome (`[Draft]`), *— Your Imara Springs family* writing itself on, a large circle photo placeholder labelled "The church family together on a Sunday" (placeholders can now carry a centred label: `"center": true`), Get Connected (→ #connect) · Find a location. **Your first Sunday:** our carousel in fade mode, four layouts (Arrive: short full-width photo + overlay · Worship: text left · Kids: photo left · Get connected: deep, "Fill in the connect card" ↗ new tab, `rel="noopener"`, hidden "opens in a new tab"). **#connect:** the deep ChurchTrac card + "Get the welcome emails" (newsletter form; "coming soon" on submit, nothing sent). "Find your nearest location" strip.
@@ -73,8 +143,8 @@
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: A6 (polish & client kit)
-See `imara-springs-plan/prompts/part-a-website/A6-polish-client-kit.md`. Carried over: Content-Security-Policy header, minifying JS if Lighthouse asks, and the official logo for the share image.
+## Next: ⏸ client review, then Part B
+Dennis pushes and sends the Netlify link with the client kit. Feedback rounds: `imara-springs-plan/prompts/part-b-client-rounds/` (`feedback-round.md`, and `brand-assets.md` when the logo, photos and documents arrive). Before launch: set `site.allowIndexing: true` (and the domain), add the Content-Security-Policy header, and the official logo (share image + JSON-LD `logo`).
 
 ## `[CONFIRM]` register
 

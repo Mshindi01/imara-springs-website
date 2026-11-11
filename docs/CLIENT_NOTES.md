@@ -4,6 +4,41 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Start here: the preview is ready for your review
+
+**The preview link:** [Dennis will send the Netlify link]
+It's a private draft: search engines are asked not to list it, and nothing on it collects any information.
+
+**What's done:** every page of the website, built from the sketch you approved:
+Home · I'm New · Our Pillars · Locations (and a page for each branch) · Watch · Ministries · Events · Give · About · Our People · Resources · Stories & Socials · Privacy.
+It works on phones and computers, is quick on mobile data (every page scored 95–98 out of 100 on Google's speed test), and passed accessibility testing for blind, keyboard-only and low-vision visitors with a perfect score.
+
+**What's still a placeholder:**
+- **"Photo coming soon"** blocks: waiting for your photos.
+- **"Coming soon"** lines (service times, venues, pastors, history, documents…): waiting for your information. The full list, in plain words, is in **Questions for the church** (`QUESTIONS_FOR_THE_CHURCH.md`).
+- Anything tagged **"Sample"** (announcements and events): examples showing how it will look. Real ones will come from ChurchTrac later.
+- Wording marked as a draft, such as the welcome on Home and the "ways to take this step" on the Pillars page. Please tell us if you'd like it changed.
+- **Online giving and the newsletter** aren't switched on yet. That's the next stage (see `PART_C_DECISIONS.md`).
+
+**How to send feedback:** use the **Feedback template** (`FEEDBACK_TEMPLATE.md`): one row per thing, with the page, what you see, what you'd like, and how important it is. Screenshots help. Ideally one person gathers the team's feedback into one list and sends it to Dennis. We'll make the changes in rounds and send an updated link each time.
+
+**Also in the pack:**
+- **Theme of the year** (`THEME_OF_THE_YEAR.md`): how the site can wear each year's colours, with two example looks.
+- **Decisions for the next stage** (`PART_C_DECISIONS.md`): hosting, online giving, the newsletter tool, ChurchTrac, who edits the site, and the domain.
+
+---
+
+## Update 6: polish and the review pack
+
+- **Smoother and calmer:** we reviewed every animation. Headlines now finish appearing within 1.6 seconds, and nothing jumps while the page loads.
+- **Faster:** the fonts are smaller (about 60 KB less), and the site is ready for photos in modern formats that load quickly on phones.
+- **Accessible:** an automatic check found no problems on any page, and we tested keyboard use, zooming in to 200% and very small phones.
+- **Easier to find on Google** once it launches: every page describes itself (the church, each branch, events and where each page sits in the site).
+- **Theme of the year:** two example colour themes for you to see, with screenshots.
+- An optional "Draft preview: share your feedback" bar can be switched on during reviews.
+
+---
+
 ## Update 5: every page is now in place
 
 **I'm New** is where every "Get Connected" button now leads. It opens with "You're welcome here." and a warm welcome signed *— Your Imara Springs family*, then a short **"Your first Sunday"** slideshow (arriving, worship, kids, and staying in touch). Below that are two easy ways to say hello: our **connect card** (it opens in a new tab) and **welcome emails** (not switched on yet). This is the only page with the connect card.

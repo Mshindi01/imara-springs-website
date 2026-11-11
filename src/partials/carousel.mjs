@@ -23,7 +23,7 @@ export function carousel({ id, label, slides, mode = 'slide', perView = 1, class
     style: `--per-view: ${perView}`,
   })}>
     <div class="carousel__viewport">
-      <div class="carousel__track">
+      <div class="carousel__track" tabindex="0">
         ${slides.map(
           (slide, i) => html`<div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">${slide}</div>`
         )}

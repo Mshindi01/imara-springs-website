@@ -11,8 +11,10 @@
  */
 import { onceVisible } from './tokens.js';
 
+// Each element finishes within 1.6s: the last word starts by CAP and takes
+// --dur-base (600ms) to land. Long headlines tighten the step instead of slowing down.
 const STEP = 55;
-const CAP = 1600;
+const CAP = 1000;
 const LINE_STEP = 140;
 
 /** @type {WeakMap<HTMLElement, { words: HTMLElement[], text: string }>} */

@@ -46,7 +46,7 @@ export function render(ctx) {
         <h2 class="sr-only" id="featured-title">Featured ministries</h2>
         ${carousel({
           id: 'ministries-carousel',
-          label: 'Featured ministries',
+          label: 'Ministry highlights',
           slides: featured.map(
             (m) => html`<article class="ministry-slide">
               <div class="ministry-slide__media">${img(ctx, m.image ?? 'ministry', { decorative: true })}</div>

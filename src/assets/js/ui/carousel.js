@@ -87,6 +87,7 @@ function setup(root) {
   };
 
   if (mode === 'fade') {
+    track.removeAttribute('tabindex'); // stacked slides: nothing scrolls, so no extra tab stop
     slides.forEach((s, n) => {
       s.classList.toggle('is-active', n === 0);
       s.inert = n !== 0;

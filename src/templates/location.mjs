@@ -71,15 +71,7 @@ function pageMeta(ctx, b) {
               }
             : {}),
           // address / geo / openingHours: added when the branch details are confirmed
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
-            { '@type': 'ListItem', position: 2, name: 'Locations', item: absoluteUrl('/locations/') },
-            { '@type': 'ListItem', position: 3, name: b.name, item: absoluteUrl(`/locations/${b.slug}/`) },
-          ],
-        },
+        }
       ],
     },
   };
@@ -171,7 +163,7 @@ function sermons(ctx, b, copy) {
           ? button({ label: 'Watch on YouTube', href: channel, external: true, variant: 'outline-on-dark' })
           : html`<p class="branch-sermons__pending">${icon('info')} ${copy.channelPending}</p>`}
       </div>
-      <ul class="branch-sermons__list" role="list" data-reveal-stagger>
+      <ul class="branch-sermons__list" role="list" tabindex="0" aria-labelledby="sermons-title" data-reveal-stagger>
         ${SERMON_SLOTS.map((slot, i) => {
           const v = b.youtube.latest[i];
           return html`<li>${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}</li>`;

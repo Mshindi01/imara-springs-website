@@ -91,7 +91,7 @@ Real Imara Springs photos: worship, welcome teams, baptisms, small groups, kids 
 
 ### Modules (`assets/js/motion/`, each < 2 KB, no dependencies)
 1. **`reveal.js`:** IntersectionObserver adds `.is-in` to `[data-reveal]` (fade + 16px rise, `--ease-out`, 600ms). `[data-reveal-stagger]` children get `--i` for 70ms steps. Content is visible without JS (hidden states only under `html.js`).
-2. **`read-out.js`:** the "reading out" effect for key headlines, verses and short statements (`[data-read-out]`). It splits text into words (the original text stays accessible via `aria-label`; spans are `aria-hidden`), then reveals word by word: each word fades from 0 → 1, rises 6px and un-blurs (`filter: blur(4px)` → 0) with `--ease-out`, ~55ms apart, capped at 1.6s total. It runs once, when 35% visible. Variant `data-read-out="line"` reveals line by line for longer text.
+2. **`read-out.js`:** the "reading out" effect for key headlines, verses and short statements (`[data-read-out]`). It splits text into words (the original text stays once in a `.sr-only` copy; the word spans are `aria-hidden`), then reveals word by word: each word fades from 0 → 1, rises 6px and un-blurs (`filter: blur(4px)` → 0) with `--ease-out` over 600ms, ~55ms apart. The stagger is capped at 1.0s (long headlines tighten the step), so **every element is fully read out within 1.6s**. It runs once, when 35% visible. Variant `data-read-out="line"` reveals line by line for longer text.
 3. **`write-on.js`:** the handwriting write-on for Pinyon Script accents (`[data-write-on]`). It renders the phrase as SVG `<text>` and reveals it through an animated **mask**: a thick stroked path that sweeps along the writing direction with a gentle wave (stroke-dashoffset animated with WAAPI, `--ease-in-out`, `--dur-write`). Optional flourish underline: a hand-drawn path that draws after the text (400ms delay). Fallback: a left→right `clip-path` wipe. Used for: the hero tagline, the I'm New signature, pillar taglines in the circle, and section flourishes.
 4. **`crossfade.js`:** a reusable dissolve between two stacked layers (opacity with `--ease-in-out`, `--dur-slow`), used by the pillar ring photos and the carousels.
 5. **`pillar-circle.js`:**
@@ -105,5 +105,23 @@ Real Imara Springs photos: worship, welcome teams, baptisms, small groups, kids 
 8. **Page transitions:** CSS `@view-transition { navigation: auto; }` with a soft 300ms crossfade where supported.
 
 **Reduced motion:** every module checks `matchMedia('(prefers-reduced-motion: reduce)')`. There's no auto-advance, no write-on (text shows immediately), no read-out (text shows immediately), crossfades become instant, and orbit rotation stops. **No JS:** all content is visible; the pillars render as four stacked sections.
+
+### Tuned values (A6 motion pass, checked at 1280 and 375px)
+| Motion | Value | Notes |
+|---|---|---|
+| Reveal (fade + 16px rise) | 600ms `--ease-out`, 70ms stagger | Once, at 12% visible |
+| Read-out | 600ms per word, 55ms step, stagger ≤ 1.0s | Element done ≤ 1.6s; once at 35% visible |
+| Write-on | 1.8–2.6s by phrase length (1500ms + 30ms/char), `--ease-in-out`; pen stroke ≈ 0.78em slanted 22°, soft fill trailing 15% | Flourish 800ms after a 400ms pause; once at 50% visible |
+| Pillars circle | 8000ms per pillar; ring dissolve 1200ms; centre out 300ms → in 700ms (`--ease-in-out`, 8px rise + un-blur); dot 500ms `--ease-spring`; orbit 120s per turn | The progress arc *is* the timer (linear on purpose: it shows time passing) |
+| `/pillars/` detail swap | 700ms `--ease-in-out` crossfade + 8px rise, tagline writes on 350ms later | All four details share one cell: no layout jump |
+| Edge circles (`drift.js`) | 26s / 21s sine wander ±10px + scroll parallax clamped ±20px | One rAF loop, stops off-screen and with reduced motion |
+| Inner-page hero orbit | one turn per 180s | Decorative, linear rotation |
+| Carousels | 700ms `--ease-in-out` (slide: eased rAF scroll; fade: crossfade) | User-triggered only |
+| Chips swap (Home Sunday) | in 600ms / out 400ms `--ease-in-out` | User-triggered |
+| Dialogs / lightbox | 350ms `--ease-out` (fade + 12px rise / scale .97 → 1) | |
+| Hero photo settle | 1.1 → 1.0 over 1600ms `--ease-out` | Once |
+| Page transitions | 300ms view-transition crossfade | Where supported |
+
+**Once per page view:** reveals, read-outs, write-ons and the hero settle run once (observers disconnect); everything else runs only when the visitor acts, except the pillars circle's 8s rhythm (pausable) and the slow decorative orbits/drift. **No layout shift during transitions:** Lighthouse CLS ≤ 0.017 on every page type (crossfades share a grid cell; fonts have metric-matched fallbacks).
 
 Animate only `opacity`, `transform`, `filter` (small blur), `clip-path` and `stroke-dashoffset`. Use one shared `requestAnimationFrame` loop where continuous motion is needed. Pause everything off-screen.

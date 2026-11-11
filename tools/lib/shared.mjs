@@ -1,7 +1,7 @@
 // @ts-check
 /** Shared helpers for the build, check and serve tools (zero dependencies). */
 import { readFile, readdir } from 'node:fs/promises';
-import { join, dirname, sep, basename } from 'node:path';
+import { join, dirname, sep, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -45,6 +45,16 @@ export async function walk(dir) {
 }
 
 /**
+ * Preview another theme without editing theme.json (docs/THEME_OF_THE_YEAR.md):
+ *   THEME_FILE=docs/theme-examples/sunrise.json npm run build   (and npm run check)
+ * @returns {string | null}
+ */
+export function themeOverride() {
+  const file = process.env.THEME_FILE;
+  return file ? resolve(ROOT, file) : null;
+}
+
+/**
  * Every src/data/*.json, keyed by file name (site, theme, pillars, …).
  * @returns {Promise<import('../../src/lib/types.mjs').SiteData>}
  */
@@ -58,6 +68,8 @@ export async function loadData() {
   for (const required of ['site', 'theme']) {
     if (!data[required]) throw new Error(`Missing src/data/${required}.json`);
   }
+  const preview = themeOverride();
+  if (preview) data.theme = await readJson(preview);
   return /** @type {any} */ (data);
 }
 
@@ -92,7 +104,7 @@ export function plannedRoutes(data) {
 /** Tokens (tokens.css) with the theme of the year applied on top. */
 export async function resolvedTokens() {
   const tokens = parseTokens(await readFile(join(SRC, 'assets/css/tokens.css'), 'utf8'));
-  const theme = await readJson(join(SRC, 'data/theme.json'));
+  const theme = await readJson(themeOverride() ?? join(SRC, 'data/theme.json'));
   for (const key of ['accent', 'deep', 'sky']) {
     if (theme[key]) tokens[key] = theme[key];
   }

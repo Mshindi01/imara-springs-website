@@ -6,8 +6,6 @@
  * The footer (section 13) comes from the layout.
  */
 import { html } from '../lib/html.mjs';
-import { absoluteUrl, absoluteAsset, hasAsset } from '../lib/url.mjs';
-import { isKnown } from '../lib/format.mjs';
 import { newHereBand } from '../partials/new-here-band.mjs';
 import { homeHero } from '../partials/sections/home-hero.mjs';
 import { homeWaysIn } from '../partials/sections/home-ways-in.mjs';
@@ -44,26 +42,13 @@ const SECTIONS = {
  * @returns {import('../lib/types.mjs').PageMeta}
  */
 export function meta(ctx) {
-  const { site } = ctx;
-  const sameAs = site.social.filter((s) => isKnown(s.url)).map((s) => s.url);
   return {
     title: ctx.data.home.meta.title,
     fullTitle: true,
     description: ctx.data.home.meta.description,
     newHere: false, // Home places the band right after the pillars instead
     modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel', 'forms'],
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Church',
-      name: site.name,
-      alternateName: site.shortName,
-      url: absoluteUrl('/'),
-      description: site.description,
-      slogan: site.tagline,
-      ...(hasAsset('images/og-default.png') ? { image: absoluteAsset('images/og-default.png') } : {}),
-      ...(sameAs.length ? { sameAs } : {}),
-      // logo: added when the official logo files arrive (Part B, brand-assets)
-    },
+    // JSON-LD: the site-wide Church comes from partials/head.mjs on every page
   };
 }
 

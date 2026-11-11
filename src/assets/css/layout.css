@@ -31,6 +31,11 @@
     content-visibility: visible;
   }
 
+  /* The first section is on screen at load: render it for real (its estimated height would shift the page). */
+  main > .section:first-child {
+    content-visibility: visible;
+  }
+
   .section--mist {
     background: var(--mist);
   }

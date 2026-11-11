@@ -30,7 +30,7 @@ export function homeMinistries(ctx, s) {
       </div>
       ${carousel({
         id: 'home-ministries-carousel',
-        label: s.title,
+        label: 'Ministry highlights',
         perView: 3,
         slides: items.map((/** @type {any} */ m) => ministryCard(ctx, m)),
       })}

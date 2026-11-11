@@ -15,6 +15,8 @@ npm run build      # src/ → dist/
 npm run check      # links, alt text, meta, contrast, privacy rules… (must be clean)
 npm run icons      # rebuild the icon sprite after editing src/assets/icons/icons.json
 npm run og         # re-render the 1200×630 share image (needs Chrome; set CHROME_PATH if not found)
+THEME_FILE=docs/theme-examples/river.json npm run build   # preview another theme of the year
+python tools/subset-fonts.py <originals>                  # re-trim the fonts (dev only, needs fonttools)
 ```
 
 ## Where things live
@@ -36,7 +38,9 @@ npm run og         # re-render the 1200×630 share image (needs Chrome; set CHRO
 - [docs/DEPLOY_NETLIFY.md](docs/DEPLOY_NETLIFY.md): how to push and deploy
 - [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) · [docs/CONTENT.md](docs/CONTENT.md) · [docs/PRIVACY.md](docs/PRIVACY.md)
 - [docs/PROGRESS.md](docs/PROGRESS.md): what's done, what's next, and the `[CONFIRM]` register
-- [docs/CLIENT_NOTES.md](docs/CLIENT_NOTES.md): plain-language updates for the church
+- [docs/CLIENT_NOTES.md](docs/CLIENT_NOTES.md): plain-language updates for the church ("Start here" for reviewers)
+- Client kit: [FEEDBACK_TEMPLATE](docs/FEEDBACK_TEMPLATE.md) · [QUESTIONS_FOR_THE_CHURCH](docs/QUESTIONS_FOR_THE_CHURCH.md) · [PART_C_DECISIONS](docs/PART_C_DECISIONS.md) · [THEME_OF_THE_YEAR](docs/THEME_OF_THE_YEAR.md)
+- [docs/A11Y_REPORT.md](docs/A11Y_REPORT.md) · [docs/IMAGES.md](docs/IMAGES.md) (adding photos)
 - [imara-springs-plan/](imara-springs-plan/): the phase-by-phase build prompts
 
 ## Licences

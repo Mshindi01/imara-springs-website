@@ -1,6 +1,7 @@
 // @ts-check
 import { html, raw } from '../lib/html.mjs';
 import { asset, absoluteUrl, absoluteAsset, hasAsset } from '../lib/url.mjs';
+import { isKnown } from '../lib/format.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
@@ -18,6 +19,54 @@ const DEFAULT_OG = 'images/og-default.png';
 function jsonLd(data) {
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   return html`<script type="application/ld+json">${raw(json)}</script>`;
+}
+
+/**
+ * Structured data for every page (one @graph): the church itself (site-wide, @id
+ * <site>/#church), a BreadcrumbList built from the route (Home › parent pages › this
+ * page, using each page's title), and the page's own nodes (meta.jsonLd: Place per
+ * branch, Event per real event).
+ * @param {BuildContext} ctx @param {PageMeta} meta @param {boolean} is404
+ */
+function structuredData(ctx, meta, is404) {
+  const { site } = ctx;
+  const sameAs = site.social.filter((s) => isKnown(s.url)).map((s) => s.url);
+  /** @type {Record<string, unknown>[]} */
+  const graph = [
+    {
+      '@type': 'Church',
+      '@id': `${absoluteUrl('/')}#church`,
+      name: site.name,
+      alternateName: site.shortName,
+      url: absoluteUrl('/'),
+      description: site.description,
+      slogan: site.tagline,
+      ...(hasAsset(DEFAULT_OG) ? { image: absoluteAsset(DEFAULT_OG) } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+      // logo: added when the official logo files arrive
+    },
+  ];
+  if (!is404 && ctx.route !== '/' && ctx.titles) {
+    const parts = ctx.route.split('/').filter(Boolean);
+    const trail = parts.map((_, i) => `/${parts.slice(0, i + 1).join('/')}/`).filter((r) => ctx.titles?.has(r));
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ route: '/', name: 'Home' }, ...trail.map((r) => ({ route: r, name: ctx.titles?.get(r) ?? r }))].map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        item: absoluteUrl(item.route),
+      })),
+    });
+  }
+  if (meta.jsonLd) {
+    const own = /** @type {any} */ (meta.jsonLd);
+    for (const node of own['@graph'] ?? [own]) {
+      const { '@context': _ignored, ...rest } = node;
+      graph.push(rest);
+    }
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 /**
@@ -62,6 +111,6 @@ export function head({ ctx, meta, is404 = false }) {
     <link rel="stylesheet" href="${asset('css/theme.css')}">
     <script src="${asset('js/boot.js')}"></script>
     <script type="module" src="${asset('js/main.js')}"></script>
-    ${meta.jsonLd ? jsonLd(meta.jsonLd) : ''}
+    ${jsonLd(structuredData(ctx, meta, is404))}
   `;
 }

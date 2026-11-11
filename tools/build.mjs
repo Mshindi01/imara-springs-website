@@ -103,12 +103,19 @@ async function build() {
     seen.set(entry.route, entry.source);
   }
 
+  // meta may be an object or a function of the context (copy from data, JSON-LD URLs).
+  // Resolve them all first so every page knows the others' titles (breadcrumb data).
+  const dev = process.env.IMARA_DEV === '1';
+  for (const entry of entries) {
+    if (typeof entry.meta === 'function') entry.meta = entry.meta({ site, theme, data, tokens, route: entry.route, dev });
+    validateMeta(entry);
+  }
+  /** @type {Map<string, string>} */
+  const titles = new Map(entries.filter((e) => !e.is404).map((e) => [e.route, e.meta.title]));
+
   for (const entry of entries) {
     /** @type {BuildContext} */
-    const ctx = { site, theme, data, tokens, route: entry.route, dev: process.env.IMARA_DEV === '1' };
-    // meta may be an object or a function of the context (copy from data, JSON-LD URLs)
-    if (typeof entry.meta === 'function') entry.meta = entry.meta(ctx);
-    validateMeta(entry);
+    const ctx = { site, theme, data, tokens, route: entry.route, dev, titles };
     const body = entry.render(ctx);
     const page = layout({ ctx, meta: entry.meta, body, is404: entry.is404 });
     const out = entry.is404 ? join(DIST, '404.html') : join(DIST, ...entry.route.split('/').filter(Boolean), 'index.html');

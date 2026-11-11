@@ -263,7 +263,7 @@ async function checkImageWeight(distFiles) {
 
 /** Raw hex colours are allowed only in tokens.css and theme.json (and in image/icon files). */
 async function checkRawHex() {
-  const allowed = new Set(['src/assets/css/tokens.css', 'src/data/theme.json']);
+  const allowed = new Set(['src/assets/css/tokens.css', 'src/data/theme.json']); // (docs/theme-examples/ is not scanned)
   const skipDirs = ['src/assets/icons/', 'src/assets/images/', 'src/assets/fonts/'];
   const hexRe = /(^|[\s:(,"'=])#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})(?![\w-])/gi;
   for (const file of await walk(SRC)) {

@@ -24,8 +24,12 @@
     padding: 0;
   }
 
+  /* <picture> (photos with srcset) lays out as if its <img> were the direct child. */
+  picture {
+    display: contents;
+  }
+
   img,
-  picture,
   video,
   canvas {
     display: block;

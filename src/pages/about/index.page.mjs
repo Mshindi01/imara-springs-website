@@ -35,7 +35,7 @@ export function render(ctx) {
     ${history.milestones.length
       ? carousel({
           id: 'history-timeline',
-          label: history.title,
+          label: 'Milestones',
           perView: 3,
           className: 'timeline',
           slides: history.milestones.map(

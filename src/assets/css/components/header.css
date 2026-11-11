@@ -503,3 +503,45 @@
     overflow: hidden;
   }
 }
+
+/* Optional review bar above the header (site.reviewBanner) */
+@layer components {
+  .review-banner {
+    background: var(--leaf-50);
+    color: var(--deep);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .review-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    text-align: center;
+  }
+
+  .review-banner a {
+    color: var(--deep);
+    text-decoration: underline;
+  }
+}
+
+/* 320px reflow (WCAG 1.4.10): the wordmark and Menu button share a narrow bar. */
+@layer components {
+  @media (max-width: 359px) {
+    .brand__mark {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand__word {
+      font-size: 1.125rem;
+    }
+
+    .menu-toggle {
+      padding-inline: .7rem;
+    }
+  }
+}

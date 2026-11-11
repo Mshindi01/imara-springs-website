@@ -33,6 +33,9 @@
  * @property {NavItem[]} nav
  * @property {{ columns: { title: string, links: Link[] }[], legal: Link[] }} footer
  * @property {{ platform: string, label: string, url: string }[]} social
+ * @property {{ enabled: boolean, text: string, linkLabel: string, href: string }} [reviewBanner]
+ *   A slim "Draft preview" bar above the header for client reviews. Off by default;
+ *   href: where feedback goes (a form or mailto:), optional.
  */
 
 /**
@@ -163,6 +166,9 @@
  * @property {boolean} children
  * @property {boolean} consent
  * @property {string} [credit]
+ * @property {number} [width]   intrinsic size of the largest export (no layout shift)
+ * @property {number} [height]
+ * @property {number[]} [widths]  exported widths: <name>-<w>.avif/.webp/.<ext> (docs/IMAGES.md)
  */
 
 /**
@@ -219,6 +225,7 @@
  * @property {Record<string, string>} tokens  Custom properties from tokens.css (+ theme overrides).
  * @property {string} route  The page's path, e.g. "/about/".
  * @property {boolean} dev
+ * @property {Map<string, string>} [titles]  route → page title (all pages; breadcrumb data)
  */
 
 /**
