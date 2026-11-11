@@ -1,0 +1,141 @@
+/* Inner-page hero: deep gradient, a drifting dashed orbit, breadcrumbs, read-out h1. */
+
+@layer sections {
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(var(--space-6), 5vw, var(--space-7)) clamp(var(--space-7), 8vw, 6rem);
+    background:
+      radial-gradient(48rem 26rem at 100% 0%, color-mix(in srgb, var(--sky) 20%, transparent), transparent 70%),
+      radial-gradient(36rem 22rem at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--blue-700), var(--deep) 65%);
+    color: var(--on-deep);
+  }
+
+  .page-hero__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .page-hero__title {
+    max-width: 18ch;
+    color: var(--white);
+    font-size: var(--fs-hero);
+  }
+
+  .page-hero__lead {
+    max-width: 38rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  }
+
+  /* Breadcrumbs on deep */
+  .page-hero .breadcrumbs {
+    margin-block-end: var(--space-3);
+  }
+
+  .page-hero .breadcrumbs a,
+  .page-hero .breadcrumbs__sep {
+    color: var(--on-deep);
+  }
+
+  .page-hero .breadcrumbs a:hover {
+    color: var(--white);
+  }
+
+  .page-hero .breadcrumbs [aria-current="page"] {
+    color: var(--white);
+  }
+
+  .page-hero :focus-visible {
+    outline-color: var(--white);
+  }
+
+  /* Key facts (service times · venue) */
+  .page-hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: var(--space-2) 0 0;
+  }
+
+  .page-hero__facts > div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .page-hero__facts dd {
+    display: grid;
+    margin: 0;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .page-hero__fact-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--white) 12%, transparent);
+    color: var(--on-deep-accent);
+  }
+
+  .page-hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
+
+  /* The dashed orbit + two dots, turning very slowly */
+  .page-hero__orbit {
+    position: absolute;
+    inset-block-start: -40%;
+    inset-inline-end: -12%;
+    z-index: -1;
+    width: clamp(320px, 52vw, 720px);
+    aspect-ratio: 1;
+    border: 2px dashed color-mix(in srgb, var(--white) 14%, transparent);
+    border-radius: 50%;
+    animation: pc-orbit calc(var(--orbit-turn) * 1.5) linear infinite;
+  }
+
+  .page-hero__orbit span {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+  }
+
+  .page-hero__orbit span:first-child {
+    inset-block-start: 85.4%;
+    inset-inline-start: 14.6%;
+  }
+
+  .page-hero__orbit span:last-child {
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--sky);
+  }
+
+  @media (max-width: 639px) {
+    .page-hero__orbit {
+      inset-block-start: -18%;
+      inset-inline-end: -45%;
+      width: 90vw;
+    }
+
+    .page-hero__buttons {
+      display: grid;
+      justify-items: stretch;
+      width: 100%;
+    }
+  }
+}

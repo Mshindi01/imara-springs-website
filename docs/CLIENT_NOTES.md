@@ -4,6 +4,26 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 4: the Pillars page, a page for each branch, and Watch
+
+**Our Pillars:** the turning circle is now the heart of its own page. As it moves from Connect to Follow, Belong and Grow, the section below gently changes with it: a short write-up, a Bible verse (once you send them), three simple "ways to take this step", four round photos you can tap to see larger, and a Get Connected button. Visitors can pick a pillar themselves, and links like **/pillars/#grow** open straight on that pillar, which is handy for WhatsApp or announcements.
+
+**Locations:** a page listing all four branches plus Kisima Christian School and Compassion Ministries, and **a page for each branch** (ImaraLIFE, SyokimauLIFE, EmbakasiLIFE, NarokLIFE) with:
+- a welcome from the location pastors, Sunday service times and the venue
+- buttons for **Get directions**, **Watch sermons** and **Give to <branch>**
+- a map that only loads from Google when a visitor taps "Show map"
+- the branch's pastors, its latest three sermons (from the branch's YouTube channel), and what's happening at that branch
+- **the Dream Team**, which only appears once you send us names and photos
+- **Give now**, which for now kindly says "Online giving is coming soon. You can give at any Sunday service."
+
+**Watch:** visitors choose their branch and go straight to its sermons.
+
+**Still needed from you (per branch):** service times, venue and address, a Google Maps link, the location pastors (names, spouses, photos), a short welcome from them, the YouTube channel link, a "Give to <branch>" line, and the Dream Team if you'd like it shown. **For the pillars:** a verse for each, the pastors' write-up, and approval of the draft "ways to take this step".
+
+**Next:** the I'm New page (with the connect card), Ministries, Events, Give, About, Stories and Privacy.
+
+---
+
 ## Update 3: the home page
 
 **What you'll see:** the real home page has replaced "coming soon". From top to bottom:

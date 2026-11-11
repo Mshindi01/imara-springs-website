@@ -86,10 +86,6 @@ export { HEX, hexToRgb, luminance, contrast, CONTRAST_PAIRS } from '../../src/li
 export function plannedRoutes(data) {
   return new Set([
     '/im-new/',
-    '/pillars/',
-    '/locations/',
-    ...(data.locations?.branches ?? []).map((/** @type {{ slug: string }} */ b) => `/locations/${b.slug}/`),
-    '/watch/',
     '/ministries/',
     '/events/',
     '/give/',

@@ -77,17 +77,23 @@ export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
  * Location card (white, border).
  * @param {BuildContext} ctx
  * @param {Branch} b
- * @param {{ headingTag?: HeadingTag, image?: boolean }} [opts]
+ * @param {{ headingTag?: HeadingTag, image?: boolean, more?: string, href?: string, badge?: string }} [opts]
+ *   more: the "→" line (default "Directions & details"); href: where the card goes
+ *   (default the branch page); badge: an icon over the photo (e.g. "play" on /watch/)
  */
-export function locationCard(ctx, b, { headingTag = 'h3', image = true } = {}) {
+export function locationCard(ctx, b, { headingTag = 'h3', image = true, more = 'Directions & details', href, badge } = {}) {
   const service = b.services.find((s) => isKnown(s.time));
   return html`<article class="card card--location">
-    ${image ? html`<div class="card__media">${img(ctx, b.image, { decorative: true })}</div>` : ''}
+    ${image
+      ? html`<div class="card__media">${img(ctx, b.image, { decorative: true })}${
+          badge ? html`<span class="card__badge" aria-hidden="true">${icon(badge)}</span>` : ''
+        }</div>`
+      : ''}
     <div class="card__body">
-      ${heading(headingTag, 'card__title', html`<a class="card__link" href="${url(`/locations/${b.slug}/`)}">${b.name}</a>`)}
+      ${heading(headingTag, 'card__title', html`<a class="card__link" href="${url(href ?? `/locations/${b.slug}/`)}">${b.name}</a>`)}
       ${isKnown(b.area) ? html`<p class="card__meta">${icon('map-pin')}${b.area}</p>` : ''}
       <p class="card__meta">${icon('clock')}${service ? `${service.day} · ${service.time}` : 'Service times coming soon'}</p>
-      <p class="card__more" aria-hidden="true">Directions & details ${icon('arrow-right')}</p>
+      <p class="card__more" aria-hidden="true">${more} ${icon('arrow-right')}</p>
     </div>
   </article>`;
 }

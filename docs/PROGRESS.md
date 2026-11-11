@@ -1,8 +1,19 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A · A3 done → next A4 (Pillars, Locations & Watch).**
+> Updated at the end of every phase. **Current: Part A · A4 done → next A5 (I'm New, Ministries, Events, Give, About, Stories, Privacy).**
 
 ## Done
+
+### A4: Pillars, Locations (+ branch pages) & Watch (2026-11-11)
+- **`/pillars/`:** the page-size circle (left on desktop; the text stays first in reading order) + eyebrow, read-out "Four steps. One journey.", intro and "The circle turns slowly on its own until you choose a pillar." (shown only with JS and motion on). Three dashed circles with coloured dots drift at the page edges (`motion/drift.js`: one rAF loop, ~20–26s wander + scroll parallax clamped to ±20px, positions measured on load/resize, stops off-screen, still under reduced motion).
+- **Detail area** (`partials/pillar-detail.mjs` + `ui/pillar-details.js`): heading "Connect: *Find your people.*" (the tagline writes on), summary, the pastors' write-up when confirmed, Scripture (a "verse coming soon" line until confirmed), 3 "ways to take this step" cards with dashed-circle bullets in the pillar colour, a round 4-photo gallery opening our own `<dialog>` lightbox (`ui/lightbox.js`: ←/→, counter, backdrop/Esc close, focus returns), and a pill-shaped deep CTA band with Get Connected. With JS the four articles share one grid cell, so the area keeps the tallest height and never jumps; swaps crossfade (700ms, `--ease-in-out`, + 8px rise). Inactive pillars are hidden + `inert`. Hovering or tabbing through the details holds the circle's timer (new `pillarhold` event).
+- **Deep links** `#connect` … select that pillar and stop auto-advance; a person's pick updates the hash with `history.replaceState`. **JS off:** four stacked sections with anchors + the pillar list.
+- **`/locations/`:** a new shared inner-page hero (`partials/page-hero.mjs`: deep gradient, slow dashed orbit, breadcrumbs, read-out h1, facts, buttons; no image, so it paints instantly), the 4 branch cards ("Visit <branch> →", next service time or "coming soon"), then Kisima ↗ and Compassion.
+- **Branch pages** (`src/templates/location.mjs` → 4 pages from `locations.json`): hero (welcome, or a `[Draft]` line until the pastors' welcome arrives) + facts (Sunday services · venue) + buttons (Get directions only once the link is known · Watch sermons → `#sermons` · Give to <branch> → `#give`) · Find us (map facade) · Your pastors ("coming soon" note while empty) · `#sermons` (3 click-to-load facades + "Watch on YouTube ↗" once the channel is known) · Dream Team (**not rendered at all when empty**; tested by filling one branch, then restored) · Happening at <branch> (announcements for that branch + church-wide) · `#give` (deep gradient card; **Give now** opens a small "Online giving is coming soon. You can give at any Sunday service." dialog; without JS that sentence shows inline instead) · "New here?". Breadcrumbs, per-branch meta, JSON-LD `Church` (+ `Place`/address once confirmed) and `BreadcrumbList`.
+- **`/watch/`:** read-out "Choose your branch to watch the latest message", "Each branch shares its own Sunday messages.", 4 large branch cards with a play badge → `/locations/<slug>/#sermons`.
+- New: `partials/dialog.mjs` (`modal`, `lightbox`), `ui/dialog.js`, `src/data/watch.json`, page copy in `pillars.json` (`page`) and `locations.json` (`page`, `branchPage`). `locationCard` gained `more` / `href` / `badge`. Built routes removed from `plannedRoutes()`.
+- **Deep-linked pages render every section normally:** `content-visibility: auto` made `#give` land ~230px off (sections changed height after the jump), so branch pages and `/pillars/` opt out (`bodyClass`). Anchors now land exactly under the sticky header.
+- **Verified in headless Chrome:** 375 / 768 / 1280 / 1600px with no horizontal overflow; crossfade mid-swap; deep links (`/pillars/#belong`, `#grow`, `#sermons`, `#give`); keyboard (arrow + Enter on the dots → hash, announcement, details swap; hidden pillars out of the tab order); lightbox; Give dialog; JS off; reduced motion (no auto-advance, no drift, instant swaps). **Lighthouse mobile: `/pillars/` 96, a branch page 97, `/locations/` 97, `/watch/` 97 performance; accessibility 100 and best practices 100 on all four** (SEO only lowered by the draft `noindex`).
 
 ### A3: Home (2026-11-11)
 - **Data-driven:** `src/data/home.json` → `meta` + an ordered `sections` list (`id`, `visible`, copy, image refs). Reorder or hide a section by editing JSON. Each section is a partial in `src/partials/sections/home-*.mjs`; `src/pages/index.page.mjs` maps ids to partials (unknown ids fail the build). The A1 coming-soon page and its CSS are gone.
@@ -49,8 +60,8 @@
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: A4 (Pillars, Locations & Watch)
-`/pillars/` (the page-size circle drives the detail content via `pillarchange`, deep links `#connect`…), `/locations/` + the four generated branch pages (`src/templates/location.mjs`: times, map facade, pastors, `#sermons`, Dream Team hidden when empty, `#give`, branch announcements), and `/watch/`. Remove each built route from `plannedRoutes()` in `tools/lib/shared.mjs`.
+## Next: A5
+The remaining pages: `/im-new/` (the only page with the ChurchTrac connect card), `/ministries/`, `/events/`, `/give/`, `/about/` + `/about/our-people/` + `/about/resources/`, `/stories/` and `/privacy/` (see the A5 prompt). Remove each built route from `plannedRoutes()`.
 
 ## `[CONFIRM]` register
 
@@ -86,7 +97,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 17 | One-line meaning / tagline of each pillar (drafts in place) | `pillars.json` `tagline`, `summary` |
 | 18 | The pastors' write-up for each pillar | `pillars.json` `body` |
 | 19 | Scripture for each pillar (reference + translation) | `pillars.json` `scripture` |
-| 20 | "Ways to take this step" (3 per pillar) and photos | `pillars.json` `ways`, `photos` |
+| 20 | "Ways to take this step" (3 per pillar: drafts in place) and 4 photos per pillar | `pillars.json` `ways`, `photos` |
 
 ### About, people, resources
 | # | Item | Where |
@@ -116,4 +127,4 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 35 | Official logo for the share image and Google (JSON-LD `logo`); re-run `npm run og` | `tools/build-og.mjs`, `index.page.mjs` |
 
 ### Draft copy awaiting approval
-Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.
+Pillars page: the "ways to take this step" cards and the closing "Ready for your next step?" line. Branch pages: the fallback welcome and "Give to <branch>" lines (used until each branch sends its own). Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.

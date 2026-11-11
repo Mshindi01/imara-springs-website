@@ -1,0 +1,435 @@
+/* Our Pillars (/pillars/): the circle is the page's vibe. */
+
+@layer pages {
+  /* ── Top: page-size circle (left) + title (right) ───────── */
+  .pillars-top {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(var(--space-6), 5vw, var(--space-8));
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, var(--mist), transparent 70%),
+      var(--white);
+  }
+
+  .pillars-top__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .pillars-top__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    /* The circle sits on the left; the text stays first in the reading order. */
+    .pillars-top__circle {
+      order: -1;
+    }
+  }
+
+  .pillars-top__title {
+    max-width: 12ch;
+    font-size: var(--fs-hero);
+  }
+
+  .pillars-top__lead {
+    max-width: 30rem;
+    color: var(--muted);
+    font-size: 1.1875rem;
+  }
+
+  .pillars-top__note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-style: italic;
+  }
+
+  .pillars-top__note::before {
+    content: "";
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 1.5px dashed var(--sky);
+    border-radius: 50%;
+  }
+
+  /* The note describes the turning circle: only true with JS and motion on. */
+  html:not(.js) .pillars-top__note,
+  html.reduced-motion .pillars-top__note {
+    display: none;
+  }
+
+  /* ── Decorative drifting circles (motion/drift.js) ───────── */
+  .drift-circle {
+    position: absolute;
+    z-index: -1;
+    aspect-ratio: 1;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .drift-circle svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .drift-circle circle {
+    fill: none;
+    stroke: color-mix(in srgb, var(--sky) 65%, var(--white));
+    stroke-width: .35;
+    stroke-dasharray: .5 1.2;
+  }
+
+  .drift-circle__dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dot);
+    transform: translate(-50%, -50%);
+  }
+
+  .drift-circle__dot--1 {
+    inset-block-start: 14.6%;
+    inset-inline-start: 85.4%;
+  }
+
+  .drift-circle__dot--2 {
+    inset-block-start: 96%;
+    inset-inline-start: 70%;
+    width: 9px;
+    height: 9px;
+  }
+
+  .drift-circle--tl {
+    inset-block-start: -14%;
+    inset-inline-start: -12%;
+    width: clamp(260px, 34vw, 480px);
+  }
+
+  .drift-circle--br {
+    inset-block-end: -18%;
+    inset-inline-end: -10%;
+    width: clamp(220px, 26vw, 380px);
+  }
+
+  .drift-circle--ml {
+    inset-block-start: 18%;
+    inset-inline-end: -8%;
+    width: clamp(200px, 22vw, 320px);
+  }
+
+  @media (max-width: 639px) {
+    .drift-circle--tl {
+      inset-inline-start: -40%;
+    }
+
+    /* Its dots would land on the headline at phone width */
+    .drift-circle--tl .drift-circle__dot {
+      display: none;
+    }
+
+    .drift-circle--br,
+    .drift-circle--ml {
+      inset-inline-end: -45%;
+    }
+  }
+
+  /* ── Detail area ─────────────────────────────────────────── */
+  .pillars-details-wrap {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+  }
+
+  .pillar-details {
+    padding-block-start: clamp(var(--space-6), 5vw, var(--space-7));
+  }
+
+  .pillar-details__stack {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  /* With JS: one cell for all four, so the area keeps the tallest height (no jumps). */
+  html.js:not(.motion-failed) .pillar-details__stack > .pillar-detail {
+    grid-area: 1 / 1;
+  }
+
+  html.js:not(.motion-failed) .pillar-detail:not(.is-active, .is-leaving) {
+    visibility: hidden;
+  }
+
+  html.js:not(.motion-failed) .pillar-detail.is-leaving {
+    pointer-events: none;
+  }
+
+  .pillar-detail {
+    display: grid;
+    gap: var(--space-7);
+    align-content: start;
+    scroll-margin-block-start: 96px;
+  }
+
+  .pillar-detail__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .pillar-detail__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .pillar-detail__text {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .pillar-detail__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--dot) 22%, var(--white));
+    color: var(--deep);
+  }
+
+  .pillar-detail__title {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--fs-h2);
+  }
+
+  .pillar-detail__tagline {
+    color: var(--blue);
+    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  .pillar-detail__lead {
+    max-width: 34rem;
+    color: var(--ink);
+    font-size: 1.1875rem;
+  }
+
+  /* Scripture */
+  .pillar-detail__verse {
+    max-width: 34rem;
+    margin: var(--space-2) 0 0;
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--dot);
+  }
+
+  .pillar-detail__verse blockquote {
+    margin: 0;
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.45;
+  }
+
+  .pillar-detail__verse figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+
+  .pillar-detail__verse--pending {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-style: italic;
+  }
+
+  /* Round photo gallery: 4 circles in a loose cluster */
+  .pillar-gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+    width: min(100%, 460px);
+    justify-self: center;
+  }
+
+  .pillar-gallery__item--1 { grid-column: 1 / span 3; grid-row: 1; }
+  .pillar-gallery__item--2 { grid-column: 4 / span 3; grid-row: 1; margin-block-start: 30%; }
+  .pillar-gallery__item--3 { grid-column: 2 / span 2; grid-row: 2; margin-block-start: -12%; }
+  .pillar-gallery__item--4 { grid-column: 4 / span 2; grid-row: 2; margin-block-start: 8%; }
+
+  .pillar-gallery__link {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 6px var(--white),
+      0 0 0 7.5px color-mix(in srgb, var(--dot) 55%, var(--white)),
+      0 24px 40px -28px color-mix(in srgb, var(--deep) 60%, transparent);
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .pillar-gallery__link:hover {
+    transform: scale(1.04);
+  }
+
+  .pillar-gallery__link:focus-visible {
+    outline-offset: 10px;
+  }
+
+  .pillar-gallery__link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Ways to take this step */
+  .pillar-ways {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pillar-ways__title {
+    font-size: var(--fs-h3);
+  }
+
+  .pillar-ways__list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 760px) {
+    .pillar-ways__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .way-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-4);
+    align-content: start;
+    padding: var(--space-5);
+    padding-inline-end: var(--space-7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    transition:
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out),
+      border-color var(--dur-fast) var(--ease-soft);
+  }
+
+  .way-step:has(.card__link):hover {
+    transform: translateY(-3px);
+    border-color: transparent;
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--deep) 50%, transparent);
+  }
+
+  .way-step:has(.card__link:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Dashed-circle bullet in the pillar colour */
+  .way-step__bullet {
+    grid-row: span 2;
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border: 2px dashed var(--dot);
+    border-radius: 50%;
+  }
+
+  .way-step__bullet::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  .way-step__title {
+    align-self: center;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+  }
+
+  .way-step__text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .way-step__arrow {
+    position: absolute;
+    inset-block-start: var(--space-5);
+    inset-inline-end: var(--space-5);
+    color: var(--blue);
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .way-step:hover .way-step__arrow {
+    transform: translateX(4px);
+  }
+
+  /* Pill-shaped deep CTA band */
+  .pill-cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+    overflow: hidden;
+    padding: var(--space-6) clamp(var(--space-6), 5vw, var(--space-8));
+    border-radius: clamp(var(--radius-lg), 8vw, 999px);
+    background:
+      radial-gradient(30rem 14rem at 100% 0%, color-mix(in srgb, var(--dot) 30%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--blue-700), var(--deep) 70%);
+    color: var(--on-deep);
+  }
+
+  .pill-cta__text {
+    display: grid;
+    flex: 1 1 22rem;
+    gap: var(--space-1);
+  }
+
+  .pill-cta__title {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  @media (max-width: 639px) {
+    .pill-cta {
+      border-radius: var(--radius-lg);
+      text-align: center;
+      justify-content: center;
+    }
+  }
+}
+
+/* Deep links (#grow) must land exactly: render every section normally (see layout.css). */
+@layer pages {
+  .page-pillars main > .section {
+    content-visibility: visible;
+  }
+}

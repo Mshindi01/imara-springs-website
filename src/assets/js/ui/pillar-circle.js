@@ -12,8 +12,9 @@
  *  - Pauses on hover, focus within, a hidden tab and off-screen; stops after a user
  *    picks a pillar; a visible Pause/Play button (WCAG 2.2.2) also stops the orbit.
  *  - aria-live announces the pillar name only when a person picks one.
- *  - variant "page": emits `pillarchange` ({ slug, index, name, user }) and follows
- *    /pillars/#slug deep links.
+ *  - variant "page": emits `pillarchange` ({ slug, index, name, user }), follows
+ *    /pillars/#slug deep links, updates the hash (replaceState) when a person picks,
+ *    and honours `pillarhold` events ({ key, on }) from the rest of the page.
  *  - Reduced motion: no auto-advance, no orbit, instant swaps.
  */
 import { writeOn } from '../motion/write-on.js';
@@ -144,6 +145,9 @@ function setup(root, ctx) {
     if (user) {
       playing = false; // a person chose: stop auto-advance
       if (!silent) live.textContent = `${dots[i].textContent?.trim()}`;
+      // /pillars/: keep the address shareable (no new history entry, no scroll)
+      const slug = templates[i].dataset.pillar;
+      if (variant === 'page' && slug && location.hash !== `#${slug}`) history.replaceState(null, '', `#${slug}`);
     }
     if (changed) {
       old.classList.remove('is-timing');
@@ -192,6 +196,12 @@ function setup(root, ctx) {
   root.addEventListener('focusin', () => hold('focus', true));
   root.addEventListener('focusout', (e) => !root.contains(/** @type {Node | null} */ (e.relatedTarget)) && hold('focus', false));
   document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
+  // Other parts of the page can hold the timer too (the /pillars/ detail area while
+  // someone reads it): dispatch `pillarhold` with { key, on } on the circle.
+  root.addEventListener('pillarhold', (e) => {
+    const { key, on } = /** @type {CustomEvent<{ key: string, on: boolean }>} */ (e).detail ?? {};
+    if (key) hold(`ext-${key}`, Boolean(on));
+  });
 
   let started = false;
   holds.add('offscreen');

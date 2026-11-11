@@ -3,6 +3,23 @@
     "title": "Four steps. One journey.",
     "lead": "[Draft] Connect. Follow. Belong. Grow. Wherever you are on the journey, there's a next step for you."
   },
+  "page": {
+    "meta": {
+      "title": "Our Pillars",
+      "description": "Connect, Follow, Belong, Grow: the four steps of the journey at Imara Springs Life Chapel, and a next step for wherever you are."
+    },
+    "eyebrow": "Our Pillars",
+    "note": "The circle turns slowly on its own until you choose a pillar.",
+    "waysTitle": "Ways to take this step",
+    "galleryLabel": "Photos",
+    "scripturePending": "A verse for this step is coming soon.",
+    "cta": {
+      "title": "Ready for your next step?",
+      "text": "[Draft] We'd love to walk with you. Tell us a little about yourself and someone will be in touch.",
+      "label": "Get Connected",
+      "href": "/im-new/"
+    }
+  },
   "orderConfirmed": false,
   "pillars": [
     {
@@ -15,7 +32,11 @@
       "summary": "[Draft] It starts with hello. Come on a Sunday, meet the people around you and let us get to know you.",
       "body": "[CONFIRM: the pastors' write-up for Connect]",
       "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
-      "ways": [],
+      "ways": [
+        { "title": "[Draft] Visit on a Sunday", "body": "[Draft] Find the branch nearest you and come as you are.", "href": "/locations/" },
+        { "title": "[Draft] Fill in our connect card", "body": "[Draft] Tell us a little about yourself so we can say hello.", "href": "/im-new/" },
+        { "title": "[Draft] Watch a message", "body": "[Draft] Get a feel for us with a recent Sunday message.", "href": "/watch/" }
+      ],
       "photos": []
     },
     {
@@ -28,7 +49,11 @@
       "summary": "[Draft] Following Jesus is a daily walk. Take your next step of faith, whether that's your first prayer or baptism.",
       "body": "[CONFIRM: the pastors' write-up for Follow]",
       "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
-      "ways": [],
+      "ways": [
+        { "title": "[Draft] Talk to us about faith", "body": "[Draft] Questions about Jesus or baptism? We'd love to talk.", "href": "/im-new/" },
+        { "title": "[Draft] Keep up with Sunday messages", "body": "[Draft] Catch up on what your branch is learning together.", "href": "/watch/" },
+        { "title": "[Draft] Read what we believe", "body": "[Draft] Our Statement of Faith, in plain words.", "href": "/about/resources/" }
+      ],
       "photos": []
     },
     {
@@ -41,7 +66,11 @@
       "summary": "[Draft] Church is a family, not an event. Find a group where people know your name and walk with you.",
       "body": "[CONFIRM: the pastors' write-up for Belong]",
       "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
-      "ways": [],
+      "ways": [
+        { "title": "[Draft] Join a ministry", "body": "[Draft] Find people at your stage of life.", "href": "/ministries/" },
+        { "title": "[Draft] Come to an event", "body": "[Draft] See what's coming up across our branches.", "href": "/events/" },
+        { "title": "[Draft] Make one branch your home", "body": "[Draft] Get to know the people and pastors near you.", "href": "/locations/" }
+      ],
       "photos": []
     },
     {
@@ -54,7 +83,11 @@
       "summary": "[Draft] Grow in your faith and use your gifts to serve others, at church and beyond.",
       "body": "[CONFIRM: the pastors' write-up for Grow]",
       "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
-      "ways": [],
+      "ways": [
+        { "title": "[Draft] Serve on the Dream Team", "body": "[Draft] Use your gifts to welcome people on a Sunday.", "href": "/im-new/" },
+        { "title": "[Draft] Explore our ministries", "body": "[Draft] There's a place for your gifts to grow.", "href": "/ministries/" },
+        { "title": "[Draft] Learn about giving", "body": "[Draft] Why generosity is part of growing in faith.", "href": "/give/" }
+      ],
       "photos": []
     }
   ]

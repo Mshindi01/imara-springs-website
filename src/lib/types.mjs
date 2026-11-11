@@ -178,8 +178,9 @@
  * @property {Site} site
  * @property {Theme} theme
  * @property {any} home
- * @property {{ intro: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
- * @property {{ intro: any, branches: Branch[], family: FamilyEntry[] }} locations
+ * @property {{ intro: any, page: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
+ * @property {{ intro: any, page: any, branchPage: any, branches: Branch[], family: FamilyEntry[] }} locations
+ * @property {any} watch
  * @property {{ intro: any, ministries: Ministry[] }} ministries
  * @property {{ events: ChurchEvent[] }} events
  * @property {{ announcements: Announcement[] }} announcements

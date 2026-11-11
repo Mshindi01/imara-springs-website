@@ -42,7 +42,11 @@ const MODULES = {
   reveal: './motion/reveal.js',
   'read-out': './motion/read-out.js',
   'write-on': './motion/write-on.js',
+  drift: './motion/drift.js',
   carousel: './ui/carousel.js',
+  dialog: './ui/dialog.js',
+  lightbox: './ui/lightbox.js',
+  'pillar-details': './ui/pillar-details.js',
   header: './ui/header.js',
   'pillar-circle': './ui/pillar-circle.js',
   tabs: './ui/tabs.js',
@@ -78,6 +82,8 @@ const LAZY = {
   forms: 'form[data-coming-soon]',
   facade: '[data-facade]',
   tabs: '[data-tabs]',
+  lightbox: 'a[data-lightbox]',
+  dialog: '[data-dialog-fallback]', // the opener button stays hidden until the module runs
 };
 
 /** @param {string} name @param {string} path */

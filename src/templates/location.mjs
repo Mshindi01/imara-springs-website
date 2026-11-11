@@ -1,20 +1,249 @@
 // @ts-check
 /**
- * Generated branch pages: /locations/<slug>/ from locations.json.
- * Built in A4. Until then it generates nothing.
+ * Generated branch pages: /locations/<slug>/ for every branch in locations.json
+ * (CONTENT §3 "Each branch page"), sections in this order:
+ *   1 hero + key facts · 2 buttons (in the hero) · 3 map · 4 pastors · 5 #sermons ·
+ *   6 Dream Team (only when the list has people) · 7 happening · 8 #give · 9 "New here?" (layout)
  *
  * Contract for every file in src/templates/: export `routes(ctx)` returning
  * GeneratedPage[] ({ route, meta, render }). tools/build.mjs renders each one
  * through the layout, exactly like a page module.
  */
+import { html } from '../lib/html.mjs';
+import { absoluteUrl } from '../lib/url.mjs';
+import { isKnown, stripDraft } from '../lib/format.mjs';
+import { sortedAnnouncements } from '../lib/data.mjs';
+import { icon } from '../partials/icon.mjs';
+import { button, arrowLink } from '../partials/button.mjs';
+import { pageHero } from '../partials/page-hero.mjs';
+import { mapFacade } from '../partials/map-facade.mjs';
+import { videoFacade } from '../partials/video-facade.mjs';
+import { personCard, announcementCard } from '../partials/cards.mjs';
+import { modal } from '../partials/dialog.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
+/** @typedef {import('../lib/types.mjs').Branch} Branch */
+
+const SERMON_SLOTS = ['Latest message', 'The week before', 'Two weeks ago'];
+
+/** "{branch}" → the branch name. @param {string} text @param {Branch} b */
+const fill = (text, b) => stripDraft(text).replaceAll('{branch}', b.name);
 
 /**
- * @param {BuildContext} _ctx
+ * @param {BuildContext} ctx
  * @returns {GeneratedPage[]}
  */
-export function routes(_ctx) {
-  return [];
+export function routes(ctx) {
+  return ctx.data.locations.branches.map((b) => ({
+    route: `/locations/${b.slug}/`,
+    meta: pageMeta(ctx, b),
+    render: (/** @type {BuildContext} */ c) => renderBranch(c, b),
+  }));
+}
+
+/** @param {BuildContext} ctx @param {Branch} b @returns {import('../lib/types.mjs').PageMeta} */
+function pageMeta(ctx, b) {
+  const { site } = ctx;
+  const where = isKnown(b.area) && b.area !== b.name ? ` in ${b.area}` : '';
+  const venueKnown = isKnown(b.venue.name);
+  const addressKnown = isKnown(b.venue.address);
+  return {
+    title: b.name,
+    description: `${b.name} is one of the homes of ${site.name}${where}. Service times, directions, sermons and giving.`,
+    bodyClass: 'page-branch', // in-page anchors (#sermons, #give): see locations.css
+    modules: ['read-out', 'facade', 'dialog'],
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Church',
+          name: `${b.name} · ${site.name}`,
+          url: absoluteUrl(`/locations/${b.slug}/`),
+          description: `${b.name}, one of the homes of ${site.name}.`,
+          ...(venueKnown || addressKnown
+            ? {
+                location: {
+                  '@type': 'Place',
+                  ...(venueKnown ? { name: b.venue.name } : {}),
+                  ...(addressKnown ? { address: { '@type': 'PostalAddress', streetAddress: b.venue.address, addressCountry: 'KE' } } : {}),
+                },
+              }
+            : {}),
+          // address / geo / openingHours: added when the branch details are confirmed
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+            { '@type': 'ListItem', position: 2, name: 'Locations', item: absoluteUrl('/locations/') },
+            { '@type': 'ListItem', position: 3, name: b.name, item: absoluteUrl(`/locations/${b.slug}/`) },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+/** @param {BuildContext} ctx @param {Branch} b */
+function renderBranch(ctx, b) {
+  const copy = ctx.data.locations.branchPage;
+  const services = b.services.filter((s) => isKnown(s.time));
+  return html`${pageHero({
+      className: 'page-hero--branch',
+      eyebrow: isKnown(b.area) && b.area !== b.name ? `${copy.eyebrow} · ${b.area}` : copy.eyebrow,
+      title: b.name,
+      lead: isKnown(b.welcome) ? b.welcome : copy.welcomeFallback,
+      crumbs: [{ label: 'Home', href: '/' }, { label: 'Locations', href: '/locations/' }, { label: b.name }],
+      facts: [
+        {
+          icon: 'clock',
+          label: 'Sunday services',
+          value: services.length
+            ? html`${services.map((s) => html`<span>${s.day} · ${s.time}${isKnown(s.name) ? ` · ${s.name}` : ''}</span>`)}`
+            : 'Service times coming soon',
+        },
+        {
+          icon: 'map-pin',
+          label: 'Venue',
+          value: isKnown(b.venue.name) ? b.venue.name : 'Venue coming soon',
+        },
+      ],
+      buttons: [
+        ...(isKnown(b.venue.directionsUrl) ? [{ label: 'Get directions', href: b.venue.directionsUrl, external: true, variant: /** @type {const} */ ('primary') }] : []),
+        { label: 'Watch sermons', href: '#sermons', variant: 'outline-on-dark', iconName: 'play' },
+        { label: `Give to ${b.name}`, href: '#give', variant: 'outline-on-dark', iconName: 'hand-heart' },
+      ],
+    })}
+    ${findUs(b, copy)}
+    ${pastors(ctx, b, copy)}
+    ${sermons(ctx, b, copy)}
+    ${dreamTeam(ctx, b, copy)}
+    ${happening(ctx, b, copy)}
+    ${give(b, copy)}`;
+}
+
+/** 3 · Map (click-to-load) + the address. @param {Branch} b @param {any} copy */
+function findUs(b, copy) {
+  const label = isKnown(b.venue.name) ? b.venue.name : b.name;
+  return html`<section class="section branch-map" aria-labelledby="map-title">
+    <div class="container split branch-map__grid">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Visit us</p>
+        <h2 id="map-title">${copy.mapTitle}</h2>
+        <p class="muted">${isKnown(b.venue.address) ? b.venue.address : 'The address is coming soon.'}</p>
+        ${isKnown(b.venue.directionsUrl) ? html`<p>${arrowLink({ label: 'Get directions', href: b.venue.directionsUrl, external: true })}</p>` : ''}
+      </div>
+      <div data-reveal style="--i: 1">${mapFacade({ query: b.venue.mapQuery, label, directionsUrl: b.venue.directionsUrl })}</div>
+    </div>
+  </section>`;
+}
+
+/** 4 · Your pastors (with spouses). @param {BuildContext} ctx @param {Branch} b @param {any} copy */
+function pastors(ctx, b, copy) {
+  return html`<section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">${b.name}</p>
+        <h2 id="pastors-title">${copy.pastorsTitle}</h2>
+      </div>
+      ${b.pastors.length
+        ? html`<ul class="branch-people" role="list" data-reveal-stagger>
+            ${b.pastors.map((p) => html`<li>${personCard(ctx, p)}</li>`)}
+          </ul>`
+        : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
+    </div>
+  </section>`;
+}
+
+/** 5 · #sermons: the latest 3 messages as click-to-load facades. @param {BuildContext} ctx @param {Branch} b @param {any} copy */
+function sermons(ctx, b, copy) {
+  const channel = isKnown(b.youtube.channelUrl) ? b.youtube.channelUrl : null;
+  return html`<section class="section section--deep branch-sermons" id="sermons" aria-labelledby="sermons-title">
+    <div class="container">
+      <div class="section-bar" data-reveal>
+        <div class="stack">
+          <p class="eyebrow eyebrow--on-dark">Watch</p>
+          <h2 id="sermons-title">${copy.sermonsTitle}</h2>
+          <p>${fill(copy.sermonsText, b)}</p>
+        </div>
+        ${channel
+          ? button({ label: 'Watch on YouTube', href: channel, external: true, variant: 'outline-on-dark' })
+          : html`<p class="branch-sermons__pending">${icon('info')} ${copy.channelPending}</p>`}
+      </div>
+      <ul class="branch-sermons__list" role="list" data-reveal-stagger>
+        ${SERMON_SLOTS.map((slot, i) => {
+          const v = b.youtube.latest[i];
+          return html`<li>${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}</li>`;
+        })}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/** 6 · The Dream Team: rendered only when there are people in it. @param {BuildContext} ctx @param {Branch} b @param {any} copy */
+function dreamTeam(ctx, b, copy) {
+  if (!b.dreamTeam.length) return '';
+  return html`<section class="section branch-team" aria-labelledby="team-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Serving at ${b.name}</p>
+        <h2 id="team-title">${copy.dreamTeamTitle}</h2>
+        <p>${fill(copy.dreamTeamText, b)}</p>
+      </div>
+      <ul class="branch-team__grid" role="list" data-reveal-stagger>
+        ${b.dreamTeam.map((p) => html`<li>${personCard(ctx, p)}</li>`)}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/** 7 · Happening at <branch>. @param {BuildContext} ctx @param {Branch} b @param {any} copy */
+function happening(ctx, b, copy) {
+  const items = sortedAnnouncements(ctx.data.announcements.announcements, { branch: b.slug, limit: 3 });
+  return html`<section class="section branch-happening" aria-labelledby="happening-title">
+    <div class="container">
+      <div class="section-bar" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">What's on</p>
+          <h2 id="happening-title">${fill(copy.happeningTitle, b)}</h2>
+        </div>
+        ${arrowLink({ label: 'Full calendar', href: '/events/' })}
+      </div>
+      ${items.length
+        ? html`<ul class="branch-happening__grid" role="list" data-reveal-stagger>
+            ${items.map((a) => html`<li>${announcementCard(ctx, a)}</li>`)}
+          </ul>`
+        : html`<p class="branch-pending">${icon('calendar')} Nothing is scheduled right now. Check back soon.</p>`}
+    </div>
+  </section>`;
+}
+
+/** 8 · #give: deep gradient card. "Give now" opens a "coming soon" dialog. @param {Branch} b @param {any} copy */
+function give(b, copy) {
+  const dialogId = `give-soon-${b.slug}`;
+  return html`<section class="section branch-give" id="give" aria-labelledby="give-title">
+    <div class="container">
+      <div class="give-card" data-reveal>
+        <span class="give-card__orbit" aria-hidden="true"></span>
+        <span class="give-card__icon" aria-hidden="true">${icon('hand-heart')}</span>
+        <div class="give-card__text stack">
+          <p class="eyebrow eyebrow--on-dark">Generosity</p>
+          <h2 id="give-title">${fill(copy.giveTitle, b)}</h2>
+          <p>${isKnown(b.give.writeup) ? b.give.writeup : fill(copy.giveFallback, b)}</p>
+          <p class="give-card__note" data-dialog-fallback="${dialogId}">${icon('info')} ${copy.giveSoon.title}. ${copy.giveSoon.text}</p>
+        </div>
+        <div class="give-card__buttons">
+          ${button({ label: 'Give now', variant: 'primary', iconName: 'hand-heart', extra: { 'data-dialog-open': dialogId, hidden: true } })}
+          ${button({ label: 'Why we give', href: '/give/', variant: 'outline-on-dark' })}
+        </div>
+      </div>
+    </div>
+    ${modal({
+      id: dialogId,
+      title: copy.giveSoon.title,
+      body: html`<p>${copy.giveSoon.text}</p>`,
+      actions: button({ label: 'Why we give', href: '/give/', variant: 'secondary' }),
+    })}
+  </section>`;
 }

@@ -23,6 +23,10 @@
 @import "components/pillar-circle.css";
 @import "components/hero.css";
 @import "components/bands.css";
+@import "components/page-hero.css";
+@import "components/dialog.css";
 
 @import "pages/home.css";
+@import "pages/pillars.css";
+@import "pages/locations.css";
 @import "pages/styleguide.css";

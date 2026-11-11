@@ -1,0 +1,254 @@
+/* Locations hub (/locations/), branch pages (/locations/<slug>/) and Watch (/watch/). */
+
+@layer pages {
+  /* ── Hub + Watch: the four branch cards ──────────────────── */
+  .locations-hub__cards,
+  .watch-chooser__cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .locations-hub__cards,
+    .watch-chooser__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .locations-hub__cards {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .locations-hub,
+  .watch-chooser {
+    padding-block-start: var(--space-7);
+  }
+
+  .locations-family__cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 760px) {
+    .locations-family__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Watch: larger cards with a play badge over the photo */
+  .watch-chooser .card__title {
+    font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  }
+
+  .card__badge {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .card__badge .icon {
+    width: 64px;
+    height: 64px;
+    padding: 18px;
+    padding-inline-start: 21px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--deep);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--white) 30%, transparent), var(--shadow-cta);
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .card:hover .card__badge .icon {
+    transform: scale(1.08);
+  }
+
+  .card--location .card__media {
+    position: relative;
+  }
+
+  /* ── Branch page ─────────────────────────────────────────── */
+  .page-hero--branch .page-hero__title {
+    max-width: none;
+  }
+
+  .branch-map__grid {
+    align-items: center;
+  }
+
+  .branch-people,
+  .branch-team__grid {
+    display: grid;
+    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  }
+
+  .branch-team__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  }
+
+  .branch-team__grid .card--person {
+    padding: var(--space-5) var(--space-3);
+    border: 0;
+    background: none;
+  }
+
+  .branch-pending {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 40rem;
+    padding: var(--space-5);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    color: var(--muted);
+  }
+
+  /* Sermons: three facades (a swipeable row on small screens) */
+  .branch-sermons__list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 900px) {
+    .branch-sermons__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .branch-sermons__list {
+      grid-auto-flow: column;
+      grid-auto-columns: min(82%, 420px);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding-block-end: var(--space-3);
+    }
+
+    .branch-sermons__list > li {
+      scroll-snap-align: start;
+    }
+  }
+
+  .branch-sermons__pending {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+  }
+
+  .branch-sermons .facade__caption,
+  .branch-sermons .facade__title {
+    color: var(--white);
+  }
+
+  .branch-sermons .facade__note {
+    color: var(--on-deep);
+  }
+
+  /* Happening */
+  .branch-happening__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 760px) {
+    .branch-happening__grid {
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+  }
+
+  /* Give: deep gradient card */
+  .branch-give {
+    padding-block-start: 0;
+  }
+
+  .give-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(var(--space-6), 5vw, var(--space-8));
+    border-radius: clamp(var(--radius-lg), 5vw, 56px);
+    background:
+      radial-gradient(34rem 20rem at 100% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      linear-gradient(140deg, var(--blue-700), var(--deep) 65%);
+    color: var(--on-deep);
+  }
+
+  @media (min-width: 900px) {
+    .give-card {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
+  .give-card h2 {
+    color: var(--white);
+  }
+
+  .give-card__text {
+    max-width: 36rem;
+  }
+
+  .give-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--deep);
+  }
+
+  .give-card__icon .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .give-card__note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--on-deep-accent);
+    font-weight: 600;
+  }
+
+  .give-card__buttons {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .give-card__orbit {
+    position: absolute;
+    inset-block-end: -60%;
+    inset-inline-end: -10%;
+    width: 50%;
+    aspect-ratio: 1;
+    border: 2px dashed color-mix(in srgb, var(--white) 14%, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  #sermons,
+  #give {
+    scroll-margin-block-start: 72px;
+  }
+}
+
+/*
+ * Branch pages are deep-linked (#sermons, #give from Home and /watch/). Sections that
+ * skip rendering off-screen (layout.css) change height after the jump and push the
+ * target out of place, so render these pages normally. They are light enough.
+ */
+@layer pages {
+  .page-branch main > .section {
+    content-visibility: visible;
+  }
+}

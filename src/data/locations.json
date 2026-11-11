@@ -9,11 +9,27 @@
       "name": "ImaraLIFE",
       "area": "[CONFIRM: area / neighbourhood]",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
-      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
-      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "[CONFIRM]",
+          "name": "[CONFIRM]"
+        }
+      ],
+      "venue": {
+        "name": "[CONFIRM]",
+        "address": "[CONFIRM]",
+        "directionsUrl": "[CONFIRM]",
+        "mapQuery": "[CONFIRM]"
+      },
       "pastors": [],
-      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
-      "give": { "writeup": "[CONFIRM]" },
+      "youtube": {
+        "channelUrl": "[CONFIRM]",
+        "latest": []
+      },
+      "give": {
+        "writeup": "[CONFIRM]"
+      },
       "dreamTeam": [],
       "image": "images/placeholders/location-imara.svg"
     },
@@ -22,11 +38,27 @@
       "name": "SyokimauLIFE",
       "area": "Syokimau",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
-      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
-      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "[CONFIRM]",
+          "name": "[CONFIRM]"
+        }
+      ],
+      "venue": {
+        "name": "[CONFIRM]",
+        "address": "[CONFIRM]",
+        "directionsUrl": "[CONFIRM]",
+        "mapQuery": "[CONFIRM]"
+      },
       "pastors": [],
-      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
-      "give": { "writeup": "[CONFIRM]" },
+      "youtube": {
+        "channelUrl": "[CONFIRM]",
+        "latest": []
+      },
+      "give": {
+        "writeup": "[CONFIRM]"
+      },
       "dreamTeam": [],
       "image": "images/placeholders/location-syokimau.svg"
     },
@@ -35,11 +67,27 @@
       "name": "EmbakasiLIFE",
       "area": "Embakasi",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
-      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
-      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "[CONFIRM]",
+          "name": "[CONFIRM]"
+        }
+      ],
+      "venue": {
+        "name": "[CONFIRM]",
+        "address": "[CONFIRM]",
+        "directionsUrl": "[CONFIRM]",
+        "mapQuery": "[CONFIRM]"
+      },
       "pastors": [],
-      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
-      "give": { "writeup": "[CONFIRM]" },
+      "youtube": {
+        "channelUrl": "[CONFIRM]",
+        "latest": []
+      },
+      "give": {
+        "writeup": "[CONFIRM]"
+      },
       "dreamTeam": [],
       "image": "images/placeholders/location-embakasi.svg"
     },
@@ -48,11 +96,27 @@
       "name": "NarokLIFE",
       "area": "Narok",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
-      "services": [{ "day": "Sunday", "time": "[CONFIRM]", "name": "[CONFIRM]" }],
-      "venue": { "name": "[CONFIRM]", "address": "[CONFIRM]", "directionsUrl": "[CONFIRM]", "mapQuery": "[CONFIRM]" },
+      "services": [
+        {
+          "day": "Sunday",
+          "time": "[CONFIRM]",
+          "name": "[CONFIRM]"
+        }
+      ],
+      "venue": {
+        "name": "[CONFIRM]",
+        "address": "[CONFIRM]",
+        "directionsUrl": "[CONFIRM]",
+        "mapQuery": "[CONFIRM]"
+      },
       "pastors": [],
-      "youtube": { "channelUrl": "[CONFIRM]", "latest": [] },
-      "give": { "writeup": "[CONFIRM]" },
+      "youtube": {
+        "channelUrl": "[CONFIRM]",
+        "latest": []
+      },
+      "give": {
+        "writeup": "[CONFIRM]"
+      },
       "dreamTeam": [],
       "image": "images/placeholders/location-narok.svg"
     }
@@ -74,5 +138,33 @@
       "style": "blue",
       "blurb": "[CONFIRM: one-line description of Compassion Ministries]"
     }
-  ]
+  ],
+  "page": {
+    "meta": {
+      "title": "Locations",
+      "description": "One church, many homes: find your nearest Imara Springs Life Chapel branch in ImaraLIFE, SyokimauLIFE, EmbakasiLIFE or NarokLIFE."
+    },
+    "eyebrow": "Our locations",
+    "cardMore": "Visit {branch}",
+    "familyTitle": "Kisima Christian School & Compassion Ministries"
+  },
+  "branchPage": {
+    "eyebrow": "Imara Springs Life Chapel",
+    "welcomeFallback": "[Draft] One church family with many homes. We would love to see you this Sunday.",
+    "pastorsTitle": "Your pastors",
+    "pastorsPending": "Our pastors’ names and photos are coming soon.",
+    "sermonsTitle": "Sermons",
+    "sermonsText": "The latest messages from {branch}. Videos load from YouTube only when you press play.",
+    "channelPending": "Our YouTube channel link is coming soon.",
+    "dreamTeamTitle": "The Dream Team",
+    "dreamTeamText": "The people who make Sundays at {branch} feel like home.",
+    "happeningTitle": "Happening at {branch}",
+    "giveTitle": "Give to {branch}",
+    "giveFallback": "[Draft] Every gift helps {branch} welcome new people, care for families and share the good news.",
+    "giveSoon": {
+      "title": "Online giving is coming soon",
+      "text": "You can give at any Sunday service."
+    },
+    "mapTitle": "Find us"
+  }
 }
