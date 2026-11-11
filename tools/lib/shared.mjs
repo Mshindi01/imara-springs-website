@@ -84,17 +84,9 @@ export { HEX, hexToRgb, luminance, contrast, CONTRAST_PAIRS } from '../../src/li
  * @param {any} data
  */
 export function plannedRoutes(data) {
-  return new Set([
-    '/im-new/',
-    '/ministries/',
-    '/events/',
-    '/give/',
-    '/about/',
-    '/about/our-people/',
-    '/about/resources/',
-    '/stories/',
-    '/privacy/',
-  ]);
+  // Every Part A page is built (A5). Add a route here while a linked page is still to come.
+  void data;
+  return new Set([]);
 }
 
 /** Tokens (tokens.css) with the theme of the year applied on top. */

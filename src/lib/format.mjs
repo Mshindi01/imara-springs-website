@@ -91,3 +91,24 @@ export function slugify(value) {
 export function currentYear() {
   return Number(new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, year: 'numeric' }).format(new Date()));
 }
+
+/**
+ * "10:00 am" in Nairobi time.
+ * @param {string | Date} value ISO date-time
+ */
+export function formatTime(value) {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  return new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', hour12: true })
+    .format(date)
+    .replace(/\s?([ap])\.?m\.?/i, (_, x) => ` ${x.toLowerCase()}m`);
+}
+
+/**
+ * "January 2027" and a sortable key "2027-01" for grouping.
+ * @param {string | Date} value
+ */
+export function monthOf(value) {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit' }).format(date);
+  return { key: parts.slice(0, 7), label: formatDate(date, { month: 'long', year: 'numeric' }) };
+}

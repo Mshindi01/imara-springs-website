@@ -1,20 +1,66 @@
 {
-  "hero": { "title": "Generosity changes everything." },
+  "hero": {
+    "title": "Generosity changes everything.",
+    "eyebrow": "Give",
+    "lead": "[Draft] Every gift helps our church family welcome people, care for one another and share the good news."
+  },
   "why": {
     "body": "[CONFIRM: the pastors' write-up on why we give]",
-    "verse": { "reference": "2 Corinthians 9:7", "text": "[CONFIRM: in the church's preferred translation]" }
+    "verse": {
+      "reference": "2 Corinthians 9:7",
+      "text": "[CONFIRM: in the church's preferred translation]"
+    },
+    "title": "Why we give",
+    "pending": "A word from our pastors on giving is coming soon."
   },
   "destinations": [
-    { "id": "branches", "title": "Branches", "body": "[CONFIRM]" },
-    { "id": "kisima", "title": "Kisima", "body": "[CONFIRM]" },
-    { "id": "compassion", "title": "Compassion", "body": "[CONFIRM]" },
-    { "id": "missions", "title": "Missions & growth", "body": "[CONFIRM]" }
+    {
+      "id": "branches",
+      "title": "Branches",
+      "body": "[CONFIRM]"
+    },
+    {
+      "id": "kisima",
+      "title": "Kisima",
+      "body": "[CONFIRM]"
+    },
+    {
+      "id": "compassion",
+      "title": "Compassion",
+      "body": "[CONFIRM]"
+    },
+    {
+      "id": "missions",
+      "title": "Missions & growth",
+      "body": "[CONFIRM]"
+    }
   ],
   "financePolicyResource": "finance-policy",
   "faq": [
-    { "question": "What's the difference between a tithe and an offering?", "answer": "[CONFIRM]" },
-    { "question": "Can I give to a specific branch or ministry?", "answer": "[CONFIRM]" },
-    { "question": "How is the money reported?", "answer": "[CONFIRM]" }
+    {
+      "question": "What's the difference between a tithe and an offering?",
+      "answer": "[CONFIRM]"
+    },
+    {
+      "question": "Can I give to a specific branch or ministry?",
+      "answer": "[CONFIRM]"
+    },
+    {
+      "question": "How is the money reported?",
+      "answer": "[CONFIRM]"
+    }
   ],
-  "providers": []
+  "providers": [],
+  "meta": {
+    "title": "Give",
+    "description": "Why we give at Imara Springs Life Chapel, where your giving goes, and how to give at your branch. Generosity changes everything."
+  },
+  "destinationsTitle": "Where your giving goes",
+  "ways": {
+    "eyebrow": "Ways to give",
+    "title": "Choose your location",
+    "text": "Each branch shares its own giving details. Online giving is coming soon. You can give at any Sunday service."
+  },
+  "faqTitle": "Questions about giving",
+  "faqPending": "We’ll add the answer to this soon. Ask any of our pastors in the meantime."
 }

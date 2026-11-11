@@ -22,6 +22,15 @@
     contain-intrinsic-size: auto 720px;
   }
 
+  /*
+   * Pages people deep-link into (#give, #connect, /pillars/#grow, About tabs): skipped
+   * sections change height after the jump and push the target out of place, so these
+   * pages render normally (meta.bodyClass: 'page-anchored').
+   */
+  .page-anchored main > .section {
+    content-visibility: visible;
+  }
+
   .section--mist {
     background: var(--mist);
   }

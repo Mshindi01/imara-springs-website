@@ -20,7 +20,7 @@ export function meta(ctx) {
   return {
     title: page.meta.title,
     description: page.meta.description,
-    bodyClass: 'page-pillars', // deep-linked (#connect …): see pillars.css
+    bodyClass: 'page-anchored', // #connect …: see layout.css
     modules: ['read-out', 'write-on', 'pillar-circle', 'pillar-details', 'lightbox', 'drift'],
   };
 }

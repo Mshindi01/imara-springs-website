@@ -20,5 +20,20 @@
     }
   ],
   "pastorate": [],
-  "elders": []
+  "elders": [],
+  "meta": {
+    "title": "Our people",
+    "description": "Meet the people who lead Imara Springs Life Chapel: our lead pastors Pst Aluma and Pst Muthengi, the pastorate and our elders."
+  },
+  "page": {
+    "eyebrow": "Our people",
+    "title": "The people who serve our church family",
+    "lead": "[Draft] Pastors and elders who love God and love people.",
+    "leadTitle": "Lead Pastors",
+    "leadPending": "Photos and bios of our lead pastors are coming soon.",
+    "pastorateTitle": "The Pastorate",
+    "pastoratePending": "The pastorate will be introduced here soon.",
+    "eldersTitle": "Elders",
+    "eldersPending": "Our elders will be introduced here soon."
+  }
 }

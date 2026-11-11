@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "I'm New",
+    "description": "New to Imara Springs Life Chapel? You're welcome here. See what to expect on your first Sunday and fill in our connect card so we can say hello."
+  },
+  "hero": {
+    "eyebrow": "I'm new",
+    "title": "You're welcome here.",
+    "welcome": "[Draft] Whoever you are and wherever you're coming from, there's a seat saved for you. We're one church family across many homes, and we'd love to get to know you.",
+    "signature": "— Your Imara Springs family",
+    "image": "church-family-circle"
+  },
+  "firstSunday": {
+    "eyebrow": "Your first Sunday",
+    "title": "What to expect",
+    "slides": [
+      {
+        "id": "arrive",
+        "eyebrow": "1 · Arrive",
+        "title": "We'll be looking out for you.",
+        "text": "[Draft] Someone from our welcome team will say hello, help you find a seat and answer any questions.",
+        "image": "welcome"
+      },
+      {
+        "id": "worship",
+        "eyebrow": "2 · Worship",
+        "title": "Come as you are.",
+        "text": "[Draft] We sing, pray and open the Bible together. You don't need to know anything beforehand.",
+        "image": "church-family"
+      },
+      {
+        "id": "kids",
+        "eyebrow": "3 · Kids",
+        "title": "Your kids will love it too.",
+        "text": "[Draft] Kids have their own time to learn about Jesus in a safe, fun space. Our team will show you where to go.",
+        "image": "kids"
+      },
+      {
+        "id": "connect",
+        "eyebrow": "4 · Get connected",
+        "title": "Let's stay in touch.",
+        "text": "Fill in a quick connect card and someone from the Dream Team will reach out to get to know you.",
+        "button": "Fill in the connect card"
+      }
+    ]
+  },
+  "connect": {
+    "eyebrow": "Get connected",
+    "title": "Two easy ways to say hello",
+    "card": {
+      "title": "Fill in our connect card",
+      "text": "[Draft] It takes about a minute. Tell us a little about yourself and someone from the Dream Team will get in touch.",
+      "button": "Fill in the connect card",
+      "note": "Opens our connect card (ChurchTrac) in a new tab."
+    },
+    "emails": {
+      "title": "Get the welcome emails",
+      "text": "[Draft] A few short emails to help you get to know our church family.",
+      "successMessage": "Coming soon: we're setting up our welcome emails. Nothing was sent or saved, so please use the connect card for now."
+    }
+  },
+  "locations": {
+    "title": "Find your nearest location",
+    "text": "One church, many homes."
+  }
+}

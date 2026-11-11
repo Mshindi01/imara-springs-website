@@ -1,7 +1,7 @@
 // @ts-check
 import { html, attrs } from '../lib/html.mjs';
 import { url, asset } from '../lib/url.mjs';
-import { formatDate, isoDate, isKnown, stripDraft } from '../lib/format.mjs';
+import { formatDate, formatTime, isoDate, isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
 
@@ -168,6 +168,43 @@ export function storyCard(ctx, s, { headingTag = 'h3' } = {}) {
       ${heading(headingTag, 'card__title', title)}
       <p class="card__text">${s.summary}</p>
       ${s.href ? html`<p class="card__more" aria-hidden="true">Read the story ${icon('arrow-right')}</p>` : ''}
+    </div>
+  </article>`;
+}
+
+/** @param {string} slug */
+const titleCase = (slug) => slug.replace(/-and-/g, ' & ').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+/**
+ * Event card: a date badge, title (→ the event page), time, branch / ministry chips.
+ * Sample data (Part A) carries a visible "Sample" label.
+ * @param {BuildContext} ctx
+ * @param {import('../lib/types.mjs').ChurchEvent} e
+ * @param {{ headingTag?: HeadingTag, featured?: boolean, filter?: boolean }} [opts]
+ *   filter: add the data-filter-item / data-show tokens used by the /events/ chips
+ */
+export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter = false } = {}) {
+  const branches = ctx.data.locations.branches.map((b) => b.slug);
+  const tokens = [...(e.branch === 'all' ? branches : [e.branch]), ...(e.type === 'ministry' ? ['ministry'] : [])].join(' ');
+  return html`<article${attrs({
+    class: ['card', 'card--event', featured && 'card--featured'],
+    'data-filter-item': filter ? '' : null,
+    'data-show': filter ? tokens : null,
+  })}>
+    <p class="event-date" aria-hidden="true">
+      <span class="event-date__day">${formatDate(e.start, { day: 'numeric' })}</span>
+      <span class="event-date__month">${formatDate(e.start, { month: 'short' })}</span>
+    </p>
+    <div class="card--event__body">
+      <div class="card__chips">
+        ${featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
+        <span class="chip">${branchName(ctx, e.branch)}</span>
+        ${e.ministry ? html`<span class="chip">${titleCase(e.ministry)}</span>` : ''}
+        ${e.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+      </div>
+      ${heading(headingTag, 'card__title', html`<a class="card__link" href="${url(`/events/${e.id}/`)}">${e.title}</a>`)}
+      <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(e.start)}">${formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'long' })} · ${formatTime(e.start)}</time></p>
+      ${featured ? html`<p class="card__text">${e.summary}</p>` : ''}
     </div>
   </article>`;
 }

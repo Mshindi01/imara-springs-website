@@ -51,7 +51,7 @@ function pageMeta(ctx, b) {
   return {
     title: b.name,
     description: `${b.name} is one of the homes of ${site.name}${where}. Service times, directions, sermons and giving.`,
-    bodyClass: 'page-branch', // in-page anchors (#sermons, #give): see locations.css
+    bodyClass: 'page-anchored', // #sermons, #give: see layout.css
     modules: ['read-out', 'facade', 'dialog'],
     jsonLd: {
       '@context': 'https://schema.org',

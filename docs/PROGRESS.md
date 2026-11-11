@@ -1,8 +1,21 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A · A4 done → next A5 (I'm New, Ministries, Events, Give, About, Stories, Privacy).**
+> Updated at the end of every phase. **Current: Part A · A5 done (every Part A page is built) → next A6 (polish & client kit).**
 
 ## Done
+
+### A5: I'm New, Give, About, Our People, Resources, Ministries, Events, Stories, Privacy (2026-11-11)
+- **`/im-new/`** (the only page with the ChurchTrac link; no "New here?" band): read-out "You're welcome here.", the church-wide welcome (`[Draft]`), *— Your Imara Springs family* writing itself on, a large circle photo placeholder labelled "The church family together on a Sunday" (placeholders can now carry a centred label: `"center": true`), Get Connected (→ #connect) · Find a location. **Your first Sunday:** our carousel in fade mode, four layouts (Arrive: short full-width photo + overlay · Worship: text left · Kids: photo left · Get connected: deep, "Fill in the connect card" ↗ new tab, `rel="noopener"`, hidden "opens in a new tab"). **#connect:** the deep ChurchTrac card + "Get the welcome emails" (newsletter form; "coming soon" on submit, nothing sent). "Find your nearest location" strip.
+- **`/give/`:** hero, Why we give (split; pastors' write-up + 2 Cor 9:7 pending), Where your giving goes (4 cards), Finance Policy card, Ways to give → "Choose your location" (4 branch buttons → `/locations/<slug>/#give`), FAQ (`<details>`, answers pending). No providers, paybills or forms.
+- **`/about/`:** tabs History · Vision & Mission · Statement of Faith; `/about/#history`, `#vision`, `#faith` open the right tab (tabs can now take an `anchor`). History is a carousel timeline once milestones exist; Vision & Mission are two big cards (vision reads out); Faith = summary + the PDF card. "More about us" cards. **Tabs no longer shift the layout:** with JS the tabbed state applies in CSS from the first paint (About CLS 0.35 → 0, performance 77 → 97).
+- **`/about/our-people/`:** only `approved: true` people render. The lead pastors are named in a sentence (public already) with a "photos and bios coming soon" note; the Pastorate (cards; a bio opens in a `<dialog>`, inline without JS; spouses; "Executive Pastor" tag) and Elders (simpler grid) show "coming soon" lines while empty.
+- **`/about/resources/`:** the four documents ("Document coming soon" until a PDF is added).
+- **`/ministries/`:** featured carousel, all-ministries grid (who it's for · when it meets, "coming soon"), ministry calendar (next 8 `type: "ministry"` events, by month). Suggested list tagged "To be confirmed".
+- **`/events/`** + **`/events/<id>/`** (`templates/event.mjs`): featured first, upcoming by month, filter chips All · each branch · Ministries (church-wide events show under every branch; empty months hide; without JS every event shows). Event pages: date, time, branch/venue, description, **Add to calendar** (an `.ics` written at build time: `src/lib/ics.mjs`; generated pages can now ship extra files via `files`). **`events.json` has 8 sample events** (all `"sample": true`, titled "Sample event: …", flagged on the page) so the calendar can be reviewed; no JSON-LD for sample events.
+- **`/stories/`** + **`templates/story.mjs`** (approved stories only): featured + cards (a "first stories are on their way" note while empty), platform cards (YouTube · Instagram · Facebook, "Link coming soon"), and the feed area (a note until the accounts are linked; it will be a click-to-load embed).
+- **`/privacy/`:** plain-language points (nothing collected, no cookies/tracking, click-to-load embeds, forms not connected, ChurchTrac connect card, photos with permission), rights under the Kenya Data Protection Act 2019, the Data Protection Policy card, a contact `[CONFIRM]`. **404:** "Looks like you've wandered off the path." + Home · Locations · Get Connected.
+- `plannedRoutes()` is now empty: every internal link points at a built page. `.page-anchored` (layout.css) replaces the A4 per-page fix for deep-linked pages (branches, pillars, I'm New, Give, About). New icons: `arrow-down`, `mail-open`. The dev server serves `.ics` as `text/calendar`.
+- **Verified in headless Chrome:** 375 / 768 / 1280 / 1600px with no horizontal overflow on all 11 page types (About's tabs wrap on phones); carousel by buttons and arrow keys; form message; ChurchTrac links (new tab, noopener, hidden note) only on `/im-new/` (`check`); About deep links; events filters (Narok → 5 incl. church-wide; Ministries → 4); JS off (carousel = scroll row, tabs stacked, all events, form button disabled); reduced motion (no hidden text). **Lighthouse mobile: I'm New 97, Give 95, About 97, Our People 97, Resources 97, Ministries 97, Events 97, an event page 97, Stories 97, Privacy 97, 404 95, Home 96–97; accessibility 100 and best practices 100 on every one.**
 
 ### A4: Pillars, Locations (+ branch pages) & Watch (2026-11-11)
 - **`/pillars/`:** the page-size circle (left on desktop; the text stays first in reading order) + eyebrow, read-out "Four steps. One journey.", intro and "The circle turns slowly on its own until you choose a pillar." (shown only with JS and motion on). Three dashed circles with coloured dots drift at the page edges (`motion/drift.js`: one rAF loop, ~20–26s wander + scroll parallax clamped to ±20px, positions measured on load/resize, stops off-screen, still under reduced motion).
@@ -60,8 +73,8 @@
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: A5
-The remaining pages: `/im-new/` (the only page with the ChurchTrac connect card), `/ministries/`, `/events/`, `/give/`, `/about/` + `/about/our-people/` + `/about/resources/`, `/stories/` and `/privacy/` (see the A5 prompt). Remove each built route from `plannedRoutes()`.
+## Next: A6 (polish & client kit)
+See `imara-springs-plan/prompts/part-a-website/A6-polish-client-kit.md`. Carried over: Content-Security-Policy header, minifying JS if Lighthouse asks, and the official logo for the share image.
 
 ## `[CONFIRM]` register
 
@@ -126,5 +139,15 @@ Everything we need from the church before the site can go live. Nothing here is 
 |---|---|---|
 | 35 | Official logo for the share image and Google (JSON-LD `logo`); re-run `npm run og` | `tools/build-og.mjs`, `index.page.mjs` |
 
+### Added in A5
+| # | Item | Where |
+|---|---|---|
+| 36 | Who to contact about personal data (name / email) for the privacy page | `privacy.json` `contact` |
+| 37 | History milestones (year + title + a line each) | `about.json` `history.milestones` |
+| 38 | Statement of Faith summary points | `about.json` `faith.summary` |
+| 39 | Which ministries to feature in the Ministries carousel | `ministries.json` (`featured: true`) |
+| 40 | Real events (Part C: from ChurchTrac; until then, replace the samples or keep them labelled) | `events.json` |
+| 41 | Photo for the I'm New circle: the church family together on a Sunday | `photos.json` → `imnew.json` `hero.image` |
+
 ### Draft copy awaiting approval
-Pillars page: the "ways to take this step" cards and the closing "Ready for your next step?" line. Branch pages: the fallback welcome and "Give to <branch>" lines (used until each branch sends its own). Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.
+I'm New: the welcome paragraph, the three first-Sunday lines (Arrive, Worship, Kids) and the connect-card / welcome-email intros (`imnew.json`). Give: the hero line. Our People: the hero line. Pillars page: the "ways to take this step" cards and the closing "Ready for your next step?" line. Branch pages: the fallback welcome and "Give to <branch>" lines (used until each branch sends its own). Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.

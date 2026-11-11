@@ -241,14 +241,3 @@
     scroll-margin-block-start: 72px;
   }
 }
-
-/*
- * Branch pages are deep-linked (#sermons, #give from Home and /watch/). Sections that
- * skip rendering off-screen (layout.css) change height after the jump and push the
- * target out of place, so render these pages normally. They are light enough.
- */
-@layer pages {
-  .page-branch main > .section {
-    content-visibility: visible;
-  }
-}

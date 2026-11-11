@@ -1,27 +1,179 @@
 {
   "photos": [],
   "placeholders": [
-    { "id": "hero", "label": "Sunday worship", "width": 1600, "height": 900, "tone": "deep", "bare": true },
-    { "id": "church-family", "label": "The church family on a Sunday", "width": 1200, "height": 800, "tone": "blue" },
-    { "id": "welcome", "label": "Welcome team", "width": 1200, "height": 800, "tone": "accent" },
-    { "id": "kids", "label": "Kids church", "width": 1200, "height": 800, "tone": "sky" },
-    { "id": "small-group", "label": "Small groups", "width": 1200, "height": 800, "tone": "teal" },
-    { "id": "location-imara", "label": "ImaraLIFE", "width": 1200, "height": 800, "tone": "deep" },
-    { "id": "location-syokimau", "label": "SyokimauLIFE", "width": 1200, "height": 800, "tone": "blue" },
-    { "id": "location-embakasi", "label": "EmbakasiLIFE", "width": 1200, "height": 800, "tone": "teal" },
-    { "id": "location-narok", "label": "NarokLIFE", "width": 1200, "height": 800, "tone": "accent" },
-    { "id": "person", "label": "Photo coming soon", "width": 600, "height": 600, "tone": "mist", "bare": true },
-    { "id": "pillar-connect", "label": "Connect", "width": 1000, "height": 1000, "tone": "accent", "bare": true },
-    { "id": "pillar-follow", "label": "Follow", "width": 1000, "height": 1000, "tone": "blue", "bare": true },
-    { "id": "pillar-belong", "label": "Belong", "width": 1000, "height": 1000, "tone": "sky", "bare": true },
-    { "id": "pillar-grow", "label": "Grow", "width": 1000, "height": 1000, "tone": "teal", "bare": true },
-    { "id": "ministry", "label": "Ministry photo", "width": 1200, "height": 800, "tone": "blue" },
-    { "id": "story", "label": "Story photo", "width": 1200, "height": 800, "tone": "deep" },
-    { "id": "tile-blue", "label": "Story", "width": 600, "height": 600, "tone": "blue", "bare": true },
-    { "id": "tile-accent", "label": "Story", "width": 600, "height": 600, "tone": "accent", "bare": true },
-    { "id": "tile-teal", "label": "Story", "width": 600, "height": 600, "tone": "teal", "bare": true },
-    { "id": "tile-deep", "label": "Story", "width": 600, "height": 600, "tone": "deep", "bare": true },
-    { "id": "tile-sky", "label": "Story", "width": 600, "height": 600, "tone": "sky", "bare": true },
-    { "id": "sermon", "label": "Latest message", "width": 1280, "height": 720, "tone": "deep", "bare": true }
+    {
+      "id": "hero",
+      "label": "Sunday worship",
+      "width": 1600,
+      "height": 900,
+      "tone": "deep",
+      "bare": true
+    },
+    {
+      "id": "church-family",
+      "label": "The church family on a Sunday",
+      "width": 1200,
+      "height": 800,
+      "tone": "blue"
+    },
+    {
+      "id": "welcome",
+      "label": "Welcome team",
+      "width": 1200,
+      "height": 800,
+      "tone": "accent"
+    },
+    {
+      "id": "kids",
+      "label": "Kids church",
+      "width": 1200,
+      "height": 800,
+      "tone": "sky"
+    },
+    {
+      "id": "small-group",
+      "label": "Small groups",
+      "width": 1200,
+      "height": 800,
+      "tone": "teal"
+    },
+    {
+      "id": "location-imara",
+      "label": "ImaraLIFE",
+      "width": 1200,
+      "height": 800,
+      "tone": "deep"
+    },
+    {
+      "id": "location-syokimau",
+      "label": "SyokimauLIFE",
+      "width": 1200,
+      "height": 800,
+      "tone": "blue"
+    },
+    {
+      "id": "location-embakasi",
+      "label": "EmbakasiLIFE",
+      "width": 1200,
+      "height": 800,
+      "tone": "teal"
+    },
+    {
+      "id": "location-narok",
+      "label": "NarokLIFE",
+      "width": 1200,
+      "height": 800,
+      "tone": "accent"
+    },
+    {
+      "id": "person",
+      "label": "Photo coming soon",
+      "width": 600,
+      "height": 600,
+      "tone": "mist",
+      "bare": true
+    },
+    {
+      "id": "pillar-connect",
+      "label": "Connect",
+      "width": 1000,
+      "height": 1000,
+      "tone": "accent",
+      "bare": true
+    },
+    {
+      "id": "pillar-follow",
+      "label": "Follow",
+      "width": 1000,
+      "height": 1000,
+      "tone": "blue",
+      "bare": true
+    },
+    {
+      "id": "pillar-belong",
+      "label": "Belong",
+      "width": 1000,
+      "height": 1000,
+      "tone": "sky",
+      "bare": true
+    },
+    {
+      "id": "pillar-grow",
+      "label": "Grow",
+      "width": 1000,
+      "height": 1000,
+      "tone": "teal",
+      "bare": true
+    },
+    {
+      "id": "ministry",
+      "label": "Ministry photo",
+      "width": 1200,
+      "height": 800,
+      "tone": "blue"
+    },
+    {
+      "id": "story",
+      "label": "Story photo",
+      "width": 1200,
+      "height": 800,
+      "tone": "deep"
+    },
+    {
+      "id": "tile-blue",
+      "label": "Story",
+      "width": 600,
+      "height": 600,
+      "tone": "blue",
+      "bare": true
+    },
+    {
+      "id": "tile-accent",
+      "label": "Story",
+      "width": 600,
+      "height": 600,
+      "tone": "accent",
+      "bare": true
+    },
+    {
+      "id": "tile-teal",
+      "label": "Story",
+      "width": 600,
+      "height": 600,
+      "tone": "teal",
+      "bare": true
+    },
+    {
+      "id": "tile-deep",
+      "label": "Story",
+      "width": 600,
+      "height": 600,
+      "tone": "deep",
+      "bare": true
+    },
+    {
+      "id": "tile-sky",
+      "label": "Story",
+      "width": 600,
+      "height": 600,
+      "tone": "sky",
+      "bare": true
+    },
+    {
+      "id": "sermon",
+      "label": "Latest message",
+      "width": 1280,
+      "height": 720,
+      "tone": "deep",
+      "bare": true
+    },
+    {
+      "id": "church-family-circle",
+      "label": "The church family together on a Sunday",
+      "width": 1000,
+      "height": 1000,
+      "tone": "blue",
+      "center": true
+    }
   ]
 }

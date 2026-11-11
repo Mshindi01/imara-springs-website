@@ -21,19 +21,20 @@ export function chips({ label, key, target, items, initial, mode = 'filter' }) {
 }
 
 /**
- * Tabs. Without JS: every panel shows, each under its own heading.
+ * Tabs. Without JS: every panel shows, each under its own heading (CSS hides the tab bar).
  * With JS (ui/tabs.js): an ARIA tablist with arrow keys, Home/End.
- * @param {{ id: string, label: string, headingTag?: 'h2' | 'h3', tabs: { id: string, label: string, content: unknown }[] }} props
+ * @param {{ id: string, label: string, headingTag?: 'h2' | 'h3', tabs: { id: string, label: string, content: unknown, anchor?: string }[] }} props
+ *   anchor: use this as the panel id, so /page/#anchor deep-links to the tab
  */
 export function tabs({ id, label, headingTag = 'h3', tabs: items }) {
   return html`<div class="tabs" data-tabs id="${id}">
-    <div class="tabs__list" role="tablist" aria-label="${label}" hidden>
+    <div class="tabs__list" role="tablist" aria-label="${label}">
       ${items.map(
-        (t, i) => html`<button type="button" role="tab" class="tabs__tab" id="${id}-tab-${t.id}" aria-controls="${id}-panel-${t.id}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}">${t.label}</button>`
+        (t, i) => html`<button type="button" role="tab" class="tabs__tab" id="${id}-tab-${t.id}" aria-controls="${t.anchor ?? `${id}-panel-${t.id}`}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}">${t.label}</button>`
       )}
     </div>
     ${items.map(
-      (t) => html`<section class="tabs__panel" id="${id}-panel-${t.id}" aria-labelledby="${id}-heading-${t.id}">
+      (t) => html`<section class="tabs__panel" id="${t.anchor ?? `${id}-panel-${t.id}`}" aria-labelledby="${id}-heading-${t.id}">
         ${headingTag === 'h2'
           ? html`<h2 class="tabs__heading" id="${id}-heading-${t.id}">${t.label}</h2>`
           : html`<h3 class="tabs__heading" id="${id}-heading-${t.id}">${t.label}</h3>`}

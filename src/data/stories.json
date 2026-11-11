@@ -3,5 +3,17 @@
     "title": "Stories of changed lives",
     "lead": "[Draft] God is at work in our church family. Here are some of their stories."
   },
-  "stories": []
+  "stories": [],
+  "meta": {
+    "title": "Stories & Socials",
+    "description": "Stories of changed lives from the Imara Springs Life Chapel family, and where to find us on Instagram, Facebook and YouTube."
+  },
+  "page": {
+    "eyebrow": "Stories & Socials",
+    "pending": "Our first stories are on their way. Testimonies and baptism stories will appear here, always shared with permission.",
+    "socialsTitle": "Follow along",
+    "socialsText": "See what God is doing across our branches, week by week.",
+    "feedTitle": "Latest posts",
+    "feedPending": "Our social feed will appear here once our accounts are linked."
+  }
 }

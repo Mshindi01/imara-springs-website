@@ -25,3 +25,35 @@ export function sortedAnnouncements(items, { branch, limit } = {}) {
     .sort((a, b) => Number(b.featured) - Number(a.featured) || a.date.localeCompare(b.date));
   return limit ? list.slice(0, limit) : list;
 }
+
+/**
+ * Upcoming events, soonest first (featured first when `featuredFirst`).
+ * @param {import('./types.mjs').ChurchEvent[]} items
+ * @param {{ type?: string, branch?: string, limit?: number, from?: Date, featuredFirst?: boolean }} [opts]
+ */
+export function upcomingEvents(items, { type, branch, limit, from = new Date(), featuredFirst = false } = {}) {
+  const list = items
+    .filter((e) => new Date(e.end ?? e.start) >= from)
+    .filter((e) => !type || e.type === type)
+    .filter((e) => !branch || e.branch === 'all' || e.branch === branch)
+    .sort((a, b) => (featuredFirst ? Number(Boolean(b.featured)) - Number(Boolean(a.featured)) : 0) || a.start.localeCompare(b.start));
+  return limit ? list.slice(0, limit) : list;
+}
+
+/**
+ * Group items by calendar month (Nairobi time), keeping their order.
+ * @template T
+ * @param {T[]} items
+ * @param {(item: T) => string} dateOf
+ * @param {(value: string) => { key: string, label: string }} monthOf
+ */
+export function groupByMonth(items, dateOf, monthOf) {
+  /** @type {Map<string, { key: string, label: string, items: T[] }>} */
+  const groups = new Map();
+  for (const item of items) {
+    const m = monthOf(dateOf(item));
+    if (!groups.has(m.key)) groups.set(m.key, { ...m, items: [] });
+    groups.get(m.key)?.items.push(item);
+  }
+  return [...groups.values()];
+}

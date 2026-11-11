@@ -29,7 +29,7 @@ import { layout } from '../src/partials/layout.mjs';
 
 /** @typedef {import('../src/lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../src/lib/types.mjs').PageMeta} PageMeta */
-/** @typedef {{ route: string, meta: any, render: (ctx: BuildContext) => any, source: string, is404?: boolean }} PageEntry */
+/** @typedef {{ route: string, meta: any, render: (ctx: BuildContext) => any, source: string, is404?: boolean, files?: { name: string, content: string }[] }} PageEntry */
 
 const ASSETS_SRC = join(SRC, 'assets');
 const ASSETS_OUT = join(DIST, 'assets');
@@ -114,6 +114,11 @@ async function build() {
     const out = entry.is404 ? join(DIST, '404.html') : join(DIST, ...entry.route.split('/').filter(Boolean), 'index.html');
     await mkdir(dirname(out), { recursive: true });
     await writeFile(out, tidy(String(page)));
+    // Extra files a generated page ships next to its index.html (e.g. an event's .ics)
+    for (const file of entry.files ?? []) {
+      if (!/^[a-z0-9-]+.[a-z0-9]+$/.test(file.name)) throw new Error(`${entry.source}: bad file name "${file.name}"`);
+      await writeFile(join(dirname(out), file.name), file.content);
+    }
   }
 
   // 7. sitemap.xml, robots.txt, _headers

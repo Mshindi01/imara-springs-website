@@ -4,6 +4,24 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 5: every page is now in place
+
+**I'm New** is where every "Get Connected" button now leads. It opens with "You're welcome here." and a warm welcome signed *— Your Imara Springs family*, then a short **"Your first Sunday"** slideshow (arriving, worship, kids, and staying in touch). Below that are two easy ways to say hello: our **connect card** (it opens in a new tab) and **welcome emails** (not switched on yet). This is the only page with the connect card.
+
+**Give** explains why we give, where giving goes (the branches, Kisima, Compassion, missions and growth) and answers common questions. "Choose your location" takes people to their branch's giving section. There are no payment details on the site yet.
+
+**About** has three tabs: our History, Vision & Mission, and Statement of Faith. **Our People** introduces the lead pastors, the pastorate and the elders. Following our privacy rules, a person's photo and bio only appear once they have approved them. **Resources** holds the Constitution, Finance Policy, Data Protection Policy and Statement of Faith.
+
+**Ministries** has a slideshow, a card for every ministry and a ministry calendar. **Events** lists what's coming up by month, with buttons to show one branch or just ministry events, and each event has an "Add to calendar" button. *The events you'll see are samples, clearly marked, so you can see how it works. Real events will come from ChurchTrac later.*
+
+**Stories & Socials** is ready for testimonies (always shared with permission) and links to our Instagram, Facebook and YouTube. **Privacy** explains in plain words that this site collects nothing and uses no cookies. Even the "page not found" screen is friendly now.
+
+**Still needed from you:** the history milestones, vision and mission statements, a short Statement of Faith summary, the four documents as PDFs, approval (with photos and bios) for anyone who should appear on Our People, the list of ministries with who each is for and when it meets, a few stories, your social media links, who people should contact about their personal data, and a photo of the church family together on a Sunday.
+
+**Next:** final polish and the review pack for your team.
+
+---
+
 ## Update 4: the Pillars page, a page for each branch, and Watch
 
 **Our Pillars:** the turning circle is now the heart of its own page. As it moves from Connect to Follow, Belong and Grow, the section below gently changes with it: a short write-up, a Bible verse (once you send them), three simple "ways to take this step", four round photos you can tap to see larger, and a Get Connected button. Visitors can pick a pillar themselves, and links like **/pillars/#grow** open straight on that pillar, which is handy for WhatsApp or announcements.

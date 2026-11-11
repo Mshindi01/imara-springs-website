@@ -125,6 +125,8 @@
  * @typedef {object} ChurchEvent
  * @property {string} id
  * @property {boolean} [sample]
+ * @property {boolean} [featured]
+ * @property {'church' | 'branch' | 'ministry'} type
  * @property {string} title
  * @property {string} summary
  * @property {string} start  ISO date-time
@@ -171,6 +173,7 @@
  * @property {number} height
  * @property {'deep' | 'blue' | 'accent' | 'sky' | 'teal' | 'mist'} tone
  * @property {boolean} [bare]  no label (purely decorative uses, e.g. the pillars ring)
+ * @property {boolean} [center]  a centred two-line label (for circle crops)
  */
 
 /**
@@ -181,12 +184,15 @@
  * @property {{ intro: any, page: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
  * @property {{ intro: any, page: any, branchPage: any, branches: Branch[], family: FamilyEntry[] }} locations
  * @property {any} watch
+ * @property {any} about
+ * @property {any} imnew
+ * @property {any} privacy
  * @property {{ intro: any, ministries: Ministry[] }} ministries
  * @property {{ events: ChurchEvent[] }} events
  * @property {{ announcements: Announcement[] }} announcements
- * @property {{ leadPastors: Person[], pastorate: Person[], elders: Person[] }} people
- * @property {{ resources: Resource[] }} resources
- * @property {{ intro: any, stories: Story[] }} stories
+ * @property {{ meta: any, page: any, leadPastors: Person[], pastorate: Person[], elders: Person[] }} people
+ * @property {{ meta: any, page: any, resources: Resource[] }} resources
+ * @property {{ intro: any, meta: any, page: any, stories: Story[] }} stories
  * @property {any} give
  * @property {{ photos: Photo[], placeholders: Placeholder[] }} photos
  */
@@ -226,6 +232,7 @@
  * @property {string} route
  * @property {PageMeta} meta
  * @property {(ctx: BuildContext) => import('./html.mjs').SafeHtml} render
+ * @property {{ name: string, content: string }[]} [files]  written next to the page (e.g. event.ics)
  */
 
 export {};

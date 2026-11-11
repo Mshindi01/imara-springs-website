@@ -1,0 +1,111 @@
+// @ts-check
+/*
+ * About (/about/): CONTENT §3 "About". Three tabs (History · Vision & Mission ·
+ * Statement of Faith) so the page stays short. The nav's /about/#history and
+ * /about/#vision open the right tab (ui/tabs.js). Without JS the three panels stack.
+ */
+import { html } from '../../lib/html.mjs';
+import { url } from '../../lib/url.mjs';
+import { isKnown, stripDraft } from '../../lib/format.mjs';
+import { icon } from '../../partials/icon.mjs';
+import { pageHero } from '../../partials/page-hero.mjs';
+import { tabs } from '../../partials/ui.mjs';
+import { carousel } from '../../partials/carousel.mjs';
+import { readOut } from '../../partials/word-reveal.mjs';
+import { resourceCard } from '../../partials/cards.mjs';
+
+/** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
+
+/** @param {BuildContext} ctx */
+export function meta(ctx) {
+  const { meta: m } = ctx.data.about;
+  return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'tabs', 'carousel'] };
+}
+
+/** @param {string} text */
+const pending = (text) => html`<p class="about-pending">${icon('clock')} ${text}</p>`;
+
+/** @param {BuildContext} ctx */
+export function render(ctx) {
+  const { hero, history, vision, faith } = ctx.data.about;
+  const faithDoc = ctx.data.resources.resources.find((r) => r.id === faith.resource);
+
+  const historyPanel = html`<div class="stack">
+    ${isKnown(history.intro) ? html`<p class="about-lead">${history.intro}</p>` : ''}
+    ${history.milestones.length
+      ? carousel({
+          id: 'history-timeline',
+          label: history.title,
+          perView: 3,
+          className: 'timeline',
+          slides: history.milestones.map(
+            (/** @type {{ year: string, title: string, text?: string }} */ m) => html`<div class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <p class="timeline__year">${m.year}</p>
+              <h4 class="timeline__title">${m.title}</h4>
+              ${m.text ? html`<p class="timeline__text">${m.text}</p>` : ''}
+            </div>`
+          ),
+        })
+      : pending(history.pending)}
+  </div>`;
+
+  const visionPanel = html`<div class="vm-grid">
+    <article class="vm-card vm-card--vision">
+      <p class="eyebrow eyebrow--on-dark">Our vision</p>
+      ${isKnown(vision.vision) ? readOut('p', vision.vision, { className: 'vm-card__statement' }) : html`<p class="vm-card__statement vm-card__statement--pending">${vision.pending}</p>`}
+    </article>
+    <article class="vm-card vm-card--mission">
+      <p class="eyebrow">Our mission</p>
+      ${isKnown(vision.mission) ? html`<p class="vm-card__statement">${vision.mission}</p>` : html`<p class="vm-card__statement vm-card__statement--pending">${vision.pending}</p>`}
+    </article>
+  </div>`;
+
+  const faithPanel = html`<div class="faith">
+    ${faith.summary.length
+      ? html`<ul class="faith__list" role="list">${faith.summary.map((/** @type {string} */ s) => html`<li>${icon('check')}<span>${s}</span></li>`)}</ul>`
+      : pending(faith.pending)}
+    ${faithDoc ? resourceCard(faithDoc, { headingTag: 'h4' }) : ''}
+  </div>`;
+
+  return html`${pageHero({
+      eyebrow: hero.eyebrow,
+      title: hero.title,
+      lead: hero.lead,
+      crumbs: [{ label: 'Home', href: '/' }, { label: 'About' }],
+    })}
+    <section class="section about-tabs" aria-label="About Imara Springs">
+      <div class="container">
+        ${tabs({
+          id: 'about',
+          label: 'About Imara Springs',
+          headingTag: 'h2',
+          tabs: [
+            { id: 'history', anchor: 'history', label: history.title, content: historyPanel },
+            { id: 'vision', anchor: 'vision', label: vision.title, content: visionPanel },
+            { id: 'faith', anchor: 'faith', label: faith.title, content: faithPanel },
+          ],
+        })}
+      </div>
+    </section>
+    <section class="section section--mist about-more" aria-labelledby="about-more-title">
+      <div class="container">
+        <h2 class="sr-only" id="about-more-title">More about us</h2>
+        <ul class="about-more__grid" role="list" data-reveal-stagger>
+          <li>${moreCard('/about/our-people/', 'users', 'Our people', 'Lead pastors, the pastorate and elders.')}</li>
+          <li>${moreCard('/about/resources/', 'file-text', 'Resources', 'Our constitution, policies and Statement of Faith.')}</li>
+          <li>${moreCard('/stories/', 'heart', 'Stories & Socials', stripDraft('Stories of changed lives.'))}</li>
+        </ul>
+      </div>
+    </section>`;
+}
+
+/** @param {string} href @param {string} iconName @param {string} title @param {string} text */
+function moreCard(href, iconName, title, text) {
+  return html`<article class="card more-card">
+    <span class="more-card__icon" aria-hidden="true">${icon(iconName)}</span>
+    <h3 class="card__title"><a class="card__link" href="${url(href)}">${title}</a></h3>
+    <p class="card__text">${text}</p>
+    ${icon('arrow-right', { className: 'more-card__arrow' })}
+  </article>`;
+}

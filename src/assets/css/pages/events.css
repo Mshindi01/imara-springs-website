@@ -1,0 +1,205 @@
+/* Events (/events/ + /events/<id>/) and Ministries (/ministries/) */
+
+@layer pages {
+  .sample-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--leaf-50);
+    color: var(--deep);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  /* Event card: a date badge + body */
+  .card--event {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .event-date {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    padding: var(--space-2) 0;
+    border-radius: var(--radius);
+    background: var(--mist);
+    color: var(--deep);
+    line-height: 1;
+  }
+
+  .event-date__day {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .event-date__month {
+    margin-block-start: .2rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .card--event__body {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .card--event .card__title {
+    font-size: 1.1875rem;
+  }
+
+  .card--event.card--featured .event-date {
+    background: color-mix(in srgb, var(--white) 12%, transparent);
+    color: var(--white);
+  }
+
+  .card--event.card--featured .card__title {
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .events-featured {
+    padding-block-end: 0;
+  }
+
+  .events-featured__list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  /* Month-grouped lists */
+  .month-list {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .month {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* A month with nothing left after filtering disappears. */
+  .month:not(:has([data-filter-item]:not([hidden]))):has([data-filter-item]) {
+    display: none;
+  }
+
+  .month__title {
+    padding-block-end: var(--space-2);
+    border-block-end: 2px solid var(--line);
+    font-size: 1.375rem;
+  }
+
+  .month__items {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+
+  .month__items > li:has(> [hidden]) {
+    display: none;
+  }
+
+  /* Event page */
+  .page-hero--event .page-hero__title {
+    max-width: 22ch;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  }
+
+  .event-detail__summary {
+    font-size: 1.1875rem;
+  }
+
+  .event-detail__note {
+    font-size: var(--fs-small);
+  }
+
+  /* Ministries */
+  .ministries-featured {
+    padding-block-start: var(--space-7);
+  }
+
+  .ministry-slide {
+    display: grid;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+  }
+
+  @media (min-width: 760px) {
+    .ministry-slide {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .ministry-slide__media {
+    min-height: 240px;
+  }
+
+  .ministry-slide__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ministry-slide__text {
+    align-content: center;
+    padding: var(--space-6);
+  }
+
+  .ministry-slide__title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .ministries-featured .carousel__controls {
+    margin-block-start: var(--space-4);
+  }
+
+  .ministry-grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  }
+
+  .ministry-tile {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    scroll-margin-block-start: 96px;
+  }
+
+  .ministry-tile__name {
+    font-size: 1.375rem;
+  }
+
+  .ministry-tile__facts {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .ministry-tile__facts div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .ministry-tile__facts dt {
+    color: var(--blue);
+  }
+
+  .ministry-tile__facts dd {
+    margin: 0;
+  }
+}

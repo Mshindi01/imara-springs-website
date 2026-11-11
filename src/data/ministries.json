@@ -3,7 +3,24 @@
     "title": "Our ministries",
     "lead": "[Draft] There's a place for everyone to belong and grow."
   },
-  "suggestedList": ["Children", "Youth", "Women", "Men", "Worship", "Couples & Family"],
+  "suggestedList": [
+    "Children",
+    "Youth",
+    "Women",
+    "Men",
+    "Worship",
+    "Couples & Family"
+  ],
   "listConfirmed": false,
-  "ministries": []
+  "ministries": [],
+  "meta": {
+    "title": "Ministries",
+    "description": "Ministries at Imara Springs Life Chapel: a place for everyone to belong and grow, from children and youth to women, men, worship and families."
+  },
+  "page": {
+    "eyebrow": "Get involved",
+    "calendarTitle": "Ministry calendar",
+    "allTitle": "All ministries",
+    "calendarEmpty": "No ministry events are scheduled right now."
+  }
 }

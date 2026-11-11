@@ -81,11 +81,25 @@
     margin-block-start: var(--space-6);
   }
 
-  .tabs.is-enhanced .tabs__panel + .tabs__panel {
+  /*
+   * With JS the tabbed layout applies from the first paint (tab bar shown, only the
+   * first panel visible), so nothing collapses when ui/tabs.js arrives (no layout shift).
+   * Without JS, or if a module failed, the panels stack under their own headings.
+   */
+  html:not(.js) .tabs__list,
+  html.motion-failed .tabs__list {
+    display: none;
+  }
+
+  html.js:not(.motion-failed) .tabs:not(.is-enhanced) > .tabs__panel:not(:first-of-type) {
+    display: none;
+  }
+
+  html.js:not(.motion-failed) .tabs .tabs__panel + .tabs__panel {
     margin-block-start: 0;
   }
 
-  .tabs.is-enhanced .tabs__heading {
+  html.js:not(.motion-failed) .tabs .tabs__heading {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -94,7 +108,8 @@
     white-space: nowrap;
   }
 
-  .tabs:not(.is-enhanced) .tabs__heading {
+  html:not(.js) .tabs .tabs__heading,
+  html.motion-failed .tabs .tabs__heading {
     margin-block-end: var(--space-3);
     font-size: var(--fs-h3);
   }

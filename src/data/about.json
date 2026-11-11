@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "About us",
+    "description": "The story, vision, mission and beliefs of Imara Springs Life Chapel: one church family with many homes, led by Pst Aluma and Pst Muthengi."
+  },
+  "hero": {
+    "eyebrow": "About us",
+    "title": "One church. Many homes. One story.",
+    "lead": "[Draft] Get to know where we've come from, where we're going and what we believe."
+  },
+  "history": {
+    "title": "Our history",
+    "intro": "[CONFIRM: a short introduction to the church's story]",
+    "milestones": [],
+    "pending": "Our story is being written up. The milestones of our journey will appear here soon."
+  },
+  "vision": {
+    "title": "Vision & Mission",
+    "vision": "[CONFIRM: vision statement]",
+    "mission": "[CONFIRM: mission statement]",
+    "pending": "Coming soon"
+  },
+  "faith": {
+    "title": "Statement of Faith",
+    "summary": [],
+    "pending": "A summary of what we believe is coming soon.",
+    "resource": "statement-of-faith"
+  },
+  "people": {
+    "title": "Our people",
+    "text": "Meet our lead pastors, the pastorate and our elders."
+  }
+}

@@ -426,10 +426,3 @@
     }
   }
 }
-
-/* Deep links (#grow) must land exactly: render every section normally (see layout.css). */
-@layer pages {
-  .page-pillars main > .section {
-    content-visibility: visible;
-  }
-}

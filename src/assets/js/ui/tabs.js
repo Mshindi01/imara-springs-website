@@ -2,6 +2,7 @@
 /**
  * tabs.js: upgrades [data-tabs] (all panels visible without JS) to ARIA tabs:
  * automatic activation, ←/→ (wrapping), Home/End, a soft fade + rise on the new panel.
+ * A link to a panel's id (/about/#vision) opens that tab, on load and on hashchange.
  */
 
 /** @param {HTMLElement} root */
@@ -19,6 +20,7 @@ function setup(root) {
     p.tabIndex = 0;
     p.hidden = i !== 0;
   });
+  const fromHash = () => panels.findIndex((p) => location.hash.length > 1 && `#${p.id}` === location.hash);
 
   const activate = (/** @type {number} */ i, focus = false) => {
     tabs.forEach((t, n) => {
@@ -37,6 +39,8 @@ function setup(root) {
   };
 
   tabs.forEach((t, i) => t.addEventListener('click', () => activate(i)));
+  if (fromHash() > 0) activate(fromHash());
+  window.addEventListener('hashchange', () => fromHash() >= 0 && activate(fromHash()));
   list.addEventListener('keydown', (e) => {
     const i = tabs.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
     if (i < 0) return;

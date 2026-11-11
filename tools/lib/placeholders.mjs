@@ -56,10 +56,26 @@ export function placeholderSvg(p, tokens) {
   <circle cx="${cx}" cy="${cy - r}" r="${min * 0.018}" fill="${tokens.accent}"/>
   <circle cx="${cx + r}" cy="${cy}" r="${min * 0.014}" fill="${tokens.sky}"/>
   <circle cx="${w * 0.12}" cy="${h * 1.02}" r="${min * 0.38}" fill="${text}" fill-opacity=".06"/>
-  ${p.bare ? '' : `<g fill="${text}" font-family="Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  ${p.bare ? '' : p.center ? centred(p.label, w, h, label, text) : `<g fill="${text}" font-family="Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
     <text x="${pad}" y="${h - pad - label * 1.5}" font-size="${label * 0.75}" font-weight="700" letter-spacing="${label * 0.14}" fill-opacity=".7">PHOTO COMING SOON</text>
     <text x="${pad}" y="${h - pad}" font-size="${label}" font-weight="700" fill-opacity=".9">${xml(p.label)}</text>
   </g>`}
 </svg>
 `;
+}
+
+/**
+ * A centred label in two lines, low in the frame (survives a circle crop).
+ * @param {string} text @param {number} w @param {number} h @param {number} size @param {string} fill
+ */
+function centred(text, w, h, size, fill) {
+  const words = text.split(' ');
+  const half = Math.ceil(words.length / 2);
+  const lines = [words.slice(0, half).join(' '), words.slice(half).join(' ')].filter(Boolean);
+  const big = size * 1.3;
+  const top = h * 0.66;
+  return `<g fill="${fill}" text-anchor="middle" font-family="Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <text x="${w / 2}" y="${top}" font-size="${size * 0.8}" font-weight="700" letter-spacing="${size * 0.16}" fill-opacity=".7">PHOTO COMING SOON</text>
+    ${lines.map((l, i) => `<text x="${w / 2}" y="${top + big * 1.5 + i * big * 1.25}" font-size="${big}" font-weight="700" fill-opacity=".92">${xml(l)}</text>`).join('\n    ')}
+  </g>`;
 }

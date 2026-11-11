@@ -1,4 +1,110 @@
 {
   "source": "sample",
-  "events": []
+  "sourceNote": "Sample events for the Part A preview. Real events will come from ChurchTrac in Part C.",
+  "events": [
+    {
+      "id": "sample-church-gathering",
+      "sample": true,
+      "featured": true,
+      "ministry": null,
+      "venue": "[CONFIRM]",
+      "type": "church",
+      "title": "Sample event: a church-wide gathering",
+      "summary": "This is sample text showing where a featured event will appear. Real events will come from ChurchTrac.",
+      "start": "2027-01-23T10:00:00+03:00",
+      "end": "2027-01-23T13:00:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-youth-night",
+      "sample": true,
+      "featured": false,
+      "ministry": "youth",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: a youth night",
+      "summary": "This is sample text for a youth ministry event.",
+      "start": "2027-01-15T17:00:00+03:00",
+      "end": "2027-01-15T19:30:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-syokimau-event",
+      "sample": true,
+      "featured": false,
+      "ministry": null,
+      "venue": "[CONFIRM]",
+      "type": "branch",
+      "title": "Sample event: a SyokimauLIFE event",
+      "summary": "This is sample text for an event at one branch.",
+      "start": "2027-01-30T09:00:00+03:00",
+      "end": "2027-01-30T12:00:00+03:00",
+      "branch": "syokimau"
+    },
+    {
+      "id": "sample-women-morning",
+      "sample": true,
+      "featured": false,
+      "ministry": "women",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: a women’s ministry morning",
+      "summary": "This is sample text for a women’s ministry event.",
+      "start": "2027-02-06T09:00:00+03:00",
+      "end": "2027-02-06T11:30:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-narok-event",
+      "sample": true,
+      "featured": false,
+      "ministry": null,
+      "venue": "[CONFIRM]",
+      "type": "branch",
+      "title": "Sample event: a NarokLIFE event",
+      "summary": "This is sample text for an event at one branch.",
+      "start": "2027-02-13T10:00:00+03:00",
+      "end": "2027-02-13T12:00:00+03:00",
+      "branch": "narok"
+    },
+    {
+      "id": "sample-men-gathering",
+      "sample": true,
+      "featured": false,
+      "ministry": "men",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: a men’s ministry gathering",
+      "summary": "This is sample text for a men’s ministry event.",
+      "start": "2027-02-20T08:00:00+03:00",
+      "end": "2027-02-20T10:00:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-couples-evening",
+      "sample": true,
+      "featured": false,
+      "ministry": "couples-and-family",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: a couples’ evening",
+      "summary": "This is sample text for a couples & family ministry event.",
+      "start": "2027-03-06T18:00:00+03:00",
+      "end": "2027-03-06T21:00:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-embakasi-event",
+      "sample": true,
+      "featured": false,
+      "ministry": null,
+      "venue": "[CONFIRM]",
+      "type": "branch",
+      "title": "Sample event: an EmbakasiLIFE event",
+      "summary": "This is sample text for an event at one branch.",
+      "start": "2027-03-13T10:00:00+03:00",
+      "end": "2027-03-13T12:00:00+03:00",
+      "branch": "embakasi"
+    }
+  ]
 }
