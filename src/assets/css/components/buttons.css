@@ -1,0 +1,201 @@
+/* Buttons: generous pills with soft shadows (Willow). The CTA is always accent bg + deep text. */
+
+@layer components {
+  .btn {
+    --btn-bg: var(--accent);
+    --btn-fg: var(--deep);
+    --btn-border: transparent;
+    --btn-shadow: var(--shadow-cta);
+    --btn-shadow-hover: var(--shadow-cta-hover);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6em;
+    min-height: var(--button-min-h);
+    padding: 0 1.75rem;
+    border: 2px solid var(--btn-border);
+    border-radius: var(--radius-pill);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: var(--btn-shadow);
+    font-family: var(--font-sans);
+    font-size: .875rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-button);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 250ms var(--ease-out),
+      box-shadow 250ms var(--ease-out),
+      background-color var(--dur-fast) var(--ease-soft),
+      color var(--dur-fast) var(--ease-soft),
+      border-color var(--dur-fast) var(--ease-soft);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--btn-shadow-hover);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(.98);
+    transition-duration: 80ms;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn__icon {
+    width: 1.15em;
+    height: 1.15em;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .btn:hover .btn__icon {
+    transform: translateX(3px);
+  }
+
+  .btn--secondary {
+    --btn-bg: var(--deep);
+    --btn-fg: var(--white);
+  }
+
+  .btn--secondary:hover {
+    --btn-bg: var(--blue-700);
+  }
+
+  .btn--outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--deep);
+    --btn-border: var(--deep);
+    --btn-shadow: none;
+    --btn-shadow-hover: var(--shadow-soft);
+  }
+
+  .btn--outline:hover {
+    --btn-bg: var(--deep);
+    --btn-fg: var(--white);
+  }
+
+  .btn--on-dark {
+    --btn-bg: var(--white);
+    --btn-fg: var(--deep);
+    --btn-shadow: 0 12px 24px -12px color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+
+  .btn--outline-on-dark {
+    --btn-bg: transparent;
+    --btn-fg: var(--white);
+    --btn-border: color-mix(in srgb, var(--white) 70%, transparent);
+    --btn-shadow: none;
+    --btn-shadow-hover: none;
+  }
+
+  .btn--outline-on-dark:hover {
+    --btn-bg: var(--white);
+    --btn-fg: var(--deep);
+    --btn-border: var(--white);
+  }
+
+  .btn--ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--deep);
+    --btn-shadow: none;
+    --btn-shadow-hover: none;
+    padding-inline: 1rem;
+  }
+
+  .btn--ghost:hover {
+    --btn-bg: var(--mist);
+  }
+
+  .btn--sm {
+    min-height: 44px;
+    padding-inline: 1.25rem;
+    font-size: .8125rem;
+  }
+
+  .btn--block {
+    width: 100%;
+  }
+
+  /* On dark surfaces the focus ring must stay visible. */
+  :is(.section--deep, .hero, .site-footer, .mobile-menu, .cta-band__card, .card--featured, .card--family) :focus-visible {
+    outline-color: var(--white);
+  }
+
+  /* "Full calendar →" style text links */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .arrow-link:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .arrow-link .icon {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .arrow-link:hover .icon {
+    transform: translateX(3px);
+  }
+
+  /* Coloured dot (pillar colours) */
+  .dot {
+    display: inline-block;
+    flex: none;
+    width: .75rem;
+    height: .75rem;
+    border-radius: 50%;
+    background: var(--dot, var(--accent));
+  }
+
+  /* Small labels */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    padding: .2rem .7rem;
+    border-radius: var(--radius-pill);
+    background: var(--mist);
+    color: var(--deep);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1.5;
+  }
+
+  .chip--accent {
+    background: var(--accent);
+    color: var(--deep);
+  }
+
+  .chip--sample {
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+
+  .chip--role {
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+}

@@ -1,6 +1,10 @@
 /*
  * Motion tokens (DESIGN_SYSTEM §5). Slow, eased, graceful: nothing snaps.
  * Animate only opacity, transform, filter (small blur), clip-path and stroke-dashoffset.
+ *
+ * Hidden "before" states only apply under html.js:not(.reduced-motion), so content is
+ * always visible without JS or with reduced motion. If boot.js ran but main.js never
+ * did (html.js without .motion-ok), a failsafe animation reveals everything after 2.5s.
  */
 
 :root {
@@ -36,8 +40,8 @@
 }
 
 /*
- * Reduced motion: durations collapse, so every transition and animation
- * becomes instant. The JS modules also skip auto-advance, write-on and read-out.
+ * Reduced motion: durations collapse, so every transition and animation becomes
+ * instant. The class version mirrors the media query for the styleguide toggle.
  * In the reset layer so these !important rules beat any later layer.
  */
 @media (prefers-reduced-motion: reduce) {
@@ -51,8 +55,10 @@
     --stagger-step: 0ms;
     --read-out-step: 0ms;
   }
+}
 
-  @layer reset {
+@layer reset {
+  @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -61,5 +67,90 @@
       transition-duration: .01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+
+  html.reduced-motion *,
+  html.reduced-motion *::before,
+  html.reduced-motion *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes motion-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
+@layer components {
+  /* ── reveal.js: fade + 16px rise ─────────────────────── */
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger-step));
+  }
+
+  html.js:not(.reduced-motion, .motion-failed) :is([data-reveal], [data-reveal-stagger] > *):not(.is-in, .is-in > *) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  /* ── read-out.js: word by word ───────────────────────── */
+  html.js:not(.reduced-motion, .motion-failed) [data-read-out]:not(.ro-ready) {
+    opacity: 0;
+  }
+
+  .ro-word {
+    display: inline-block;
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      filter var(--dur-base) var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .ro-ready:not(.is-read) .ro-word {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+
+  /* ── write-on.js: handwriting ────────────────────────── */
+  html.js:not(.reduced-motion, .motion-failed) [data-write-on]:not(.wo-ready) {
+    opacity: 0;
+  }
+
+  [data-write-on] {
+    position: relative;
+  }
+
+  .wo-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .wo-writing > .wo-src {
+    opacity: 0;
+  }
+
+  .wo-flourish {
+    display: block;
+  }
+
+  /* The failsafe: JS never ran, so show everything. */
+  html.js:not(.motion-ok) :is([data-reveal], [data-reveal-stagger] > *, [data-read-out], [data-write-on]) {
+    animation: motion-failsafe 1ms 2.5s forwards;
   }
 }

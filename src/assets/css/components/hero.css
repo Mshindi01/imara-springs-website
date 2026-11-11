@@ -1,0 +1,161 @@
+/* Hero: deep-blue gradient over the photo, centred; the "ways in" cards overlap its bottom. */
+
+@layer sections {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(520px, 78vh, 760px);
+    padding-block: clamp(80px, 12vw, 140px);
+    overflow: hidden;
+    background: var(--deep);
+    color: var(--on-deep);
+    text-align: center;
+  }
+
+  .hero--with-ways {
+    padding-block-end: clamp(140px, 16vw, 200px);
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(70rem 40rem at 50% 0%, transparent, color-mix(in srgb, var(--deep) 55%, transparent)),
+      linear-gradient(180deg, color-mix(in srgb, var(--deep) 72%, transparent), color-mix(in srgb, var(--deep) 92%, transparent));
+  }
+
+  .hero__content {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+  }
+
+  .hero__title {
+    max-width: 16ch;
+    color: var(--white);
+    font-size: var(--fs-hero);
+  }
+
+  .hero__script {
+    color: var(--on-deep-accent);
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  }
+
+  .hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-4);
+  }
+
+  /* Ways in */
+  .ways-in {
+    position: relative;
+    z-index: 2;
+    margin-block-start: clamp(-150px, -12vw, -96px);
+  }
+
+  .ways-in__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 960px) {
+    .ways-in__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+
+  .way-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    height: 100%;
+    min-height: 150px;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--deep) 55%, transparent);
+    color: var(--deep);
+    text-decoration: none;
+    transition:
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
+  }
+
+  .way-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--deep) 65%, transparent);
+  }
+
+  .way-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+
+  .way-card__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .way-card__text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .way-card__arrow {
+    position: absolute;
+    inset-block-end: var(--space-5);
+    inset-inline-end: var(--space-5);
+    color: var(--blue);
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .way-card:hover .way-card__arrow {
+    transform: translateX(4px);
+  }
+
+  .way-card--deep {
+    background: linear-gradient(150deg, var(--blue-700), var(--deep));
+    color: var(--white);
+  }
+
+  .way-card--deep .way-card__icon {
+    background: var(--accent);
+    color: var(--deep);
+  }
+
+  .way-card--deep .way-card__arrow {
+    color: var(--on-deep-accent);
+  }
+
+  .way-card--deep .way-card__text {
+    color: var(--on-deep);
+  }
+}

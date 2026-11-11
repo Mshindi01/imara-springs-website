@@ -177,6 +177,16 @@
     color: var(--green-700);
   }
 
+  /* Eyebrows on deep surfaces must stay readable (green-700 on deep fails contrast). */
+  .eyebrow--on-dark,
+  :is(.section--deep, .hero, .card--featured, .card--family, .sg-slide--deep, .sg-slide--overlay, .cta-band__card) .eyebrow {
+    color: var(--on-deep-accent);
+  }
+
+  .eyebrow--muted {
+    color: var(--muted);
+  }
+
   .script {
     font-family: var(--font-script);
     font-size: max(1.625rem, var(--fs-script));

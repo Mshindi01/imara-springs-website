@@ -1,0 +1,165 @@
+// @ts-check
+import { html, attrs } from '../lib/html.mjs';
+import { url, asset } from '../lib/url.mjs';
+import { formatDate, isoDate, isKnown, stripDraft } from '../lib/format.mjs';
+import { icon } from './icon.mjs';
+import { img } from './figure.mjs';
+
+/** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
+/** @typedef {import('../lib/types.mjs').Announcement} Announcement */
+/** @typedef {import('../lib/types.mjs').Branch} Branch */
+/** @typedef {import('../lib/types.mjs').FamilyEntry} FamilyEntry */
+/** @typedef {import('../lib/types.mjs').Person} Person */
+/** @typedef {import('../lib/types.mjs').Resource} Resource */
+
+/** Heading level for card titles, so cards fit any page outline. @typedef {'h2' | 'h3' | 'h4'} HeadingTag */
+
+/** @param {HeadingTag} tag @param {string} cls @param {unknown} content */
+function heading(tag, cls, content) {
+  if (tag === 'h2') return html`<h2 class="${cls}">${content}</h2>`;
+  if (tag === 'h4') return html`<h4 class="${cls}">${content}</h4>`;
+  return html`<h3 class="${cls}">${content}</h3>`;
+}
+
+/** @param {BuildContext} ctx @param {string} slug */
+function branchName(ctx, slug) {
+  if (slug === 'all') return 'All locations';
+  return ctx.data.locations.branches.find((b) => b.slug === slug)?.name ?? slug;
+}
+
+/**
+ * Announcement card. `featured` → the deep version with an accent chip.
+ * Sample data (Part A) carries a visible "Sample" label.
+ * @param {BuildContext} ctx
+ * @param {Announcement} a
+ * @param {{ headingTag?: HeadingTag }} [opts]
+ */
+export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
+  const title = a.link ? html`<a class="card__link" href="${url(a.link)}">${a.title}</a>` : a.title;
+  return html`<article${attrs({ class: ['card', 'card--announcement', a.featured && 'card--featured'], 'data-branch': a.branch })}>
+    <div class="card__chips">
+      ${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
+      <span class="chip">${branchName(ctx, a.branch)}</span>
+      ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+    </div>
+    ${heading(headingTag, 'card__title', title)}
+    <p class="card__text">${a.summary}</p>
+    <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(a.date)}">${formatDate(a.date)}</time></p>
+  </article>`;
+}
+
+/**
+ * Ministry card (image on top).
+ * @param {BuildContext} ctx
+ * @param {{ name: string, summary: string, forWho?: string, meets?: string, image?: string, href?: string }} m
+ * @param {{ headingTag?: HeadingTag }} [opts]
+ */
+export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
+  const title = m.href ? html`<a class="card__link" href="${url(m.href)}">${m.name}</a>` : m.name;
+  return html`<article class="card card--media card--ministry">
+    <div class="card__media">${img(ctx, m.image ?? 'ministry', { decorative: true })}</div>
+    <div class="card__body">
+      ${heading(headingTag, 'card__title', title)}
+      <p class="card__text">${stripDraft(m.summary)}</p>
+      ${isKnown(m.forWho) || isKnown(m.meets)
+        ? html`<dl class="card__facts">
+            ${isKnown(m.forWho) ? html`<div><dt>${icon('users')}<span class="sr-only">For</span></dt><dd>${m.forWho}</dd></div>` : ''}
+            ${isKnown(m.meets) ? html`<div><dt>${icon('clock')}<span class="sr-only">Meets</span></dt><dd>${m.meets}</dd></div>` : ''}
+          </dl>`
+        : ''}
+    </div>
+  </article>`;
+}
+
+/**
+ * Location card (white, border).
+ * @param {BuildContext} ctx
+ * @param {Branch} b
+ * @param {{ headingTag?: HeadingTag, image?: boolean }} [opts]
+ */
+export function locationCard(ctx, b, { headingTag = 'h3', image = true } = {}) {
+  const service = b.services.find((s) => isKnown(s.time));
+  return html`<article class="card card--location">
+    ${image ? html`<div class="card__media">${img(ctx, b.image, { decorative: true })}</div>` : ''}
+    <div class="card__body">
+      ${heading(headingTag, 'card__title', html`<a class="card__link" href="${url(`/locations/${b.slug}/`)}">${b.name}</a>`)}
+      ${isKnown(b.area) ? html`<p class="card__meta">${icon('map-pin')}${b.area}</p>` : ''}
+      <p class="card__meta">${icon('clock')}${service ? `${service.day} · ${service.time}` : 'Service times coming soon'}</p>
+      <p class="card__more" aria-hidden="true">Directions & details ${icon('arrow-right')}</p>
+    </div>
+  </article>`;
+}
+
+/**
+ * Kisima / Compassion stand-out card (green / blue gradient) linking out ↗.
+ * @param {FamilyEntry} f
+ * @param {{ headingTag?: HeadingTag }} [opts]
+ */
+export function familyCard(f, { headingTag = 'h3' } = {}) {
+  const live = isKnown(f.url);
+  const title = live
+    ? html`<a class="card__link" href="${f.url}" target="_blank" rel="noopener">${f.name}<span class="sr-only"> (opens in a new tab)</span></a>`
+    : f.name;
+  return html`<article class="card card--family card--family-${f.style}">
+    <span class="card--family__orbit" aria-hidden="true"></span>
+    <p class="eyebrow eyebrow--on-dark">Part of our family</p>
+    ${heading(headingTag, 'card__title', title)}
+    ${isKnown(f.blurb) ? html`<p class="card__text">${f.blurb}</p>` : ''}
+    <p class="card__more" aria-hidden="true">${live ? html`Visit website ${icon('arrow-up-right')}` : 'Website coming soon'}</p>
+  </article>`;
+}
+
+/**
+ * Person card: circle photo, name, role tag, spouse. Only approved people show a
+ * real photo and bio (PRIVACY.md §4); otherwise the branded placeholder.
+ * @param {BuildContext} ctx
+ * @param {Person} p
+ * @param {{ headingTag?: HeadingTag, showBio?: boolean }} [opts]
+ */
+export function personCard(ctx, p, { headingTag = 'h3', showBio = false } = {}) {
+  const photo = p.approved && p.photo ? p.photo : 'person';
+  return html`<article class="card card--person">
+    <div class="card--person__photo">${img(ctx, photo, { alt: p.approved && p.photo ? `${p.name}` : '', decorative: !(p.approved && p.photo) })}</div>
+    ${p.executive || isKnown(p.role) ? html`<p class="chip chip--role">${p.executive ? 'Executive Pastor' : p.role}</p>` : ''}
+    ${heading(headingTag, 'card__title', p.name)}
+    ${isKnown(p.spouse) ? html`<p class="card__meta">with ${p.spouse}</p>` : ''}
+    ${showBio && p.approved && isKnown(p.bio) ? html`<p class="card__text">${p.bio}</p>` : ''}
+  </article>`;
+}
+
+/**
+ * Resource card (policy PDF).
+ * @param {Resource} r
+ * @param {{ headingTag?: HeadingTag }} [opts]
+ */
+export function resourceCard(r, { headingTag = 'h3' } = {}) {
+  return html`<article class="card card--resource">
+    <span class="card--resource__icon" aria-hidden="true">${icon('file-text')}</span>
+    <div>
+      <p class="card__type">${r.type}</p>
+      ${heading(headingTag, 'card__title', r.title)}
+      ${r.file
+        ? html`<a class="arrow-link" href="${asset(r.file)}">View ${r.type}${icon('download')}<span class="sr-only">: ${r.title}</span></a>`
+        : html`<p class="card__meta">Document coming soon</p>`}
+    </div>
+  </article>`;
+}
+
+/**
+ * Story card.
+ * @param {BuildContext} ctx
+ * @param {{ title: string, summary: string, href?: string, image?: string, tag?: string }} s
+ * @param {{ headingTag?: HeadingTag }} [opts]
+ */
+export function storyCard(ctx, s, { headingTag = 'h3' } = {}) {
+  const title = s.href ? html`<a class="card__link" href="${url(s.href)}">${s.title}</a>` : s.title;
+  return html`<article class="card card--media card--story">
+    <div class="card__media">${img(ctx, s.image ?? 'story', { decorative: true })}</div>
+    <div class="card__body">
+      ${s.tag ? html`<p class="eyebrow">${s.tag}</p>` : ''}
+      ${heading(headingTag, 'card__title', title)}
+      <p class="card__text">${s.summary}</p>
+      ${s.href ? html`<p class="card__more" aria-hidden="true">Read the story ${icon('arrow-right')}</p>` : ''}
+    </div>
+  </article>`;
+}

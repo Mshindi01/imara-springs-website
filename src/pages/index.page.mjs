@@ -14,6 +14,7 @@ import { stripDraft, isPlaceholder, listJoin } from '../lib/format.mjs';
 export const meta = {
   title: 'Imara Springs Life Chapel · Fervent · Faithful · Fearless',
   fullTitle: true,
+  chrome: false,
   description:
     'Imara Springs Life Chapel: one church family with many homes. Our new website is coming soon.',
 };

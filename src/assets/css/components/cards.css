@@ -1,0 +1,265 @@
+/* Cards. A .card__link stretches over the whole card (one link per card, no nested links). */
+
+@layer components {
+  .card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    transition:
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out),
+      border-color var(--dur-fast) var(--ease-soft);
+  }
+
+  .card:has(.card__link):hover {
+    transform: translateY(-3px);
+    border-color: transparent;
+    box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--deep) 50%, transparent);
+  }
+
+  .card__link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .card__link:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.card__link:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  .card__title {
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .card__text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 500;
+  }
+
+  .card__meta .icon {
+    color: var(--blue);
+  }
+
+  .card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-block-start: auto;
+    color: var(--blue);
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .card__more .icon {
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .card:hover .card__more .icon {
+    transform: translateX(3px);
+  }
+
+  .card__facts {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    font-size: .875rem;
+    color: var(--muted);
+  }
+
+  .card__facts div {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+  }
+
+  .card__facts dd {
+    margin: 0;
+  }
+
+  .card__facts .icon {
+    color: var(--blue);
+  }
+
+  /* Image on top */
+  .card--media,
+  .card--location {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .card__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--mist);
+  }
+
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+  }
+
+  .card:hover .card__media img {
+    transform: scale(1.04);
+  }
+
+  .card__body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  /* Announcement (featured = deep with an accent chip) */
+  .card--featured {
+    border-color: transparent;
+    background:
+      radial-gradient(30rem 16rem at 100% 0%, color-mix(in srgb, var(--sky) 20%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--blue-700), var(--deep));
+    color: var(--on-deep);
+  }
+
+  .card--featured .card__title {
+    color: var(--white);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  }
+
+  .card--featured :is(.card__text, .card__meta) {
+    color: var(--on-deep);
+  }
+
+  .card--featured .card__meta .icon {
+    color: var(--on-deep-accent);
+  }
+
+  .card--featured .chip:not(.chip--accent) {
+    background: color-mix(in srgb, var(--white) 14%, transparent);
+    color: var(--white);
+  }
+
+  /* Kisima / Compassion stand-out cards */
+  .card--family {
+    overflow: hidden;
+    padding: var(--space-6);
+    border: 0;
+    color: var(--on-deep);
+  }
+
+  .card--family-green {
+    background: linear-gradient(140deg, var(--green-700), color-mix(in srgb, var(--green-700) 50%, var(--deep)));
+  }
+
+  .card--family-blue {
+    background: linear-gradient(140deg, var(--blue), var(--blue-700) 60%, var(--deep));
+  }
+
+  .card--family .card__title {
+    color: var(--white);
+    font-size: 1.75rem;
+  }
+
+  .card--family .card__text {
+    color: var(--on-deep);
+  }
+
+  .card--family .card__more {
+    color: var(--white);
+  }
+
+  .card--family__orbit {
+    position: absolute;
+    inset-block-start: -45%;
+    inset-inline-end: -20%;
+    width: 70%;
+    aspect-ratio: 1;
+    border: 2px dashed color-mix(in srgb, var(--white) 22%, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Person */
+  .card--person {
+    justify-items: center;
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+  }
+
+  .card--person__photo {
+    width: 132px;
+    aspect-ratio: 1;
+    margin-block-end: var(--space-2);
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px var(--leaf-50);
+  }
+
+  .card--person__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Resource (PDF) */
+  .card--resource {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .card--resource__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius);
+    background: var(--mist);
+    color: var(--blue);
+  }
+
+  .card__type {
+    color: var(--green-700);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .card--resource .card__title {
+    margin-block: var(--space-1) var(--space-2);
+    font-size: 1.25rem;
+  }
+}

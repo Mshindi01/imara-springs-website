@@ -37,8 +37,9 @@ export function placeholderSvg(p, tokens) {
   const cx = w * 0.78;
   const cy = h * 0.3;
   const r = min * 0.42;
-  const big = Math.round(min * 0.075);
-  const small = Math.round(min * 0.026);
+  // A small label in the bottom-left corner, so placeholders never compete with text laid over them.
+  const label = Math.max(14, Math.round(min * 0.035));
+  const pad = Math.round(min * 0.06);
   const id = `g-${p.id}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${xml(
@@ -55,10 +56,10 @@ export function placeholderSvg(p, tokens) {
   <circle cx="${cx}" cy="${cy - r}" r="${min * 0.018}" fill="${tokens.accent}"/>
   <circle cx="${cx + r}" cy="${cy}" r="${min * 0.014}" fill="${tokens.sky}"/>
   <circle cx="${w * 0.12}" cy="${h * 1.02}" r="${min * 0.38}" fill="${text}" fill-opacity=".06"/>
-  <g fill="${text}" font-family="Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" text-anchor="middle">
-    <text x="${w / 2}" y="${h / 2 - big * 0.35}" font-size="${small}" font-weight="700" letter-spacing="${small * 0.18}" fill-opacity=".8">PHOTO COMING SOON</text>
-    <text x="${w / 2}" y="${h / 2 + big * 0.9}" font-size="${big}" font-weight="700">${xml(p.label)}</text>
-  </g>
+  ${p.bare ? '' : `<g fill="${text}" font-family="Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+    <text x="${pad}" y="${h - pad - label * 1.5}" font-size="${label * 0.75}" font-weight="700" letter-spacing="${label * 0.14}" fill-opacity=".7">PHOTO COMING SOON</text>
+    <text x="${pad}" y="${h - pad}" font-size="${label}" font-weight="700" fill-opacity=".9">${xml(p.label)}</text>
+  </g>`}
 </svg>
 `;
 }

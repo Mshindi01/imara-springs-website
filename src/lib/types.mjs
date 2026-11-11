@@ -170,6 +170,7 @@
  * @property {number} width
  * @property {number} height
  * @property {'deep' | 'blue' | 'accent' | 'sky' | 'teal' | 'mist'} tone
+ * @property {boolean} [bare]  no label (purely decorative uses, e.g. the pillars ring)
  */
 
 /**
@@ -197,6 +198,8 @@
  * @property {string} [bodyClass]
  * @property {boolean} [noindex]
  * @property {boolean} [fullTitle] Use `title` as-is (don't append the site name).
+ * @property {boolean} [chrome]    false → minimal shell without header / footer / bands.
+ * @property {boolean} [newHere]   false → hide the "New here?" band on this page.
  */
 
 /**

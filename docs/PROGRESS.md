@@ -1,8 +1,24 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A · A1 done → next A2.**
+> Updated at the end of every phase. **Current: Part A · A2 done → next A3 (Home).**
 
 ## Done
+
+### A2: Design system, own motion library & the pillars circle (2026-11-11)
+- **Partials:** `header` + `nav-mega` (Locations · Our Pillars · About mega-panels; a full-screen deep mobile menu as a modal `<dialog>`), `footer` (deep; its `#footer-nav` is the no-JS fallback for the Menu button), `button` (primary · secondary · outline · on-dark · outline-on-dark · ghost, `arrowLink`, `eyebrow`), `hero` (read-out headline, write-on tagline, overlapping ways-in cards), `split` (Willow), `new-here-band`, `cta-band`, `cards` (announcement + featured, ministry, location, Kisima/Compassion stand-out ↗, person with role tag + spouse, resource, story), `ui` (chips `aria-pressed`, tabs, `<details>` FAQ, breadcrumbs), `forms` (field + the not-connected newsletter form), `video-facade`, `map-facade`, `carousel`, `pillar-circle`, `script-line`, `word-reveal`, `figure`. The layout now adds header, "New here?" band (not on `/im-new/`) and footer; `meta.chrome: false` keeps the A1 coming-soon Home minimal.
+- **Motion modules** (`src/assets/js/motion/`, no dependencies): `tokens.js` (reads the CSS easing/duration tokens, cubic-bezier evaluator), `reveal.js`, `read-out.js` (word or line mode, ≤ 1.6s, once at 35% visible; resize re-measures lines without re-animating), `write-on.js` (see below), `crossfade.js`. **UI modules** (`ui/`): `header`, `carousel` (slide: eased 700ms rAF scroll over native scroll-snap; fade: crossfade + swipe; dots widen; counter; keys; no autoplay), `pillar-circle`, `tabs`, `chips`, `facade`, `forms`, `styleguide`.
+- **Write-on:** measures each rendered line (Range rects + a zero-size baseline probe), redraws it as SVG text and reveals it through a mask made of two slanted sine-wave strokes: a crisp "pen" pass (≈ ¾ em per stroke, leaning 22° like the script) and a soft "fill" pass trailing 15% behind. Letters appear as diagonal ink strokes, not a wipe. Multi-line phrases work (the pillar taglines wrap). Then the real text takes over (reflows, selectable); the optional flourish stays and follows resizes. Fallback: a clip-path wipe.
+- **Pillars circle:** photo ring (two layers, 1.2s dissolve), white centre, dashed orbit (120s turn), four dot buttons N/E/S/W with hover/focus labels; 8s auto-advance driven by the progress-arc animation itself; centre out 300ms → in 700ms (rise + un-blur) + tagline write-on; dots grow with `--ease-spring`. Pauses on hover/focus/hidden tab/off-screen; stops on a pick; Pause/Play; arrow keys/Home/End; `aria-live` only on user picks; `page` variant emits `pillarchange` and follows `#slug`. No JS: static circle + the four pillars as links.
+- **`/styleguide/`** (noindex, not in the sitemap): palette + the contrast table (computed at build), type incl. Pinyon at 26/32/40/56px, buttons, header notes, hero + ways in, sections, all cards, chips/tabs/FAQ/breadcrumbs, carousels (slide + fade), facades (demo + "coming soon" states), forms, the motion lab (replay read-out, write-on, reveal, crossfade) and both circle sizes, plus a Reduce motion switch.
+- **Verified in headless Chrome** (DevTools protocol, ad hoc): 375 / 768 / 1280 / 1600px without horizontal overflow; write-on filmstrip; pillars auto-advance (Connect → Follow at 8s); keyboard: arrows + Enter on the dots (announces, emits `pillarchange`, stops auto-advance), tabs, chips filter, form validation + "nothing sent" message, facade (no iframe, no third-party request), fade carousel, mega-menu, mobile dialog; reduced motion (OS and toggle): nothing hidden, no auto-advance; JS off: everything visible. **Lighthouse (mobile) on `/styleguide/`: performance 91, accessibility 100, best practices 100** (SEO 69 only because it is deliberately noindex).
+- **Tools:** `check.mjs` now treats links to pages planned for A3–A5 (`plannedRoutes()` in `tools/lib/shared.mjs`) as a note instead of an error; remove entries as pages land. `serve.mjs` gzips text like Netlify. Colour maths moved to `src/lib/color.mjs` (shared by the check and the styleguide); 16 contrast pairs now (+ white on green-700, green-700 on leaf-50).
+
+### Decisions and deviations in A2
+- **Read-out accessibility:** instead of an `aria-label` on the container (not allowed on `<p>`), the original text is kept once as a `.sr-only` copy and the animated words are `aria-hidden`. Works for any element.
+- **Hidden-until-animated content is safe:** hidden states apply only under `html.js:not(.reduced-motion)`; if `main.js` never runs a CSS failsafe reveals everything after 2.5s; if a module fails to load, `html.motion-failed` shows everything.
+- **Placeholders** now carry a small corner label (or none, `"bare": true`, where they sit behind text or inside the ring).
+- **No autoplay carousels** in Part A (none is required yet), so no carousel pause control is needed.
+- JS modules are not minified: most are 2–6 KB unminified (write-on and pillar-circle are the largest). Minifying can be added to the build in A6 if Lighthouse asks.
 
 ### A1: Foundations (2026-11-11)
 - **Repo:** local git (`main`), `.gitignore`, `.gitattributes` (LF), `.editorconfig`, `jsconfig.json` (`checkJs`), `package.json` (scripts `build` · `dev` · `check` · `icons`; the only devDependency is `lucide-static@1.58.0`, pinned; no runtime dependencies).
@@ -25,8 +41,8 @@
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: A2 (Design system & motion)
-Components, our own motion modules (reveal, read-out, write-on, crossfade, carousel, header), the pillars circle component and `/styleguide/`. Register each module in `main.js` `MODULES`.
+## Next: A3 (Home)
+The full home page from the approved sketch (CONTENT §3), built from the A2 partials. Replace the coming-soon Home and delete `css/pages/coming-soon.css` (and its `@import`). Links from Home to pages built in A4/A5 are reported by `check` as planned, not as errors.
 
 ## `[CONFIRM]` register
 

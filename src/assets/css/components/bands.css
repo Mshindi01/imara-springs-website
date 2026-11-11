@@ -1,0 +1,116 @@
+/* "New here?" band, the big CTA band, the split section. */
+
+@layer sections {
+  /* "New here?" */
+  .new-here {
+    padding-block: var(--space-7);
+  }
+
+  .new-here__card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--leaf-50);
+  }
+
+  .new-here__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--deep);
+  }
+
+  .new-here__text {
+    flex: 1 1 16rem;
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  /* Big CTA */
+  .cta-band {
+    padding-block: var(--section-pad);
+  }
+
+  .cta-band__card {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    overflow: hidden;
+    padding: clamp(var(--space-7), 7vw, 6rem) var(--space-5);
+    border-radius: clamp(var(--radius-lg), 6vw, 80px);
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, color-mix(in srgb, var(--sky) 22%, transparent), transparent 70%),
+      linear-gradient(150deg, var(--blue-700), var(--deep) 70%);
+    color: var(--on-deep);
+    text-align: center;
+  }
+
+  .cta-band__orbit {
+    position: absolute;
+    inset-block-start: -55%;
+    inset-inline-end: -22%;
+    width: 55%;
+    aspect-ratio: 1;
+    border: 2px dashed color-mix(in srgb, var(--white) 14%, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .cta-band__title {
+    position: relative;
+    max-width: 18ch;
+    color: var(--white);
+    font-size: var(--fs-h2);
+  }
+
+  .cta-band__script {
+    position: relative;
+    color: var(--on-deep-accent);
+  }
+
+  .cta-band__text {
+    position: relative;
+    max-width: 36rem;
+  }
+
+  .cta-band .btn {
+    position: relative;
+  }
+
+  /* Willow split */
+  .split--feature {
+    align-items: center;
+  }
+
+  .split__head h2 {
+    max-width: 14ch;
+  }
+
+  .split__head .eyebrow {
+    margin-block-end: var(--space-3);
+  }
+
+  .split__body {
+    font-size: 1.125rem;
+  }
+
+  .split__action {
+    margin-block-start: var(--space-5);
+  }
+
+  @media (min-width: 900px) {
+    .split--reverse .split__head {
+      order: 2;
+    }
+  }
+}

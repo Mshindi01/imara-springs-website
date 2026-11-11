@@ -1,0 +1,376 @@
+/*
+ * The pillars circle (DESIGN_SYSTEM §3, motion §5.5). Reference: docs/reference/mariners-pillar-circle.png
+ * A photo ring, a white centre, a dashed orbit turning once every 120s, four dots at N/E/S/W.
+ */
+
+@layer components {
+  .pc {
+    --pc-size: 520px;
+    --centre-inset: 21%;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    gap: var(--space-5);
+  }
+
+  .pc--page {
+    --pc-size: 600px;
+  }
+
+  @media (max-width: 479px) {
+    .pc {
+      --centre-inset: 15%;
+    }
+  }
+
+  .pc__stage {
+    position: relative;
+    width: min(var(--pc-size), 100%);
+    aspect-ratio: 1;
+  }
+
+  /* Photo ring: two stacked layers that dissolve (crossfade.js) */
+  .pc__ring {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--mist);
+    box-shadow: 0 40px 80px -50px color-mix(in srgb, var(--deep) 70%, transparent);
+  }
+
+  .pc__photo {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .pc__photo.is-front {
+    opacity: 1;
+  }
+
+  .pc__ring::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 55%, color-mix(in srgb, var(--deep) 18%, transparent));
+  }
+
+  /* White centre */
+  .pc__centre {
+    position: absolute;
+    inset: var(--centre-inset);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow:
+      0 0 0 10px color-mix(in srgb, var(--white) 35%, transparent),
+      0 24px 50px -30px color-mix(in srgb, var(--deep) 60%, transparent);
+    container-type: inline-size;
+  }
+
+  /* Dashed orbit */
+  .pc__orbit {
+    position: absolute;
+    inset: 8%;
+    width: 84%;
+    height: 84%;
+    overflow: visible;
+    animation: pc-orbit var(--orbit-turn) linear infinite;
+  }
+
+  .pc__orbit circle {
+    fill: none;
+    stroke: var(--sky);
+    stroke-width: .45;
+    stroke-dasharray: .7 1.5;
+    stroke-linecap: round;
+  }
+
+  .pc.is-still .pc__orbit,
+  .pc.is-still .pc-deco {
+    animation-play-state: paused;
+  }
+
+  @keyframes pc-orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  /* Centre content */
+  .pc__content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    max-width: 70%;
+    text-align: center;
+  }
+
+  .pc__icon {
+    display: inline-grid;
+    place-items: center;
+    width: clamp(36px, 15cqi, 52px);
+    aspect-ratio: 1;
+    margin-block-end: .2rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--dot) 20%, var(--white));
+    color: var(--deep);
+  }
+
+  .pc__icon .icon {
+    width: 50%;
+    height: 50%;
+  }
+
+  .pc__name {
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 13cqi, 2.6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.01em;
+  }
+
+  .pc__tagline {
+    display: block;
+    color: var(--blue);
+    font-size: max(1.625rem, 9cqi);
+    line-height: 1.15;
+  }
+
+  /* Dots: N / E / S / W on the orbit */
+  .pc__dots {
+    position: absolute;
+    inset: 8%;
+  }
+
+  .pc__dot {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .pc__dot--n { inset-block-start: 0; inset-inline-start: 50%; }
+  .pc__dot--e { inset-block-start: 50%; inset-inline-start: 100%; }
+  .pc__dot--s { inset-block-start: 100%; inset-inline-start: 50%; }
+  .pc__dot--w { inset-block-start: 50%; inset-inline-start: 0; }
+
+  /* The visible dot: 16px, growing to 26px when active (spring) */
+  .pc__dot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 0 3px var(--white);
+    transform: scale(.615);
+    transition: transform 500ms var(--ease-spring);
+  }
+
+  .pc__dot.is-active::before {
+    transform: scale(1);
+  }
+
+  /* A generous, invisible hit area */
+  button.pc__dot::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+  }
+
+  button.pc__dot:hover::before {
+    transform: scale(.85);
+  }
+
+  button.pc__dot.is-active:hover::before {
+    transform: scale(1);
+  }
+
+  button.pc__dot:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 6px;
+  }
+
+  /* Progress arc around the active dot (filled over the interval by pillar-circle.js) */
+  .pc__progress {
+    position: absolute;
+    inset: -7px;
+    width: 40px;
+    height: 40px;
+    overflow: visible;
+    opacity: 0;
+    transform: rotate(-90deg);
+    transition: opacity 400ms var(--ease-in-out);
+    pointer-events: none;
+  }
+
+  .pc__progress circle {
+    fill: none;
+    stroke: var(--dot);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .pc__dot.is-active.is-timing .pc__progress {
+    opacity: 1;
+  }
+
+  /* Labels: on hover / focus, pointing outward */
+  .pc__dot-label {
+    position: absolute;
+    padding: .2rem .65rem;
+    border-radius: var(--radius-pill);
+    background: var(--deep);
+    color: var(--white);
+    font-size: .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms var(--ease-soft), transform 250ms var(--ease-out);
+  }
+
+  .pc__dot--n .pc__dot-label { inset-block-end: calc(100% + 12px); inset-inline-start: 50%; transform: translate(-50%, 4px); }
+  .pc__dot--s .pc__dot-label { inset-block-start: calc(100% + 12px); inset-inline-start: 50%; transform: translate(-50%, -4px); }
+  .pc__dot--e .pc__dot-label { inset-inline-start: calc(100% + 12px); inset-block-start: 50%; transform: translate(-4px, -50%); }
+  .pc__dot--w .pc__dot-label { inset-inline-end: calc(100% + 12px); inset-block-start: 50%; transform: translate(4px, -50%); }
+
+  button.pc__dot:is(:hover, :focus-visible) .pc__dot-label {
+    opacity: 1;
+  }
+
+  .pc__dot--n:is(:hover, :focus-visible) .pc__dot-label,
+  .pc__dot--s:is(:hover, :focus-visible) .pc__dot-label { transform: translate(-50%, 0); }
+  .pc__dot--e:is(:hover, :focus-visible) .pc__dot-label,
+  .pc__dot--w:is(:hover, :focus-visible) .pc__dot-label { transform: translate(0, -50%); }
+
+  /* Pause / play */
+  .pc__controls {
+    display: flex;
+    justify-content: center;
+  }
+
+  .pc__pause {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--deep);
+    font-size: .875rem;
+    font-weight: 700;
+  }
+
+  .pc__pause > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+  }
+
+  .pc__pause > span[hidden] {
+    display: none;
+  }
+
+  .pc__pause:hover {
+    border-color: var(--deep);
+  }
+
+  /* No-JS list of the four pillars */
+  .pc__list {
+    display: grid;
+    gap: var(--space-2);
+    width: min(var(--pc-size), 100%);
+  }
+
+  .pc__list a {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .pc__list strong {
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+  }
+
+  html.js:not(.motion-failed) .pc__list {
+    display: none;
+  }
+
+  /* Decorative dashed circle partly off-canvas, with two small dots (Mariners) */
+  .pc-deco {
+    position: absolute;
+    inset-block-start: -18%;
+    inset-inline-start: -38%;
+    z-index: -1;
+    width: 62%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    animation: pc-drift 40s var(--ease-in-out) infinite alternate;
+  }
+
+  .pc-deco svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .pc-deco circle {
+    fill: none;
+    stroke: color-mix(in srgb, var(--sky) 70%, var(--white));
+    stroke-width: .35;
+    stroke-dasharray: .5 1.2;
+  }
+
+  .pc-deco__dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .pc-deco__dot--a {
+    inset-block-start: 14.6%;
+    inset-inline-start: 85.4%;
+    background: var(--teal);
+  }
+
+  .pc-deco__dot--b {
+    inset-block-start: 96%;
+    inset-inline-start: 70%;
+    background: var(--accent);
+  }
+
+  @keyframes pc-drift {
+    to {
+      transform: translate(3%, 4%) rotate(8deg);
+    }
+  }
+}

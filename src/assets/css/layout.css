@@ -65,10 +65,26 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 240px)), 1fr));
   }
 
-  .site-footer {
-    padding-block: var(--space-6);
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-small);
+  /* Sections that hold off-canvas decoration (the pillars circle) */
+  .section--clip {
+    overflow-x: clip;
+  }
+
+  .section-head {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 44rem;
+    margin-block-end: var(--space-6);
+  }
+
+  .section-head--center {
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .section-head p:not(.eyebrow) {
     color: var(--muted);
+    font-size: 1.125rem;
   }
 }

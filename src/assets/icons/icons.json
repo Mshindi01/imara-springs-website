@@ -3,7 +3,8 @@
     "menu", "x", "chevron-down", "chevron-left", "chevron-right", "arrow-right", "arrow-up-right",
     "map-pin", "clock", "calendar", "play", "pause", "heart", "hand-heart", "users", "user",
     "church", "baby", "music", "book-open", "file-text", "download", "external-link", "mail",
-    "phone", "sparkles", "sun", "compass", "sprout", "link"
+    "phone", "sparkles", "sun", "compass", "sprout", "link", "check", "rotate-ccw", "info",
+    "chevron-up", "home"
   ],
   "local": ["instagram", "facebook", "youtube"]
 }

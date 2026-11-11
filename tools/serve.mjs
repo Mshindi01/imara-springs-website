@@ -11,7 +11,8 @@
  * PORT env changes the port (default 4000).
  */
 import http from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import { join, extname, normalize, sep } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -132,19 +133,23 @@ async function notFound(req, res) {
  */
 async function sendFile(req, res, file, status) {
   const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream';
-  const headers = { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
+  /** @type {Record<string, string>} */
+  const headers = { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', Vary: 'Accept-Encoding' };
+  // Compress text like Netlify does, so local Lighthouse numbers are realistic.
+  const compressible = /^(text\/|application\/(json|xml|manifest)|image\/svg)/.test(type);
+  const gzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''));
 
-  if (type.startsWith('text/html')) {
-    let body = await readFile(file, 'utf8');
-    if (WATCH) body = body.replace('</body>', `<script src="${RELOAD_SCRIPT}"></script>\n</body>`);
-    res.writeHead(status, headers);
-    res.end(req.method === 'HEAD' ? undefined : body);
-    return;
+  let body = await readFile(file);
+  if (type.startsWith('text/html') && WATCH) {
+    body = Buffer.from(body.toString('utf8').replace('</body>', `<script src="${RELOAD_SCRIPT}"></script>\n</body>`));
   }
-
+  if (gzip) {
+    body = gzipSync(body);
+    headers['Content-Encoding'] = 'gzip';
+  }
+  headers['Content-Length'] = String(body.length);
   res.writeHead(status, headers);
-  if (req.method === 'HEAD') return res.end();
-  createReadStream(file).pipe(res);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }
 
 server.listen(PORT, () => {

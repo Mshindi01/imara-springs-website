@@ -4,6 +4,27 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 2: the building blocks and the gentle animations
+
+**What you'll see:** a behind-the-scenes "styleguide" page (at `/styleguide/`) that shows every piece the website will be built from. It's for the team, not for visitors, and search engines won't list it.
+
+**What's new:**
+- **The menu.** Locations, Our Pillars and About open into large, friendly panels. On phones, a full-screen blue menu with **Get Connected** always at the bottom.
+- **The pillars circle** (Connect · Follow · Belong · Grow), inspired by the circle you liked on the Mariners site. It turns slowly to a new pillar every 8 seconds with soft photo dissolves, and visitors can pause it or pick a pillar themselves.
+- **Handwriting that writes itself.** Phrases like *Fervent · Faithful · Fearless* and *— Your Imara Springs family* appear as if written by hand, stroke by stroke.
+- **Headlines that "read out"** word by word, and sections that drift gently into view. Everything moves slowly and smoothly, nothing jumps.
+- **Calm for those who need it.** If a visitor's phone or computer is set to reduce motion, the site simply shows everything without animation.
+- **Cards and buttons** for announcements, branches, ministries, people, documents and stories, plus special cards for **Kisima Christian School** and **Compassion Ministries**.
+- **Videos and maps that respect privacy.** They only load from YouTube or Google when a visitor presses play or "Show map".
+- **A newsletter sign-up form** (not switched on yet: it politely says so, and nothing is sent or saved).
+- **Tested for accessibility:** keyboard use, screen readers, and a perfect 100 accessibility score on Google's Lighthouse test.
+
+**Photos:** the coloured blocks marked "Photo coming soon" will be replaced by your own photos. Please send photos of Sunday worship, welcome teams, small groups and each branch (and only photos of children whose parents have given permission).
+
+**Next:** the full home page.
+
+---
+
 ## Update 1: the foundations are in place
 
 **What you'll see:** a "New website coming soon" page with the ImaraSprings name, the *Fervent · Faithful · Fearless* tagline in handwriting style, our colours and our fonts. It's a preview of the look, not the finished home page.

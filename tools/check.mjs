@@ -19,7 +19,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
-import { ROOT, SRC, DIST, walk, toPosix, loadData, resolvedTokens, contrast, HEX, CONTRAST_PAIRS } from './lib/shared.mjs';
+import { ROOT, SRC, DIST, walk, toPosix, loadData, resolvedTokens, contrast, HEX, CONTRAST_PAIRS, plannedRoutes } from './lib/shared.mjs';
 import { normaliseBasePath } from '../src/lib/url.mjs';
 
 /** @type {string[]} */
@@ -31,6 +31,10 @@ const notes = [];
 const MAX_IMAGE_BYTES = 300 * 1024;
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
 const WHATSAPP = /(?:whatsapp\.com|wa\.me\/|whatsapp:\/\/)/i;
+/** @type {Set<string>} routes planned for later phases (see shared.mjs) */
+let PLANNED = new Set();
+/** @type {Set<string>} planned routes that pages already link to */
+const plannedLinks = new Set();
 
 /** @typedef {{ name: string, attrs: Map<string, string> }} Tag */
 /** @typedef {{ file: string, rel: string, urlPath: string, tags: Tag[], ids: Set<string>, text: string }} Page */
@@ -42,6 +46,7 @@ async function main() {
   }
   const data = await loadData();
   const basePath = normaliseBasePath(process.env.BASE_PATH ?? data.site.basePath);
+  PLANNED = plannedRoutes(data);
   const distFiles = await walk(DIST);
 
   /** @type {Map<string, Page>} keyed by dist-relative posix path */
@@ -70,6 +75,7 @@ async function main() {
   await checkRawHex();
   await checkContrast();
   await checkPrivacy(data, [...pages.values()]);
+  if (plannedLinks.size) notes.push(`${plannedLinks.size} linked pages are planned for later phases: ${[...plannedLinks].sort().join(' ')}`);
 
   report(pages.size);
 }
@@ -221,6 +227,9 @@ function checkLink(where, page, ref, pages, svgIds, basePath) {
     if (existsSync(join(DIST, target, 'index.html'))) {
       warnings.push(`${where}: ${ref} is missing its trailing slash (causes a redirect)`);
       target = `${target}/index.html`;
+    } else if (PLANNED.has(path)) {
+      plannedLinks.add(path);
+      return;
     } else {
       errors.push(`${where}: broken link ${ref} (no dist/${target})`);
       return;

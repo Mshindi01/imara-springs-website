@@ -1,0 +1,108 @@
+/* Footer (deep base) */
+
+@layer components {
+  .site-footer {
+    padding-block: var(--space-8) var(--space-6);
+    background: var(--deep);
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+  }
+
+  .site-footer--minimal {
+    padding-block: var(--space-6);
+  }
+
+  .site-footer a {
+    color: var(--on-deep);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 960px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .site-footer__brand .btn {
+    color: var(--deep);
+    text-decoration: none;
+  }
+
+  .site-footer__tagline {
+    color: var(--on-deep-accent);
+    font-size: 1.75rem;
+  }
+
+  .site-footer__social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .site-footer__social a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--white) 25%, transparent);
+    border-radius: 50%;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: var(--space-6);
+  }
+
+  .site-footer__nav:focus {
+    outline: none;
+  }
+
+  .site-footer__heading {
+    margin-block-end: var(--space-3);
+    color: var(--white);
+    font-family: var(--font-sans);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .site-footer__col ul {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block-start: var(--space-7);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+}
