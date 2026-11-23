@@ -4,6 +4,13 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 9: a more personal Our People
+
+- Tap a leader's card and you now see **their photo large**, with **their word of encouragement** underneath, signed with their name. (Photos appear once each person has sent and approved one.)
+- On each branch page, the **lead pastor** (if one serves there) and the **executive pastors** each have their own row. On ImaraLIFE the example lead pastor is now **Pst Muthengi**.
+
+---
+
 ## Update 8: sermons and live services
 
 - **Pst Muthengi is now listed first**, then Pst Aluma, everywhere on the site.

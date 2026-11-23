@@ -144,7 +144,7 @@ function findUs(b, copy) {
  * 4 · "Your pastors": the leaders of this branch, from people.json (the same records as
  *   Our People), in one section:
  *   4a "Lead Pastor at {branch}": rendered ONLY when a lead pastor also serves here;
- *   4b "Executive Pastors": always (or the "coming soon" line). Side by side on desktop.
+ *   4b "Executive Pastors": always (or the "coming soon" line), on its own row underneath.
  * Cards open the full story in a modal ("dialog" module).
  * @param {BuildContext} ctx @param {Branch} b @param {any} copy
  */

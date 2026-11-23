@@ -10,7 +10,10 @@
       "photo": null,
       "approved": false,
       "sample": true,
-      "serves": []
+      "serves": [
+        "imara"
+      ],
+      "servesNote": "[CONFIRM] Example only, to show the branch-page section: which branch (if any) does each lead pastor also serve at?"
     },
     {
       "id": "pst-aluma",
@@ -22,8 +25,7 @@
       "photo": null,
       "approved": false,
       "sample": true,
-      "serves": ["imara"],
-      "servesNote": "[CONFIRM] Example only, to show the branch-page section: which branch (if any) does each lead pastor also serve at?"
+      "serves": []
     }
   ],
   "elders": [

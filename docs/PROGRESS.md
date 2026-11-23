@@ -4,6 +4,13 @@
 
 ## Done
 
+### Round 3: leader modal, branch rows (2026-11-23)
+- **Leader modal is visual:** the photo fills the top ~65%; below it only the **word of encouragement** (plain text, blue drop cap), signed with name and title (· branch for executive pastors). No story in the modal; `bio` stays in `people.json` for later. The green quote panel is gone. Without JS the card shows the whole word.
+- Fixed: the dialog module lazy-loads on `[data-dialog-trigger]` too (leader cards have no inline fallback any more).
+- **Branch pages:** the lead pastor (when one serves there) on one row, the executive pastors on their own row underneath.
+- **Sample lead pastor at ImaraLIFE is Pst Muthengi** (was Pst Aluma; still `[CONFIRM]`).
+
+
 ### Round 2: sermons, live services, lead pastor order (2026-11-23)
 - **Lead pastors:** always **Pst Muthengi, then Pst Aluma** (`site.json`, `people.json`, page descriptions, CLAUDE.md).
 - **"Watch" → "Sermons":** nav, footer and links now go to **`/sermons/`**; `/watch/` redirects (301) via `site.json` `redirects` → generated `dist/_redirects` (Netlify), also honoured by `tools/serve.mjs`.
@@ -21,7 +28,7 @@
 - **Hero:** the ways-in strip is off (`home.json` `"visible": false`); taller hero, text sits low, and the overlay is clear at the top so the photo shows. The hero is still the placeholder image (`images/placeholders/hero.svg`); no video.
 - **Blur behind open menus:** `.nav-scrim` under the sticky header (backdrop-filter blur, 250ms), `html.nav-open` from `ui/header.js`.
 - **Our People:** Lead Pastors → Elders → Executive Pastors. `people.json` now has `leadPastors` · `elders` · `executivePastors` (title, short `word`, full `bio`, `branch` / `serves`). `leaderCard()`: the whole card opens a story modal (no JS: the story shows inline). Clearly-labelled **Sample** cards show the layout; the lead pastors keep their real names with placeholder text. A soft logo icon stands in for photos.
-- **Branch pages:** "Your pastors" shows "Lead Pastor at {branch}" **only** when a lead pastor's `serves` lists the branch (example: Pst Aluma at ImaraLIFE, `[CONFIRM]`), beside the Executive Pastors (`branchLeaders()` in `lib/data.mjs`). `locations.json` `pastors` is removed; `check.mjs` flags it if it comes back.
+- **Branch pages:** "Your pastors" shows "Lead Pastor at {branch}" **only** when a lead pastor's `serves` lists the branch (example: Pst Muthengi at ImaraLIFE, `[CONFIRM]`), with the Executive Pastors on their own row underneath, never side by side (`branchLeaders()` in `lib/data.mjs`). `locations.json` `pastors` is removed; `check.mjs` flags it if it comes back.
 - **Ministries by location:** each ministry has `branch` (a slug or `all`) and `kind`; sample entries are labelled. `/ministries/` shows location tags and location filter chips; each branch page lists "Ministries at {branch}" from the same entries.
 - **Verified:** build + check clean; Lighthouse mobile 99–100 performance, 100 accessibility (home, our-people, ministries, locations/imara), CLS 0; keyboard (card → modal → Esc returns focus), no-JS (stories inline, tagline visible), 375 and 1280px.
 - **Ministry updates (placeholder):** `posts.json` (2 samples) + `postCard()` (text, 1–2 photos, click-to-load YouTube) on `/ministries/` (filtered by the same chips) and the branch page. The real feature is planned for Part C (ROADMAP "Ministry updates", PART_C_DECISIONS #9).
@@ -211,7 +218,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 21 | History (timeline) | About page (A5) |
 | 22 | Vision & Mission | About page (A5) |
 | 23 | Statement of Faith summary | About page (A5), `resources.json` |
-| 24 | Lead pastors: spouses' names, a short word each, full stories, photos, approval to publish; and **which branch (if any) each lead pastor also serves at** (Pst Aluma at ImaraLIFE is an example only) | `people.json` `leadPastors` (`serves`) |
+| 24 | Lead pastors: spouses' names, a short word each, full stories, photos, approval to publish; and **which branch (if any) each lead pastor also serves at** (Pst Muthengi at ImaraLIFE is an example only) | `people.json` `leadPastors` (`serves`) |
 | 25 | ~~The Pastorate~~ Replaced in round 1 by Executive Pastors per branch (#10) | |
 | 26 | Elders: names, a short word each, full stories, photos, approval (sample cards in place) | `people.json` `elders` |
 | 27 | PDFs: Constitution, Finance Policy, Data Protection Policy, Statement of Faith | `resources.json` |

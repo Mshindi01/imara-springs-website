@@ -41,7 +41,7 @@ Please answer these for **each** branch:
 21. / 37. **Our history**: the key moments, each as a year plus a one-line description (e.g. "2009: the first service in …").
 22. The **vision statement** and the **mission statement**.
 23. / 38. A short **Statement of Faith** summary (four to eight short points), plus the full document.
-24. The **lead pastors**: Pst Aluma's and Pst Muthengi's spouses' names, **a short word of encouragement** from each (one or two sentences, in their own words), their **full story**, photos, and their permission to publish them. Does either of them also **serve at one of the branches**? (Then they appear on that branch's page too.)
+24. The **lead pastors**: Pst Aluma's and Pst Muthengi's spouses' names, **a short word of encouragement** from each (one or two sentences, in their own words), a **photo** (it's shown large), their **full story** (kept for later), photos, and their permission to publish them. Does either of them also **serve at one of the branches**? (Then they appear on that branch's page too.)
 25. The **executive pastors** of each branch (they lead the branch day to day): names, spouses' names, a short word each, their full story, photos, and permission. They appear on Our People and on their branch's page.
 26. **Elders**: names, a short word each, their story, photos and permission.
 27. The **documents** as PDFs: Constitution, Finance Policy, Data Protection Policy, Statement of Faith.
