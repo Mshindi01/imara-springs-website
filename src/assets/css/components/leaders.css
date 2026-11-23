@@ -216,6 +216,39 @@
     }
   }
 
+  /* Branch pages: lead pastor (when one serves there) + executive pastors, side by side */
+  .leader-groups {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 900px) {
+    .leader-groups--two {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-6);
+    }
+
+    .leader-groups--two > .leader-group:first-child {
+      padding-inline-end: var(--space-6);
+      border-inline-end: 1px solid var(--line);
+    }
+  }
+
+  .leader-group {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+  }
+
+  .leader-group__title {
+    font-size: var(--fs-h3);
+  }
+
+  .leader-group__text {
+    margin-block-end: var(--space-2);
+    color: var(--muted);
+  }
+
   /* Until a real photo exists: a soft logo icon on a gentle wash */
   .leader-photo-placeholder {
     display: grid;
@@ -235,20 +268,6 @@
 
   .leader-modal__photo .leader-photo-placeholder .logo {
     width: 42%;
-  }
-
-  .chip--place {
-    display: inline-flex;
-    align-items: center;
-    gap: .3rem;
-    background: var(--mist);
-    color: var(--deep);
-  }
-
-  .chip--place .icon {
-    width: .85rem;
-    height: .85rem;
-    color: var(--blue);
   }
 
   .people-note {

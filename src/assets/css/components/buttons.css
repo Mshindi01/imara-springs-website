@@ -194,6 +194,25 @@
     color: var(--green-700);
   }
 
+  /* A location tag (ministries, updates, executive pastors) */
+  .chip--place {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: var(--mist);
+    color: var(--deep);
+  }
+
+  .chip--place .icon {
+    width: .85rem;
+    height: .85rem;
+    color: var(--blue);
+  }
+
+  .chip--place-all .icon {
+    color: var(--green-700);
+  }
+
   .chip--role {
     background: var(--leaf-50);
     color: var(--green-700);

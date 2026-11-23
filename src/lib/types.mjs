@@ -112,7 +112,25 @@
  * @property {string} summary
  * @property {string} forWho
  * @property {string} meets
- * @property {string} [image]
+ * @property {string | null} [image]
+ * @property {string} [kind]      "youth", "children", "women", … (groups the same ministry across locations)
+ * @property {string} [branch]    The location it belongs to: a branch slug, or "all" (church-wide).
+ *                                Tagging is what shows it on /ministries/ AND on that branch's page.
+ * @property {boolean} [featured]
+ * @property {boolean} [sample]
+ */
+
+/**
+ * @typedef {object} Post  A ministry update (posts.json; a CMS post type in Part C)
+ * @property {string} id
+ * @property {boolean} [sample]
+ * @property {string} title
+ * @property {string} date       YYYY-MM-DD
+ * @property {string} branch     branch slug or "all"
+ * @property {string} [ministry] ministries.json slug
+ * @property {string} text
+ * @property {string[]} photos   up to 2 photo/placeholder keys
+ * @property {{ videoId: string, title: string }[]} [youtube]
  */
 
 /**
@@ -198,6 +216,7 @@
  * @property {any} imnew
  * @property {any} privacy
  * @property {{ intro: any, ministries: Ministry[] }} ministries
+ * @property {{ note: string, posts: Post[] }} posts
  * @property {{ events: ChurchEvent[] }} events
  * @property {{ announcements: Announcement[] }} announcements
  * @property {{ meta: any, page: any, leadPastors: Person[], elders: Person[], executivePastors: Person[] }} people

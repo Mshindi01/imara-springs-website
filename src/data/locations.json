@@ -147,6 +147,7 @@
   "branchPage": {
     "eyebrow": "Imara Springs Life Chapel",
     "welcomeFallback": "[Draft] One church family with many homes. We would love to see you this Sunday.",
+    "pastorsTitle": "Your pastors",
     "leadTitle": "Lead Pastor at {branch}",
     "leadTitlePlural": "Lead Pastors at {branch}",
     "leadText": "One of our lead pastors also serves here at {branch}.",

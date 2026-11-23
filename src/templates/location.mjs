@@ -5,7 +5,8 @@
  *   1 hero + key facts · 2 buttons (in the hero) · 3 map ·
  *   4a lead pastor serving here (ONLY when a lead pastor's "serves" lists this branch) ·
  *   4b executive pastors (people.json executivePastors with this "branch") · 5 #sermons ·
- *   6 Dream Team (only when the list has people) · 7 happening · 8 #give · 9 "New here?" (layout)
+ *   6 Dream Team (only when the list has people) · 6b ministries here (tagged with this branch
+ *   or "all") + their updates · 7 happening · 8 #give · 9 "New here?" (layout)
  *
  * Contract for every file in src/templates/: export `routes(ctx)` returning
  * GeneratedPage[] ({ route, meta, render }). tools/build.mjs renders each one
@@ -20,7 +21,7 @@ import { button, arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { mapFacade } from '../partials/map-facade.mjs';
 import { videoFacade } from '../partials/video-facade.mjs';
-import { personCard, announcementCard, leaderCard } from '../partials/cards.mjs';
+import { personCard, announcementCard, leaderCard, ministryTile, postCard } from '../partials/cards.mjs';
 import { modal } from '../partials/dialog.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
@@ -113,6 +114,7 @@ function renderBranch(ctx, b) {
     ${pastors(ctx, b, copy)}
     ${sermons(ctx, b, copy)}
     ${dreamTeam(ctx, b, copy)}
+    ${ministries(ctx, b)}
     ${happening(ctx, b, copy)}
     ${give(b, copy)}`;
 }
@@ -134,38 +136,39 @@ function findUs(b, copy) {
 }
 
 /**
- * 4 · The leaders of this branch, from people.json (the same records as Our People):
+ * 4 · "Your pastors": the leaders of this branch, from people.json (the same records as
+ *   Our People), in one section:
  *   4a "Lead Pastor at {branch}": rendered ONLY when a lead pastor also serves here;
- *   4b "Executive Pastors": always (or the "coming soon" line).
+ *   4b "Executive Pastors": always (or the "coming soon" line). Side by side on desktop.
  * Cards open the full story in a modal ("dialog" module).
  * @param {BuildContext} ctx @param {Branch} b @param {any} copy
  */
 function pastors(ctx, b, copy) {
   const { leads, executives } = branchLeaders(ctx.data.people, b.slug);
   const grid = (/** @type {import('../lib/types.mjs').Person[]} */ list) =>
-    html`<ul class="leader-grid" role="list" data-reveal-stagger>${list.map((p) => html`<li>${leaderCard(ctx, p)}</li>`)}</ul>`;
-  return html`${leads.length
-      ? html`<section class="section branch-lead" aria-labelledby="lead-title">
-          <div class="container">
-            <div class="section-head" data-reveal>
-              <p class="eyebrow">${b.name}</p>
-              <h2 id="lead-title">${fill(leads.length > 1 ? copy.leadTitlePlural : copy.leadTitle, b)}</h2>
-              <p>${fill(copy.leadText, b)}</p>
-            </div>
-            ${grid(leads)}
-          </div>
-        </section>`
-      : ''}
-    <section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">${b.name}</p>
-          <h2 id="pastors-title">${copy.executiveTitle}</h2>
-          <p>${fill(copy.executiveText, b)}</p>
-        </div>
-        ${executives.length ? grid(executives) : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
+    html`<ul class="leader-grid" role="list" data-reveal-stagger>${list.map((p) => html`<li>${leaderCard(ctx, p, { headingTag: 'h4' })}</li>`)}</ul>`;
+  return html`<section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">${b.name}</p>
+        <h2 id="pastors-title">${copy.pastorsTitle}</h2>
       </div>
-    </section>`;
+      <div class="leader-groups${leads.length ? ' leader-groups--two' : ''}">
+        ${leads.length
+          ? html`<section class="leader-group" aria-labelledby="lead-title">
+              <h3 class="leader-group__title" id="lead-title">${fill(leads.length > 1 ? copy.leadTitlePlural : copy.leadTitle, b)}</h3>
+              <p class="leader-group__text">${fill(copy.leadText, b)}</p>
+              ${grid(leads)}
+            </section>`
+          : ''}
+        <section class="leader-group" aria-labelledby="exec-title">
+          <h3 class="leader-group__title" id="exec-title">${copy.executiveTitle}</h3>
+          <p class="leader-group__text">${fill(copy.executiveText, b)}</p>
+          ${executives.length ? grid(executives) : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
+        </section>
+      </div>
+    </div>
+  </section>`;
 }
 
 /** 5 · #sermons: the latest 3 messages as click-to-load facades. @param {BuildContext} ctx @param {Branch} b @param {any} copy */
@@ -189,6 +192,41 @@ function sermons(ctx, b, copy) {
           return html`<li>${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}</li>`;
         })}
       </ul>
+    </div>
+  </section>`;
+}
+
+/**
+ * 6b · Ministries at this branch: every ministries.json entry tagged with this branch
+ * (or "all", marked "All locations"), so one entry shows here AND on /ministries/.
+ * Then this branch's ministry updates (posts.json), when there are any.
+ * @param {BuildContext} ctx @param {Branch} b
+ */
+function ministries(ctx, b) {
+  const copy = ctx.data.ministries.page;
+  const list = ctx.data.ministries.ministries
+    .filter((m) => m.branch === b.slug || m.branch === 'all')
+    .sort((x, y) => Number(x.branch === 'all') - Number(y.branch === 'all'));
+  const posts = ctx.data.posts.posts.filter((p) => p.branch === b.slug || p.branch === 'all').sort((x, y) => y.date.localeCompare(x.date));
+  return html`<section class="section branch-ministries" aria-labelledby="ministries-title">
+    <div class="container">
+      <div class="section-bar" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Get involved</p>
+          <h2 id="ministries-title">${fill(copy.branchTitle, b)}</h2>
+          <p class="muted">${copy.branchText}</p>
+        </div>
+        ${arrowLink({ label: 'All ministries', href: '/ministries/' })}
+      </div>
+      ${list.length
+        ? html`<ul class="ministry-grid" role="list" data-reveal-stagger>${list.map((m) => ministryTile(ctx, m, { link: true }))}</ul>`
+        : html`<p class="branch-pending" data-reveal>${icon('users')} ${fill(copy.branchEmpty, b)}</p>`}
+      ${posts.length
+        ? html`<div class="ministry-updates">
+            <h3 class="ministry-updates__title">Latest updates</h3>
+            <ul class="post-grid" role="list">${posts.map((p) => postCard(ctx, p, { headingTag: 'h4' }))}</ul>
+          </div>`
+        : ''}
     </div>
   </section>`;
 }

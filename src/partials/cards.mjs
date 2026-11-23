@@ -6,6 +6,7 @@ import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
 import { logo } from './logo.mjs';
 import { arrowLink } from './button.mjs';
+import { videoFacade } from './video-facade.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Announcement} Announcement */
@@ -273,3 +274,58 @@ export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', sho
   </article>`;
 }
 
+
+/**
+ * Ministry tile: name, location tag, who it's for and when it meets.
+ * The location tag is what puts one ministry on /ministries/ AND on its branch page.
+ * @param {BuildContext} ctx
+ * @param {any} m  ministries.json entry
+ * @param {{ headingTag?: HeadingTag, filter?: boolean, link?: boolean }} [opts]
+ *   filter: data-branch for the location chips · link: name links to /ministries/#slug
+ */
+export function ministryTile(ctx, m, { headingTag = 'h3', filter = false, link = false } = {}) {
+  const branch = m.branch ?? 'all';
+  const name = link ? html`<a class="ministry-tile__link" href="${url(`/ministries/#${m.slug}`)}">${m.name}</a>` : m.name;
+  return html`<li${attrs({ class: 'ministry-tile', id: link ? null : m.slug, 'data-filter-item': filter ? '' : null, 'data-branch': filter ? branch : null })}>
+    <p class="ministry-tile__chips">
+      ${m.sample ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
+      <span class="chip chip--place${branch === 'all' ? ' chip--place-all' : ''}">${icon('map-pin')}${branchName(ctx, branch)}</span>
+    </p>
+    ${heading(headingTag, 'ministry-tile__name', name)}
+    ${isKnown(m.summary) && m.summary !== 'Details coming soon.' ? html`<p class="ministry-tile__summary">${stripDraft(m.summary)}</p>` : ''}
+    <dl class="ministry-tile__facts">
+      <div><dt>${icon('users')}<span class="sr-only">Who it's for</span></dt><dd>${isKnown(m.forWho) ? m.forWho : 'Who it’s for: coming soon'}</dd></div>
+      <div><dt>${icon('clock')}<span class="sr-only">When it meets</span></dt><dd>${isKnown(m.meets) ? m.meets : 'Meeting times coming soon'}</dd></div>
+    </dl>
+  </li>`;
+}
+
+/**
+ * Ministry update (posts.json; a CMS post type in Part C): a few words, one or two
+ * photos and optional YouTube links (click-to-load facades).
+ * @param {BuildContext} ctx
+ * @param {any} p  posts.json entry
+ * @param {{ headingTag?: HeadingTag, filter?: boolean }} [opts]
+ */
+export function postCard(ctx, p, { headingTag = 'h3', filter = false } = {}) {
+  const ministry = ctx.data.ministries.ministries.find((/** @type {any} */ m) => m.slug === p.ministry);
+  const photos = (p.photos ?? []).slice(0, 2);
+  return html`<li${attrs({ class: 'post-card', 'data-filter-item': filter ? '' : null, 'data-branch': filter ? p.branch ?? 'all' : null })}>
+    <article class="post-card__inner">
+      ${photos.length
+        ? html`<div class="post-card__photos post-card__photos--${photos.length}">${photos.map((/** @type {string} */ key) => img(ctx, key, { decorative: true, sizes: '(min-width: 960px) 280px, 50vw' }))}</div>`
+        : ''}
+      <div class="post-card__body">
+        <p class="post-card__chips">
+          ${p.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+          ${ministry ? html`<span class="chip chip--role">${ministry.name}</span>` : ''}
+          <span class="chip chip--place">${icon('map-pin')}${branchName(ctx, p.branch ?? 'all')}</span>
+        </p>
+        ${heading(headingTag, 'post-card__title', p.title)}
+        <p class="post-card__date"><time datetime="${isoDate(p.date)}">${formatDate(p.date)}</time></p>
+        <p class="post-card__text">${p.text}</p>
+        ${(p.youtube ?? []).map((/** @type {{ videoId: string, title: string }} */ v) => videoFacade(ctx, { videoId: v.videoId, title: v.title, poster: 'sermon', demo: Boolean(p.sample) }))}
+      </div>
+    </article>
+  </li>`;
+}

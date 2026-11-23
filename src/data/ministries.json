@@ -12,7 +12,68 @@
     "Couples & Family"
   ],
   "listConfirmed": false,
-  "ministries": [],
+  "ministries": [
+    {
+      "slug": "youth-syokimau",
+      "name": "Youth",
+      "kind": "youth",
+      "branch": "syokimau",
+      "summary": "Sample: how a location ministry appears. Youth at SyokimauLIFE shows here, on the SyokimauLIFE page, and under the SyokimauLIFE filter.",
+      "forWho": "[CONFIRM]",
+      "meets": "[CONFIRM]",
+      "image": null,
+      "featured": true,
+      "sample": true
+    },
+    {
+      "slug": "children-embakasi",
+      "name": "Children",
+      "kind": "children",
+      "branch": "embakasi",
+      "summary": "Sample: Sunday kids church at EmbakasiLIFE, tagged to its location so families find it on the EmbakasiLIFE page too.",
+      "forWho": "[CONFIRM]",
+      "meets": "[CONFIRM]",
+      "image": null,
+      "featured": true,
+      "sample": true
+    },
+    {
+      "slug": "youth-imara",
+      "name": "Youth",
+      "kind": "youth",
+      "branch": "imara",
+      "summary": "Sample: each location runs its own youth ministry. This one is tagged ImaraLIFE.",
+      "forWho": "[CONFIRM]",
+      "meets": "[CONFIRM]",
+      "image": null,
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "women-narok",
+      "name": "Women",
+      "kind": "women",
+      "branch": "narok",
+      "summary": "Sample: a NarokLIFE ministry. Tag a ministry with its location and it appears in both places.",
+      "forWho": "[CONFIRM]",
+      "meets": "[CONFIRM]",
+      "image": null,
+      "featured": false,
+      "sample": true
+    },
+    {
+      "slug": "worship-all",
+      "name": "Worship",
+      "kind": "worship",
+      "branch": "all",
+      "summary": "Sample: a church-wide ministry, tagged \"All locations\", so it shows on every location page.",
+      "forWho": "[CONFIRM]",
+      "meets": "[CONFIRM]",
+      "image": null,
+      "featured": true,
+      "sample": true
+    }
+  ],
   "meta": {
     "title": "Ministries",
     "description": "Ministries at Imara Springs Life Chapel: a place for everyone to belong and grow, from children and youth to women, men, worship and families."
@@ -21,6 +82,11 @@
     "eyebrow": "Get involved",
     "calendarTitle": "Ministry calendar",
     "allTitle": "All ministries",
-    "calendarEmpty": "No ministry events are scheduled right now."
+    "calendarEmpty": "No ministry events are scheduled right now.",
+    "filterLabel": "Show ministries at",
+    "branchTitle": "Ministries at {branch}",
+    "branchText": "Every location has its own ministries for children, youth, women, men and more.",
+    "branchEmpty": "Ministries at {branch} will be listed here soon.",
+    "samplesNote": "Cards marked \"Sample\" show the layout only. The real ministry list for each location is coming soon."
   }
 }
