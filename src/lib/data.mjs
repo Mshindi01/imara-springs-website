@@ -1,5 +1,6 @@
 // @ts-check
 /** Small helpers for reading the data files. */
+import { youtubeId, watchUrl } from './youtube.mjs';
 
 /**
  * A page section by id from a data file with a `sections` array (home.json and later pages).
@@ -79,4 +80,16 @@ export function branchLeaders(people, slug) {
     leads: visiblePeople(people.leadPastors).filter((p) => p.serves?.includes(slug)),
     executives: visiblePeople(people.executivePastors).filter((p) => p.branch === slug),
   };
+}
+
+/**
+ * A branch's live service, when its live link is set (locations.json "live.url"; the CMS
+ * in Part C). null = not live: the live player and the "Join us live" card don't render.
+ * @param {import('./types.mjs').Branch} b
+ */
+export function liveOf(b) {
+  const id = youtubeId(b.live?.url);
+  if (!id) return null;
+  const title = b.live?.title?.trim() || `${b.name} is live`;
+  return { id, title, sample: Boolean(b.live?.sample), watch: watchUrl(id) };
 }

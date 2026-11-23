@@ -89,7 +89,9 @@
  * @property {string} welcome
  * @property {{ day: string, time: string, name: string }[]} services
  * @property {{ name: string, address: string, directionsUrl: string, mapQuery: string }} venue
- * @property {{ channelUrl: string, latest: { id: string, title: string, date: string }[] }} youtube
+ * @property {{ channelUrl: string, latest: { id: string, title: string, date?: string }[] }} youtube
+ * @property {{ url: string, title: string, sample?: boolean }} live  A live service: set the YouTube link while the
+ *   church is live (CMS in Part C) and the branch page shows a full-width live player; "" = nothing shows.
  * @property {{ writeup: string }} give
  * @property {Person[]} dreamTeam  The section hides when this is empty.
  * @property {string} image
@@ -211,7 +213,7 @@
  * @property {any} home
  * @property {{ intro: any, page: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
  * @property {{ intro: any, page: any, branchPage: any, branches: Branch[], family: FamilyEntry[] }} locations
- * @property {any} watch
+ * @property {any} sermons
  * @property {any} about
  * @property {any} imnew
  * @property {any} privacy

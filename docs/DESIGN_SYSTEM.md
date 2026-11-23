@@ -25,6 +25,7 @@
 | `--line` | `#E0E5F0` | Borders |
 | `--on-deep` / `--on-deep-accent` | `#CBD9F6` / `#DBEDB6` | Body / accent text on deep (9.4 / 10.7:1) |
 | `--logo-blue` `--logo-sky` `--logo-green` | `#375BA8` `#25B4E5` `#9DCB3B` | The inline logo only; never overridden by the theme |
+| `--live` | `#D62828` | The LIVE badge only (white text 5.0:1). The one non-brand colour, by convention |
 | `--white` | `#FFFFFF` | Page background |
 
 **Rules:** the CTA is always accent bg + deep text. White text only on `--deep`, `--blue`, `--blue-700`. Decorative colours (`--sky`, `--teal`, logo sky/green) never carry text. `tools/check.mjs` computes contrast for the theme-of-year values and fails the build if any text pair drops below 4.5:1.

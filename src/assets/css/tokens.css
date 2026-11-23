@@ -25,6 +25,7 @@
   --on-deep: #CBD9F6;       /* body text on --deep */
   --on-deep-accent: #DBEDB6;/* accent text on --deep */
   --white: #FFFFFF;
+  --live: #D62828;          /* the LIVE badge only (white text 5.0:1): the one non-brand colour, by convention */
   /* The logo itself: fixed, never overridden by the theme of the year */
   --logo-blue: #375BA8;
   --logo-sky: #25B4E5;

@@ -16,8 +16,8 @@
   "allowIndexing": false,
   "connectCardUrl": "https://imarasprings.churchtrac.com/card/45",
   "leadPastors": [
-    "Pst Aluma",
-    "Pst Muthengi"
+    "Pst Muthengi",
+    "Pst Aluma"
   ],
   "cta": {
     "primary": {
@@ -50,8 +50,8 @@
       "href": "/ministries/"
     },
     {
-      "label": "Watch",
-      "href": "/watch/"
+      "label": "Sermons",
+      "href": "/sermons/"
     },
     {
       "label": "Events",
@@ -98,8 +98,8 @@
             "href": "/locations/"
           },
           {
-            "label": "Watch a sermon",
-            "href": "/watch/"
+            "label": "Sermons",
+            "href": "/sermons/"
           }
         ]
       },
@@ -188,5 +188,12 @@
     "text": "Draft preview: share your feedback",
     "linkLabel": "Send feedback",
     "href": ""
-  }
+  },
+  "live": {
+    "autoplayMuted": false,
+    "note": "true: a branch's live player starts playing (muted) as soon as the page opens. That loads YouTube for every visitor before they choose to watch (cookies/tracking), which CLAUDE.md rule 9 (click-to-load) does not allow without a privacy decision. false: the player is a click-to-load facade; 'Join live' starts it with sound."
+  },
+  "redirects": [
+    { "from": "/watch/", "to": "/sermons/", "note": "Round 2: 'Watch' was renamed 'Sermons'" }
+  ]
 }

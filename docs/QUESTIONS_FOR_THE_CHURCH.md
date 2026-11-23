@@ -28,6 +28,8 @@ Please answer these for **each** branch:
 14. (Optional) **Dream Team** members to show: names, roles and photos, with their permission. If there's no list, that section simply doesn't appear.
 15. **Photos of the branch**: Sunday worship, the building, people serving.
 
+- **YouTube:** the channel links for SyokimauLIFE, EmbakasiLIFE and NarokLIFE (ImaraLIFE's is in: @ImaraLIFEchapel), and links to each branch's last few services. When a branch streams live, who will paste the live link into the website?
+
 ## 3. Our Pillars (Connect · Follow · Belong · Grow)
 16. Is **Connect → Follow → Belong → Grow** the right order?
 17. A one-line meaning for each pillar. We've written drafts; please approve or correct them.

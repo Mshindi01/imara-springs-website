@@ -1,4 +1,4 @@
-/* Locations hub (/locations/), branch pages (/locations/<slug>/) and Watch (/watch/). */
+/* Locations hub (/locations/), branch pages (/locations/<slug>/) and Sermons (/sermons/). */
 
 @layer pages {
   /* ── Hub + Watch: the four branch cards ──────────────────── */

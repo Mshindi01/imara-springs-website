@@ -11,7 +11,7 @@
  * PORT env changes the port (default 4000).
  */
 import http from 'node:http';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, statSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { readFile } from 'node:fs/promises';
 import { join, extname, normalize, sep } from 'node:path';
@@ -94,6 +94,10 @@ const server = http.createServer(async (req, res) => {
     path = path.slice(basePath.length);
   }
 
+  // Netlify-style redirects (dist/_redirects, generated from site.json "redirects").
+  const moved = redirectsFor(requestUrl.pathname);
+  if (moved) return redirect(res, moved);
+
   let file = normalize(join(DIST, path));
   if (file !== DIST && !file.startsWith(DIST + sep)) return notFound(req, res);
 
@@ -105,6 +109,20 @@ const server = http.createServer(async (req, res) => {
 
   return sendFile(req, res, file, 200);
 });
+
+/**
+ * The target for a path listed in dist/_redirects ("from to 301" lines), if any.
+ * @param {string} pathname
+ */
+function redirectsFor(pathname) {
+  const file = join(DIST, '_redirects');
+  if (!existsSync(file)) return null;
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    const [from, to] = line.trim().split(/\s+/);
+    if (from && !from.startsWith('#') && from === pathname) return to;
+  }
+  return null;
+}
 
 /**
  * @param {http.ServerResponse} res

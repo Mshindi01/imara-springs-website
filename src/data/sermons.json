@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Sermons",
+    "description": "Watch the latest Sunday message from your Imara Springs Life Chapel branch, or join a service live: ImaraLIFE, SyokimauLIFE, EmbakasiLIFE or NarokLIFE."
+  },
+  "eyebrow": "Sermons",
+  "title": "Choose your branch to watch the latest message",
+  "text": "Each branch shares its own Sunday messages.",
+  "cardMore": "Watch sermons",
+  "live": {
+    "eyebrow": "On now",
+    "title": "Join us live",
+    "text": "These branches are streaming a service right now. Come in and watch."
+  }
+}

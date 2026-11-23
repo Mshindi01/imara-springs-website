@@ -2,7 +2,8 @@
 /**
  * Generated branch pages: /locations/<slug>/ for every branch in locations.json
  * (CONTENT §3 "Each branch page"), sections in this order:
- *   1 hero + key facts · 2 buttons (in the hero) · 3 map ·
+ *   1 hero + key facts · 2 buttons (in the hero) · 2b #live: the live service player, border to
+ *   border (ONLY while the branch's live link is set) · 3 map ·
  *   4a lead pastor serving here (ONLY when a lead pastor's "serves" lists this branch) ·
  *   4b executive pastors (people.json executivePastors with this "branch") · 5 #sermons ·
  *   6 Dream Team (only when the list has people) · 6b ministries here (tagged with this branch
@@ -15,7 +16,7 @@
 import { html } from '../lib/html.mjs';
 import { absoluteUrl } from '../lib/url.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
-import { sortedAnnouncements, branchLeaders } from '../lib/data.mjs';
+import { sortedAnnouncements, branchLeaders, liveOf } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { button, arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
@@ -23,6 +24,7 @@ import { mapFacade } from '../partials/map-facade.mjs';
 import { videoFacade } from '../partials/video-facade.mjs';
 import { personCard, announcementCard, leaderCard, ministryTile, postCard } from '../partials/cards.mjs';
 import { modal } from '../partials/dialog.mjs';
+import { livePlayer } from '../partials/live-player.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -55,7 +57,7 @@ function pageMeta(ctx, b) {
     title: b.name,
     description: `${b.name} is one of the homes of ${site.name}${where}. Service times, directions, sermons and giving.`,
     bodyClass: 'page-anchored', // #sermons, #give: see layout.css
-    modules: ['read-out', 'facade', 'dialog'],
+    modules: ['read-out', 'facade', 'dialog', ...(liveOf(b) ? ['live'] : [])],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -84,6 +86,7 @@ function pageMeta(ctx, b) {
 function renderBranch(ctx, b) {
   const copy = ctx.data.locations.branchPage;
   const services = b.services.filter((s) => isKnown(s.time));
+  const live = liveOf(b);
   return html`${pageHero({
       className: 'page-hero--branch',
       eyebrow: isKnown(b.area) && b.area !== b.name ? `${copy.eyebrow} · ${b.area}` : copy.eyebrow,
@@ -106,10 +109,12 @@ function renderBranch(ctx, b) {
       ],
       buttons: [
         ...(isKnown(b.venue.directionsUrl) ? [{ label: 'Get directions', href: b.venue.directionsUrl, external: true, variant: /** @type {const} */ ('primary') }] : []),
+        ...(live ? [{ label: 'Join live', href: '#live', variant: /** @type {const} */ ('primary'), iconName: 'radio' }] : []),
         { label: 'Watch sermons', href: '#sermons', variant: 'outline-on-dark', iconName: 'play' },
         { label: `Give to ${b.name}`, href: '#give', variant: 'outline-on-dark', iconName: 'hand-heart' },
       ],
     })}
+    ${live ? livePlayer(ctx, b, live) : ''}
     ${findUs(b, copy)}
     ${pastors(ctx, b, copy)}
     ${sermons(ctx, b, copy)}
@@ -178,7 +183,7 @@ function sermons(ctx, b, copy) {
     <div class="container">
       <div class="section-bar" data-reveal>
         <div class="stack">
-          <p class="eyebrow eyebrow--on-dark">Watch</p>
+          <p class="eyebrow eyebrow--on-dark">Sermons</p>
           <h2 id="sermons-title">${copy.sermonsTitle}</h2>
           <p>${fill(copy.sermonsText, b)}</p>
         </div>

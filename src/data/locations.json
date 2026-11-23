@@ -23,8 +23,15 @@
         "mapQuery": "[CONFIRM]"
       },
       "youtube": {
-        "channelUrl": "[CONFIRM]",
-        "latest": []
+        "channelUrl": "https://www.youtube.com/@ImaraLIFEchapel",
+        "latest": [
+          { "id": "6Sx2WvWeSMI", "title": "CULTURAL SUNDAY" }
+        ]
+      },
+      "live": {
+        "url": "https://youtu.be/6Sx2WvWeSMI",
+        "title": "Sample: the live service title from YouTube",
+        "sample": true
       },
       "give": {
         "writeup": "[CONFIRM]"
@@ -54,6 +61,10 @@
         "channelUrl": "[CONFIRM]",
         "latest": []
       },
+      "live": {
+        "url": "",
+        "title": ""
+      },
       "give": {
         "writeup": "[CONFIRM]"
       },
@@ -82,6 +93,10 @@
         "channelUrl": "[CONFIRM]",
         "latest": []
       },
+      "live": {
+        "url": "",
+        "title": ""
+      },
       "give": {
         "writeup": "[CONFIRM]"
       },
@@ -109,6 +124,10 @@
       "youtube": {
         "channelUrl": "[CONFIRM]",
         "latest": []
+      },
+      "live": {
+        "url": "",
+        "title": ""
       },
       "give": {
         "writeup": "[CONFIRM]"

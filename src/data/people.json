@@ -1,6 +1,18 @@
 {
   "leadPastors": [
     {
+      "id": "pst-muthengi",
+      "name": "Pst Muthengi",
+      "title": "Lead Pastor",
+      "spouse": "[CONFIRM]",
+      "word": "A short word from Pst Muthengi will appear here: one line of encouragement, in their own words.",
+      "bio": "Pst Muthengi's full story will appear here once it has been shared with us: how they came to faith, their journey with Imara Springs, their family, and what they hope for every person who walks through our doors.",
+      "photo": null,
+      "approved": false,
+      "sample": true,
+      "serves": []
+    },
+    {
       "id": "pst-aluma",
       "name": "Pst Aluma",
       "title": "Lead Pastor",
@@ -12,18 +24,6 @@
       "sample": true,
       "serves": ["imara"],
       "servesNote": "[CONFIRM] Example only, to show the branch-page section: which branch (if any) does each lead pastor also serve at?"
-    },
-    {
-      "id": "pst-muthengi",
-      "name": "Pst Muthengi",
-      "title": "Lead Pastor",
-      "spouse": "[CONFIRM]",
-      "word": "A short word from Pst Muthengi will appear here: one line of encouragement, in their own words.",
-      "bio": "Pst Muthengi's full story will appear here once it has been shared with us: how they came to faith, their journey with Imara Springs, their family, and what they hope for every person who walks through our doors.",
-      "photo": null,
-      "approved": false,
-      "sample": true,
-      "serves": []
     }
   ],
   "elders": [
@@ -106,7 +106,7 @@
   ],
   "meta": {
     "title": "Our people",
-    "description": "Meet the people who lead Imara Springs Life Chapel: our lead pastors Pst Aluma and Pst Muthengi, our elders and the executive pastors of each location."
+    "description": "Meet the people who lead Imara Springs Life Chapel: our lead pastors Pst Muthengi and Pst Aluma, our elders and the executive pastors of each location."
   },
   "page": {
     "eyebrow": "Our people",

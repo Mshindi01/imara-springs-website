@@ -11,7 +11,7 @@
 
 ## 1. What we are building
 
-The website for **Imara Springs Life Chapel**: **one unified church with multiple branches** (ImaraLIFE, SyokimauLIFE, EmbakasiLIFE, NarokLIFE), plus Kisima Christian School and Compassion Ministries, which have their own websites. Lead pastors: **Pst Aluma and Pst Muthengi**. Logo tagline: **Fervent · Faithful · Fearless**.
+The website for **Imara Springs Life Chapel**: **one unified church with multiple branches** (ImaraLIFE, SyokimauLIFE, EmbakasiLIFE, NarokLIFE), plus Kisima Christian School and Compassion Ministries, which have their own websites. Lead pastors: **Pst Muthengi and Pst Aluma** (always in this order). Logo tagline: **Fervent · Faithful · Fearless**.
 
 **The strongest CTA on every page is "Get Connected"**, which goes to the **I'm New page** (`/im-new/`). The ChurchTrac connect card (`https://imarasprings.churchtrac.com/card/45`) lives **inside** that page. **Give** is the second CTA. Sermons, giving and the Dream Team live **on each branch's page**.
 

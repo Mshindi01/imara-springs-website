@@ -52,6 +52,7 @@ const MODULES = {
   tabs: './ui/tabs.js',
   chips: './ui/chips.js',
   facade: './ui/facade.js',
+  live: './ui/live.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
 };

@@ -228,7 +228,7 @@ export function render(ctx) {
       eyebrow: 'Split section · deep',
       title: homeMissed.title,
       body: homeMissed.text,
-      action: { label: 'Watch sermons', href: '/watch/' },
+      action: { label: 'Watch sermons', href: '/sermons/' },
       tone: 'deep',
       reverse: true,
     })}

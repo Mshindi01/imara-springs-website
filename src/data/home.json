@@ -22,7 +22,7 @@
       "items": [
         { "title": "I'm new here", "text": "Start here", "href": "/im-new/", "icon": "sparkles" },
         { "title": "Find a location", "text": "Four homes, one family", "href": "/locations/", "icon": "map-pin" },
-        { "title": "Watch a sermon", "text": "Catch up on Sunday", "href": "/watch/", "icon": "play" },
+        { "title": "Watch a sermon", "text": "Catch up on Sunday", "href": "/sermons/", "icon": "play" },
         { "title": "Give", "text": "Generosity changes everything", "href": "/give/", "icon": "hand-heart", "style": "deep" }
       ]
     },

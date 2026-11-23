@@ -35,7 +35,7 @@
       "ways": [
         { "title": "[Draft] Visit on a Sunday", "body": "[Draft] Find the branch nearest you and come as you are.", "href": "/locations/" },
         { "title": "[Draft] Fill in our connect card", "body": "[Draft] Tell us a little about yourself so we can say hello.", "href": "/im-new/" },
-        { "title": "[Draft] Watch a message", "body": "[Draft] Get a feel for us with a recent Sunday message.", "href": "/watch/" }
+        { "title": "[Draft] Watch a message", "body": "[Draft] Get a feel for us with a recent Sunday message.", "href": "/sermons/" }
       ],
       "photos": []
     },
@@ -51,7 +51,7 @@
       "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
       "ways": [
         { "title": "[Draft] Talk to us about faith", "body": "[Draft] Questions about Jesus or baptism? We'd love to talk.", "href": "/im-new/" },
-        { "title": "[Draft] Keep up with Sunday messages", "body": "[Draft] Catch up on what your branch is learning together.", "href": "/watch/" },
+        { "title": "[Draft] Keep up with Sunday messages", "body": "[Draft] Catch up on what your branch is learning together.", "href": "/sermons/" },
         { "title": "[Draft] Read what we believe", "body": "[Draft] Our Statement of Faith, in plain words.", "href": "/about/resources/" }
       ],
       "photos": []

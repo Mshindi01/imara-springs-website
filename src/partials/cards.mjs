@@ -82,7 +82,7 @@ export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
  * @param {Branch} b
  * @param {{ headingTag?: HeadingTag, image?: boolean, more?: string, href?: string, badge?: string }} [opts]
  *   more: the "→" line (default "Directions & details"); href: where the card goes
- *   (default the branch page); badge: an icon over the photo (e.g. "play" on /watch/)
+ *   (default the branch page); badge: an icon over the photo (e.g. "play" on /sermons/)
  */
 export function locationCard(ctx, b, { headingTag = 'h3', image = true, more = 'Directions & details', href, badge } = {}) {
   const service = b.services.find((s) => isKnown(s.time));

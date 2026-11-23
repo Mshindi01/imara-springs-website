@@ -1,0 +1,235 @@
+/*
+ * Live services (partials/live-player.mjs, ui/live.js; the Sermons page "Join us live").
+ * The player runs border to border at 16:9; the LIVE badge and title sit over its lower
+ * edge (below it on phones, and below it once the stream plays with YouTube's controls).
+ */
+
+@layer components {
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem .6rem;
+    border-radius: var(--radius-pill);
+    background: var(--live);
+    color: var(--white);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .live-badge--inline {
+    margin-inline-end: .35rem;
+    vertical-align: middle;
+  }
+
+  .live-badge__dot {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--white);
+    animation: live-pulse 1.6s var(--ease-in-out) infinite;
+  }
+
+  @keyframes live-pulse {
+    50% {
+      opacity: .35;
+      transform: scale(.8);
+    }
+  }
+
+  html.reduced-motion .live-badge__dot {
+    animation: none;
+  }
+
+  /* The band */
+  .live-band {
+    position: relative;
+    background: var(--deep);
+    color: var(--white);
+    scroll-margin-block-start: 76px;
+  }
+
+  .live-band__player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 82svh;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  .live-band__player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .live-band__poster {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background:
+      radial-gradient(60% 80% at 80% 10%, color-mix(in srgb, var(--logo-sky) 30%, transparent), transparent 70%),
+      radial-gradient(50% 70% at 10% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--blue-700), var(--deep));
+    color: color-mix(in srgb, var(--white) 12%, transparent);
+  }
+
+  .live-band__poster .logo {
+    width: clamp(70px, 11vw, 150px);
+    height: auto;
+  }
+
+  .live-band__overlay {
+    padding-block: var(--space-5);
+  }
+
+  .live-band__bar {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .live-band__text {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .live-band__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+  }
+
+  .live-band__where {
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .live-band__title {
+    color: var(--white);
+    font-size: clamp(1.4rem, 3vw, 2.25rem);
+  }
+
+  .live-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .live-band__actions [hidden] {
+    display: none;
+  }
+
+  .live-band__note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block: 0;
+    padding-block-end: var(--space-4);
+    color: var(--on-deep);
+    font-size: .8125rem;
+  }
+
+  .live-band__note .icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Wider screens: title + buttons over the bottom of the poster (or the silent preview) */
+  @media (min-width: 768px) {
+    .live-band:not(.is-playing) .live-band__overlay,
+    .live-band.is-preview .live-band__overlay {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 0;
+      display: flex;
+      align-items: flex-end;
+      height: min(56.25vw, 82svh);
+      padding-block: var(--space-7) var(--space-6);
+      background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--deep) 88%, transparent));
+      pointer-events: none;
+    }
+
+    .live-band__overlay a,
+    .live-band__overlay button {
+      pointer-events: auto;
+    }
+
+    .live-band__bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+
+  /* Sermons page: one card per branch that is live now */
+  .live-now__list {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+
+  .live-card {
+    display: grid;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--logo-sky) 25%, transparent), transparent 70%),
+      linear-gradient(160deg, var(--blue-700), var(--deep));
+    box-shadow: 0 24px 50px -30px color-mix(in srgb, var(--deep) 70%, transparent);
+    color: var(--white);
+    text-decoration: none;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  .live-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .live-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .live-card__branch {
+    margin-block-start: var(--space-2);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .live-card__title {
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+  }
+
+  .live-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-block-start: var(--space-2);
+    color: var(--on-deep-accent);
+    font-weight: 700;
+  }
+
+  .live-card__cta .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  html.reduced-motion .live-card {
+    transition: none;
+  }
+}

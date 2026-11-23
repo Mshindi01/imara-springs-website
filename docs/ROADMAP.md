@@ -51,6 +51,11 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - Data: a `posts` table (id, title, body, date, branch, ministry, status, author) + `post_photos` + `post_videos`; `bin/import-part-a.php` imports `posts.json` (samples are skipped).
 - Later, optionally: a page per update (`/ministries/updates/<slug>/`) and an RSS feed.
 
+**Live services, planned for C2** (requested in round 2; Part A shows the layout with a sample on ImaraLIFE):
+- Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.
+- While set: the full-width live player on the branch page, a "Join live" button in its hero, and a "Join us live" card on `/sermons/`. **End live** clears it; it also clears itself after a set time (e.g. 4 hours) so a finished stream never stays up as "live".
+- Optional later: after the stream, offer to add it to the branch's latest sermons in one click.
+
 ## Decisions log
 | Date | Decision |
 |---|---|
@@ -68,3 +73,6 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 | 2026-11-23 | Home: the ways-in strip is off (`home.json` `visible: false`); the hero text sits low so the photo shows. The hero stays a photo (no video for now) |
 | 2026-11-23 | People: Lead Pastors → Elders → Executive Pastors. Executive pastors are location pastors and also show on their branch page; a lead pastor who serves at a branch appears there too (that section is hidden otherwise) |
 | 2026-11-23 | Ministries are tagged by location: one entry shows on `/ministries/` and on its branch page. Ministry updates (text, photos, YouTube) are a CMS feature for Part C |
+| 2026-11-23 | Lead pastors are always listed **Pst Muthengi, then Pst Aluma** |
+| 2026-11-23 | "Watch" is now **"Sermons"** (`/sermons/`; `/watch/` redirects) |
+| 2026-11-23 | Live services: a per-branch live link shows a full-width live player + a "Join us live" card on Sermons only while set. Click-to-load by default; muted autoplay awaits a privacy decision |
