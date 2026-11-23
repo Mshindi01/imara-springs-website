@@ -163,6 +163,44 @@
     }
   }
 
+  /*
+   * The page softly blurs behind an open mega panel. The scrim is a sibling after the
+   * header (z-index just under it), so the header bar and its panels stay crisp.
+   */
+  .nav-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: color-mix(in srgb, var(--deep) 16%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 250ms var(--ease-out),
+      visibility 0s linear 250ms;
+  }
+
+  html.nav-open .nav-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 250ms var(--ease-out),
+      visibility 0s;
+  }
+
+  html.reduced-motion .nav-scrim {
+    transition: none;
+  }
+
+  @media (max-width: 1139.98px) {
+    .nav-scrim {
+      display: none; /* mega panels are desktop only; the mobile menu is its own dialog */
+    }
+  }
+
   /* Mega panels */
   .mega {
     position: absolute;

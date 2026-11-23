@@ -4,7 +4,8 @@
  *  - a soft shadow once the page scrolls
  *  - mega-menus: disclosure buttons next to the section links; open on click, or on
  *    hover (mouse, with intent delays); Esc closes and returns focus; click outside or
- *    focus leaving closes. Fade + 6px drop, 250ms --ease-out (CSS).
+ *    focus leaving closes. Fade + 6px drop, 250ms --ease-out (CSS). While a panel is
+ *    open, html.nav-open fades in .nav-scrim: the page under the header softly blurs.
  *  - the mobile menu: a modal <dialog> (focus stays inside, Esc closes), body scroll
  *    locked, slides in over 400ms. Without JS the Menu link jumps to the footer nav.
  */
@@ -20,6 +21,7 @@ function scrollShadow(header) {
 
 /** @param {HTMLElement} header */
 function megaMenus(header) {
+  const root = document.documentElement;
   const items = /** @type {HTMLElement[]} */ ([...header.querySelectorAll('[data-menu-item]')]);
   /** @type {HTMLElement | null} */
   let openItem = null;
@@ -41,6 +43,7 @@ function megaMenus(header) {
     panel.addEventListener('transitionend', done, { once: true });
     setTimeout(done, 300);
     if (openItem === item) openItem = null;
+    if (!openItem) root.classList.remove('nav-open');
     if (focus) button.focus();
   };
 
@@ -51,6 +54,7 @@ function megaMenus(header) {
     panel.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('is-open')));
     openItem = item;
+    root.classList.add('nav-open');
   };
 
   for (const item of items) {

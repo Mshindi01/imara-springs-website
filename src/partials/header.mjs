@@ -51,7 +51,8 @@ export function header(ctx) {
     </div>
   </div>
   ${mobileMenu(ctx)}
-</header>`;
+</header>
+<div class="nav-scrim" aria-hidden="true"></div>`;
 }
 
 /** @param {BuildContext} ctx @param {NavItem} item */
