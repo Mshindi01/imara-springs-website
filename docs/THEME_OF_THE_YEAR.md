@@ -1,6 +1,6 @@
 # The theme of the year
 
-Each year Imara Springs has a theme, and the website can wear that year's colours. Three colours change; everything else (the logo, the green "new here" touches, text and layout) stays the same, so the site is always recognisably Imara Springs.
+Each year Imara Springs has a theme, and the website can wear that year's colours. Three colours change; everything else (the logo, which always keeps its own colours, the green "new here" touches, text and layout) stays the same, so the site is always recognisably Imara Springs. (The "Current" screenshots below were taken before round 1, with the earlier near-logo colours.)
 
 | Colour | Where it shows |
 |---|---|
@@ -16,9 +16,9 @@ Edit `src/data/theme.json`:
 {
   "year": 2027,
   "name": "Your theme name",
-  "accent": "#7AC943",
-  "deep": "#0E2A4F",
-  "sky": "#4FB3E8",
+  "accent": "#9DCB3B",
+  "deep": "#1C2E55",
+  "sky": "#25B4E5",
   "heroImage": "images/placeholders/hero.svg",
   "tagline": "Fervent · Faithful · Fearless"
 }
@@ -46,7 +46,7 @@ Both pass every contrast check. These are only examples to show how flexible it 
 
 | Theme | accent | deep | sky | Home | Pillars |
 |---|---|---|---|---|---|
-| **Current** (from the logo) | `#7AC943` | `#0E2A4F` | `#4FB3E8` | [home-current.jpg](theme-examples/home-current.jpg) | [pillars-current.jpg](theme-examples/pillars-current.jpg) |
+| **Current** (the exact logo colours, since round 1) | `#9DCB3B` | `#1C2E55` | `#25B4E5` | [home-current.jpg](theme-examples/home-current.jpg) | [pillars-current.jpg](theme-examples/pillars-current.jpg) |
 | **Sunrise** (warm gold on deep plum) | `#F2B33D` | `#2E1A47` | `#F08A5D` | [home-sunrise.jpg](theme-examples/home-sunrise.jpg) | [pillars-sunrise.jpg](theme-examples/pillars-sunrise.jpg) |
 | **River** (aqua on deep teal) | `#46D3BE` | `#0F3B3F` | `#7CC6F0` | [home-river.jpg](theme-examples/home-river.jpg) | [pillars-river.jpg](theme-examples/pillars-river.jpg) |
 

@@ -39,14 +39,14 @@ Please answer these for **each** branch:
 21. / 37. **Our history**: the key moments, each as a year plus a one-line description (e.g. "2009: the first service in …").
 22. The **vision statement** and the **mission statement**.
 23. / 38. A short **Statement of Faith** summary (four to eight short points), plus the full document.
-24. The **lead pastors**: Pst Aluma's and Pst Muthengi's spouses' names, a detailed bio for each, photos, and their permission to publish them.
-25. **The Pastorate**: names, roles (and who is an Executive Pastor), spouses' names, bios (short or detailed), photos, and permission.
-26. **Elders**: names, photos and permission.
+24. The **lead pastors**: Pst Aluma's and Pst Muthengi's spouses' names, **a short word of encouragement** from each (one or two sentences, in their own words), their **full story**, photos, and their permission to publish them. Does either of them also **serve at one of the branches**? (Then they appear on that branch's page too.)
+25. The **executive pastors** of each branch (they lead the branch day to day): names, spouses' names, a short word each, their full story, photos, and permission. They appear on Our People and on their branch's page.
+26. **Elders**: names, a short word each, their story, photos and permission.
 27. The **documents** as PDFs: Constitution, Finance Policy, Data Protection Policy, Statement of Faith.
 36. Who should people **contact about their personal data** (a name, a role, or an email address)?
 
 ## 5. Ministries, giving, events and stories
-28. The **list of ministries**. For each one: a sentence about it, who it's for, and when it meets.
+28. The **ministries at each branch** (each branch has its own children's, youth and women's ministries and so on), and any that are church-wide. For each one: a sentence about it, who it's for, and when it meets.
 39. Which ministries should be **featured** in the slideshow on the Ministries page?
 29. The pastors' write-up on **why we give**.
 30. **2 Corinthians 9:7** in the translation you prefer.
@@ -54,6 +54,8 @@ Please answer these for **each** branch:
 32. Answers to the giving questions: **tithe vs offering**, **giving to a specific branch or ministry**, and **how the money is reported**.
 40. **Events**: for now we show clearly-labelled samples. Later they'll come from ChurchTrac (see `PART_C_DECISIONS.md`).
 33. **Stories and testimonies** (e.g. baptisms, answered prayer), each shared **with the person's permission**.
+
+44. **Fonts**: could your designer confirm the fonts used in the logo? (We matched them as Montserrat and Covered By Your Grace.)
 
 ## 6. Photos (please read)
 34. / 41. We need photos of **Sunday worship**, **welcome teams**, **small groups**, **kids' church**, **each branch**, and one of **the church family together on a Sunday** (for the I'm New page).

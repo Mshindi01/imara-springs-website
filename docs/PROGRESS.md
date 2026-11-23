@@ -1,8 +1,21 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part A complete (A1–A6). ⏸ Waiting for client review → Part B rounds (`imara-springs-plan/prompts/part-b-client-rounds/`).**
+> Updated at the end of every phase. **Current: Part B, round 1 adjustments done (2026-11-23). ⏸ Waiting for review of round 1.**
 
 ## Done
+
+### Round 1 adjustments (2026-11-23, Dennis's list)
+- **Logo:** `tools/build-logos.mjs` (`npm run logos`) turns the brand kit SVGs (365 KB each: Illustrator's embedded PGF data) into tiny CSS-coloured paths (`partials/logo.mjs`; long logo 6 KB, icon 1 KB) + standalone and white SVGs in `assets/images/logo/`. Header: long, full colour; mobile menu + footer: white; favicon: the icon; OG card rebuilt from the logo (quantised to 99 KB; `build-og.mjs` now does this when Pillow is installed); JSON-LD `logo`. `style/` is gitignored (23 MB); only the outputs are committed.
+- **Colours = the logo:** `--blue #375BA8`, `--sky #25B4E5`, `--accent #9DCB3B` exactly; `--deep`, `--blue-700`, `--green-700`, `--teal` and the tints are same-hue shades (DESIGN_SYSTEM §1). Fixed `--logo-*` tokens keep the logo exact whatever the yearly theme does. All 16 contrast pairs pass.
+- **Fonts = the logo:** the brand kit's lettering is outlined (no font names inside), so it was identified by eye: Montserrat ExtraBold/Light for "IS"/"LIFE CHAPEL", and **Covered By Your Grace** for "FERVENT | FAITHFUL | FEARLESS" (a near-exact match among 12 handwriting fonts compared). Headlines are now Montserrat 800 (Source Serif 4 removed); accents use Covered By Your Grace (Pinyon Script removed). Fonts 192 KB → 57 KB. The tagline itself is the **logo artwork** (`partials/tagline.mjs`), writing on word by word.
+- **Hero:** the ways-in strip is off (`home.json` `"visible": false`); taller hero, text sits low, and the overlay is clear at the top so the photo shows. The hero is still the placeholder image (`images/placeholders/hero.svg`); no video.
+- **Blur behind open menus:** `.nav-scrim` under the sticky header (backdrop-filter blur, 250ms), `html.nav-open` from `ui/header.js`.
+- **Our People:** Lead Pastors → Elders → Executive Pastors. `people.json` now has `leadPastors` · `elders` · `executivePastors` (title, short `word`, full `bio`, `branch` / `serves`). `leaderCard()`: the whole card opens a story modal (no JS: the story shows inline). Clearly-labelled **Sample** cards show the layout; the lead pastors keep their real names with placeholder text. A soft logo icon stands in for photos.
+- **Branch pages:** "Your pastors" shows "Lead Pastor at {branch}" **only** when a lead pastor's `serves` lists the branch (example: Pst Aluma at ImaraLIFE, `[CONFIRM]`), beside the Executive Pastors (`branchLeaders()` in `lib/data.mjs`). `locations.json` `pastors` is removed; `check.mjs` flags it if it comes back.
+- **Ministries by location:** each ministry has `branch` (a slug or `all`) and `kind`; sample entries are labelled. `/ministries/` shows location tags and location filter chips; each branch page lists "Ministries at {branch}" from the same entries.
+- **Verified:** build + check clean; Lighthouse mobile 99–100 performance, 100 accessibility (home, our-people, ministries, locations/imara), CLS 0; keyboard (card → modal → Esc returns focus), no-JS (stories inline, tagline visible), 375 and 1280px.
+- **Ministry updates (placeholder):** `posts.json` (2 samples) + `postCard()` (text, 1–2 photos, click-to-load YouTube) on `/ministries/` (filtered by the same chips) and the branch page. The real feature is planned for Part C (ROADMAP "Ministry updates", PART_C_DECISIONS #9).
+
 
 ### A6: Polish & client review kit (2026-11-11)
 - **Motion pass** (DESIGN_SYSTEM §5 "Tuned values"): read-out now finishes within 1.6s per element (stagger capped at 1.0s + 600ms per word; it was up to 2.2s). Everything else checked against §5: no linear fades (only the timer arc and slow decorative rotations are linear, on purpose), reveals/read-outs/write-ons run once, transitions don't shift layout.
@@ -143,7 +156,7 @@ Fonts (WOFF2, already compressed): montserrat.woff2 32.0 KB · pinyon-script.wof
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: ⏸ client review, then Part B
+## Next: ⏸ review of round 1, then the next feedback round
 Dennis pushes and sends the Netlify link with the client kit. Feedback rounds: `imara-springs-plan/prompts/part-b-client-rounds/` (`feedback-round.md`, and `brand-assets.md` when the logo, photos and documents arrive). Before launch: set `site.allowIndexing: true` (and the domain), add the Content-Security-Policy header, and the official logo (share image + JSON-LD `logo`).
 
 ## `[CONFIRM]` register
@@ -154,7 +167,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | # | Item | Where |
 |---|---|---|
 | 1 | Theme of the year: name (and whether the colours change for 2027) | `theme.json` |
-| 2 | Official logo files (SVG/PNG) and exact brand colours (verify against the logo) | `tokens.css`, favicon |
+| 2 | ~~Official logo files and exact brand colours~~ Received and applied (round 1). Please ask the designer to confirm the fonts (we identified Montserrat and Covered By Your Grace by eye) | `style/`, `fonts.css` |
 | 3 | Domain name | `site.json` |
 | 4 | Social media links: Instagram, Facebook, church-wide YouTube (if any) | `site.json` `social` |
 | 5 | Compassion Ministries website link | `locations.json` `family` |
@@ -166,7 +179,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 7 | ImaraLIFE area / neighbourhood name (and confirm "Syokimau", "Embakasi", "Narok" as the area wording) | `locations.json` |
 | 8 | Service times and service names | `locations.json` `services` |
 | 9 | Venue name, address, directions link, map location | `locations.json` `venue` |
-| 10 | Location pastors (names, spouses, photos, approval) | `locations.json` `pastors` |
+| 10 | Executive pastors of each branch: names, spouses, a short word, full story, photos, approval (sample cards in place) | `people.json` `executivePastors` |
 | 11 | Short welcome from the location pastors | `locations.json` `welcome` |
 | 12 | YouTube channel link (one per branch) | `locations.json` `youtube` |
 | 13 | "Give to <branch>" write-up | `locations.json` `give` |
@@ -188,15 +201,15 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 21 | History (timeline) | About page (A5) |
 | 22 | Vision & Mission | About page (A5) |
 | 23 | Statement of Faith summary | About page (A5), `resources.json` |
-| 24 | Lead pastors: spouses' names, detailed bios, photos, and approval to publish | `people.json` |
-| 25 | The Pastorate: names, roles (incl. Executive Pastor), spouses, bios, photos, approval | `people.json` `pastorate` |
-| 26 | Elders: names, photos, approval | `people.json` `elders` |
+| 24 | Lead pastors: spouses' names, a short word each, full stories, photos, approval to publish; and **which branch (if any) each lead pastor also serves at** (Pst Aluma at ImaraLIFE is an example only) | `people.json` `leadPastors` (`serves`) |
+| 25 | ~~The Pastorate~~ Replaced in round 1 by Executive Pastors per branch (#10) | |
+| 26 | Elders: names, a short word each, full stories, photos, approval (sample cards in place) | `people.json` `elders` |
 | 27 | PDFs: Constitution, Finance Policy, Data Protection Policy, Statement of Faith | `resources.json` |
 
 ### Ministries, giving, stories
 | # | Item | Where |
 |---|---|---|
-| 28 | Ministry list (suggested: Children, Youth, Women, Men, Worship, Couples & Family) and, per ministry: description, who it's for, when it meets | `ministries.json` |
+| 28 | Ministries **per location** (each branch has its own Children, Youth, …, or church-wide) and, per ministry: description, who it's for, when it meets (sample entries in place) | `ministries.json` (`branch`) |
 | 29 | "Why we give" write-up | `give.json` |
 | 30 | 2 Corinthians 9:7 in the church's preferred translation | `give.json` |
 | 31 | "Where your giving goes" text (Branches, Kisima, Compassion, Missions & growth) | `give.json` |
@@ -207,7 +220,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 ### Share image & search
 | # | Item | Where |
 |---|---|---|
-| 35 | Official logo for the share image and Google (JSON-LD `logo`); re-run `npm run og` | `tools/build-og.mjs`, `index.page.mjs` |
+| 35 | ~~Official logo for the share image and Google~~ Done in round 1 | |
 
 ### Added in A5
 | # | Item | Where |
@@ -218,6 +231,13 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 39 | Which ministries to feature in the Ministries carousel | `ministries.json` (`featured: true`) |
 | 40 | Real events (Part C: from ChurchTrac; until then, replace the samples or keep them labelled) | `events.json` |
 | 41 | Photo for the I'm New circle: the church family together on a Sunday | `photos.json` → `imnew.json` `hero.image` |
+
+### Added in round 1
+| # | Item | Where |
+|---|---|---|
+| 42 | Ministry updates: real posts in Part C; until then the two samples (keep or remove) | `posts.json` |
+| 43 | A real hero photo (wide, calm at the top: the text now sits low) | `photos.json` → `home.json` / `theme.json` `heroImage` |
+| 44 | The designer's confirmation of the logo fonts | `fonts.css` |
 
 ### Draft copy awaiting approval
 I'm New: the welcome paragraph, the three first-Sunday lines (Arrive, Worship, Kids) and the connect-card / welcome-email intros (`imnew.json`). Give: the hero line. Our People: the hero line. Pillars page: the "ways to take this step" cards and the closing "Ready for your next step?" line. Branch pages: the fallback welcome and "Give to <branch>" lines (used until each branch sends its own). Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.

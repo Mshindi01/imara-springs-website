@@ -12,5 +12,6 @@ The preview website is a finished, fast, private draft. To turn on the features 
 | 6 | **Analytics** | Do you want visitor statistics? If yes, the site will need a cookie consent banner (Kenya Data Protection Act 2019). Today there are no cookies or tracking at all. | ☐ |
 | 7 | **Who edits the site** | Names and roles (e.g. the office edits events and announcements; branch admins edit their branch page; one person approves). The editor will include the **theme-of-the-year colours** screen. | ☐ |
 | 8 | **Poster maker** (optional) | A tool for making branded event posters from the website's events. Wanted? | ☐ |
+| 9 | **Ministry updates** | Short posts from each ministry (a few words, one or two photos, YouTube links), shown on the Ministries page and the branch page. Who may post for each ministry and branch, and should someone approve posts before they go live? | ☐ |
 
 **Before Part C starts we also need** the sign-off of the page list and wording, the photos (with consent for any children), and the service times, venues and pastors for each branch (see `QUESTIONS_FOR_THE_CHURCH.md`).

@@ -23,6 +23,7 @@ C1 PHP migration ─► C2 Studio CMS + theme editor ─► C3 ChurchTrac & even
 - **A4 Pillars, Locations & Watch:** `/pillars/` (the circle as the whole page vibe), `/locations/` + 4 generated branch pages (times, map facade, pastors, sermons, Dream Team that hides when empty, Give section, announcements), the Kisima/Compassion cards, and `/watch/` (choose your branch).
 - **A5 Everything else:** `/im-new/` (church-wide welcome, the first-Sunday carousel, ChurchTrac card, newsletter form), `/give/`, About (history, vision & mission, statement of faith), Our People (lead pastors, pastorate with spouses, elders), Resources (policies), Ministries (carousel + calendar), Events, Stories & Socials, Privacy, 404.
 - **A6 Polish & client kit:** accessibility, performance, SEO, the custom domain option, and CLIENT_NOTES + a feedback template. **⏸ Stop.**
+- **Round 1 adjustments (2026-11-23, Dennis):** the official logo and its exact colours and fonts, a calmer hero (ways-in strip off), the blur behind open menus, Our People as Lead Pastors → Elders → Executive Pastors with story modals, executive (and serving lead) pastors on branch pages, ministries tagged by location, and a placeholder for ministry updates.
 
 ## Part B (repeat)
 `prompts/part-b-client-rounds/feedback-round.md` for each batch of feedback, and `brand-assets.md` when the official logo files, photos and documents arrive.
@@ -43,6 +44,13 @@ C1 PHP migration ─► C2 Studio CMS + theme editor ─► C3 ChurchTrac & even
 ## Part C (later)
 See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify breaks nothing. `src/data/*.json` seeds the database.
 
+**Ministry updates (a small blog), planned for C2** (requested in round 1; Part A has the layout with sample posts in `src/data/posts.json`):
+- A ministry or branch leader writes an **update**: a title, a few words, **one or two photos** (resized and EXIF-stripped on upload) and optional **YouTube links** (shown as click-to-load players).
+- Each update is tagged with a **location** (a branch, or "All locations") and a **ministry**, so it appears automatically on `/ministries/` (filterable) and on that branch's page, the same way tagged ministries do.
+- Roles: a **ministry/branch editor** can post only for their own branch and ministry; an editor approves before it goes live (optional). Drafts, scheduling, and "Recently removed".
+- Data: a `posts` table (id, title, body, date, branch, ministry, status, author) + `post_photos` + `post_videos`; `bin/import-part-a.php` imports `posts.json` (samples are skipped).
+- Later, optionally: a page per update (`/ministries/updates/<slug>/`) and an RSS feed.
+
 ## Decisions log
 | Date | Decision |
 |---|---|
@@ -55,3 +63,8 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 | 2026-11-11 | ERP = ChurchTrac (announcements later, sample data in Part A) |
 | 2026-11-11 | No animation libraries: our own motion modules. Pillars circle: slow (8s), eased crossfades, pausable |
 | 2026-11-11 | Hosting: ~~GitHub Pages~~ **Netlify** (Git-connected, deploys on push) for Parts A–B → cPanel in Part C. The draft site is `noindex` until launch (`site.allowIndexing`) |
+| 2026-11-23 | Official logo applied (long logo in the header, white in the footer and menu, icon as favicon). Blues and greens are the exact logo colours (#375BA8 · #25B4E5 · #9DCB3B) or same-hue shades |
+| 2026-11-23 | Fonts from the logo: Montserrat (ExtraBold headlines, replacing Source Serif) and Covered By Your Grace (the hand lettering, replacing Pinyon Script). The tagline uses the logo artwork itself |
+| 2026-11-23 | Home: the ways-in strip is off (`home.json` `visible: false`); the hero text sits low so the photo shows. The hero stays a photo (no video for now) |
+| 2026-11-23 | People: Lead Pastors → Elders → Executive Pastors. Executive pastors are location pastors and also show on their branch page; a lead pastor who serves at a branch appears there too (that section is hidden otherwise) |
+| 2026-11-23 | Ministries are tagged by location: one entry shows on `/ministries/` and on its branch page. Ministry updates (text, photos, YouTube) are a CMS feature for Part C |

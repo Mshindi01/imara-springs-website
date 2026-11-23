@@ -4,6 +4,19 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 7: your first round of changes
+
+- **The official logo** is now on the website: at the top of every page, in white at the bottom, and as the little icon in the browser tab. The website's blues and greens now match the logo exactly.
+- **The logo's fonts:** headlines now use the same bold lettering as "ImaraSprings", and **"Fervent | Faithful | Fearless"** is the exact hand lettering from the logo. It writes itself on, word by word.
+- **A calmer home page:** we removed the row of four cards across the bottom of the big picture and moved the headline lower, so the photo can be seen. (It is still a placeholder picture: please send a wide Sunday photo. It's a photo, not a video.)
+- **Menus:** when you open a menu at the top, the page behind it gently blurs.
+- **Our People** now goes **Lead Pastors → Elders → Executive Pastors**. Each person has a card with a short word of encouragement; tap the card to read their full story. Cards marked **"Sample"** only show the layout.
+- **Each branch page** now shows its **executive pastors** and, if one of the lead pastors also serves at that branch, a **"Lead Pastor at …"** section too (it doesn't appear otherwise). ImaraLIFE shows an example.
+- **Ministries by location:** every ministry belongs to a branch (or to all of them). It appears on the Ministries page with its branch tag, where you can filter by branch, and on that branch's own page.
+- **Ministry updates (coming later):** a spot for short posts from each ministry, with a few words, a photo or two and a YouTube video. You can see two samples now; posting them yourselves comes with the next stage (see `PART_C_DECISIONS.md`, #9).
+
+---
+
 ## Start here: the preview is ready for your review
 
 **The preview link:** [Dennis will send the Netlify link]

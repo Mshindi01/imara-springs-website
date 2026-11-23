@@ -6,7 +6,8 @@
 > - `docs/CONTENT.md` before touching copy, pages or data
 > - `docs/PRIVACY.md` before touching photos, people, forms or embeds
 >
-> References in `docs/reference/`: `imara-springs-logo.png` (colours and the script tagline) and `mariners-pillar-circle.png` (the pillars circle we are reinterpreting). Design inspiration: **willowcreek.org** (strongest), **marinerschurch.org** (the circle, the overlapping "ways in" cards), **mavunochurch.org** (local energy).
+> **Official brand kit:** `style/ISLC_Brand Kit/` (gitignored; `npm run logos` builds the committed outputs). Blues and greens are the exact logo colours; fonts are Montserrat + Covered By Your Grace (DESIGN_SYSTEM §1–2).
+> References in `docs/reference/`: `imara-springs-logo.png` (the early logo reference) and `mariners-pillar-circle.png` (the pillars circle we are reinterpreting). Design inspiration: **willowcreek.org** (strongest), **marinerschurch.org** (the circle, the overlapping "ways in" cards), **mavunochurch.org** (local energy).
 
 ## 1. What we are building
 
@@ -63,7 +64,7 @@ imara-springs-plan/   the prompt pack (A1–A6, Part B, Part C) + its README
 
 ## 5. Design rules (summary)
 
-- **Willow's clarity:** heavy serif headlines, short sections (headline on one side, text + **one** strong button on the other), plenty of white, generous buttons with soft shadows.
+- **Willow's clarity:** heavy headlines (Montserrat ExtraBold, as in the logo), short sections (headline on one side, text + **one** strong button on the other), plenty of white, generous buttons with soft shadows.
 - **Imara colours:** deep blue, a touch of green, white (from the logo), plus the yearly theme accent.
 - **The pillars circle** (Connect · Follow · Belong · Grow) is the signature element: on Home, and as the whole vibe of `/pillars/`.
 - **Handwriting accents** write themselves on; key headlines and verses "read out" word by word; transitions ease gently and nothing jumps.

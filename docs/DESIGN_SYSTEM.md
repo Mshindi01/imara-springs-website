@@ -7,46 +7,63 @@
 
 ## 1. Colour
 
-Base palette (from the logo: **verify exact values against the official logo file in Part B**). The **theme of the year** (`src/data/theme.json`) can override `--accent`, `--deep` and `--sky` each year. Everything else derives from them.
+**Every blue and green is a logo colour** (the official brand kit, `style/ISLC_Brand Kit/`, round 1, 2026-11-23) **or a darker/lighter shade of the same hue** where text contrast needs it. No other blues or greens. The **theme of the year** (`src/data/theme.json`) can override `--accent`, `--deep` and `--sky` each year; the logo itself always keeps its own colours (`--logo-*`).
 
 | Token | Hex | Role |
 |---|---|---|
-| `--deep` | `#0E2A4F` | Headlines, dark bands, footer base, primary text on accent buttons |
-| `--blue` | `#1F5FA8` | Brand blue (logo), links, secondary buttons (white text 6.4:1) |
-| `--blue-700` | `#163E73` | Gradients, hover on dark |
-| `--sky` | `#4FB3E8` | Decorative (pillar dot "Belong"), illustrations: not text on white |
-| `--accent` | `#7AC943` | **Primary CTA background** (logo green) with `--deep` text (7.0:1). Highlights, the "Connect" dot |
-| `--green-700` | `#2E7D32` | Green as **text** on white (5.1:1): eyebrows |
-| `--teal` | `#2BA59A` | Decorative (pillar dot "Grow") |
-| `--ink` | `#10233F` | Body text (15.7:1) |
-| `--muted` | `#4A5B73` | Secondary text (6.9:1 on white, 6.4:1 on mist) |
-| `--mist` | `#F2F6FB` | Alternate section background |
-| `--leaf-50` | `#EAF6E0` | The "New here?" band and the newsletter background |
-| `--line` | `#E3E9F2` | Borders |
-| `--on-deep` | `#CFE3F7` / `#D7F0C4` | Body / accent text on deep (10.9 / 11.7:1) |
+| `--blue` | `#375BA8` | **Logo blue (exact).** Links, secondary buttons, the wordmark (white text 6.5:1) |
+| `--sky` | `#25B4E5` | **Logo sky (exact).** Decorative (pillar dot "Belong"), illustrations: not text on white |
+| `--accent` | `#9DCB3B` | **Logo green (exact).** **Primary CTA background** with `--deep` text (7.0:1). Highlights, the "Connect" dot |
+| `--deep` | `#1C2E55` | Logo-blue hue, darkened: headlines, dark bands, footer, text on accent buttons (white 13.4:1) |
+| `--blue-700` | `#2B4783` | Logo-blue hue, mid-dark: gradients, hover on dark (white 9.0:1) |
+| `--green-700` | `#56711E` | Logo-green hue, darkened: green as **text** on white (5.6:1): eyebrows |
+| `--teal` | `#6F9126` | Logo-green hue, deep: the fourth tone (pillar dot "Grow", tiles). Decorative. (Name kept for compatibility) |
+| `--ink` | `#0F1B33` | Body text (17.1:1) |
+| `--muted` | `#4E5A74` | Secondary text (6.9:1 on white, 6.3:1 on mist) |
+| `--mist` | `#F2F5FA` | Alternate section background |
+| `--leaf-50` | `#F1F8E2` | The "New here?" band, the newsletter, sample chips |
+| `--line` | `#E0E5F0` | Borders |
+| `--on-deep` / `--on-deep-accent` | `#CBD9F6` / `#DBEDB6` | Body / accent text on deep (9.4 / 10.7:1) |
+| `--logo-blue` `--logo-sky` `--logo-green` | `#375BA8` `#25B4E5` `#9DCB3B` | The inline logo only; never overridden by the theme |
 | `--white` | `#FFFFFF` | Page background |
 
-**Rules:** the CTA is always accent bg + deep text. White text only on `--deep`, `--blue`, `--blue-700`. Decorative colours (`--sky`, `--teal`) never carry text. `tools/check.mjs` computes contrast for the theme-of-year values and fails the build if any text pair drops below 4.5:1.
+**Rules:** the CTA is always accent bg + deep text. White text only on `--deep`, `--blue`, `--blue-700`. Decorative colours (`--sky`, `--teal`, logo sky/green) never carry text. `tools/check.mjs` computes contrast for the theme-of-year values and fails the build if any text pair drops below 4.5:1.
 
 **Theme of the year** (`src/data/theme.json`):
 ```json
-{ "year": 2027, "name": "[Theme name]", "accent": "#7AC943", "deep": "#0E2A4F", "sky": "#4FB3E8",
+{ "year": 2027, "name": "[Theme name]", "accent": "#9DCB3B", "deep": "#1C2E55", "sky": "#25B4E5",
   "heroImage": "images/hero-2027.webp", "tagline": "Fervent · Faithful · Fearless" }
 ```
+
+### The logo
+Source: the designer's brand kit in `style/` (gitignored, ~23 MB). `npm run logos` (`tools/build-logos.mjs`) strips Illustrator's embedded data (365 KB → 6 KB) and writes `src/partials/logo-data.mjs` (inline, CSS-coloured paths) and `src/assets/images/logo/*.svg` (+ `-white` versions).
+
+| Where | Variant |
+|---|---|
+| Header (white) | **Long, full colour, no tagline** · 44px tall (50px from 1140px). It fits beside "Menu" at 375px |
+| Mobile menu, footer (deep) | Long, **mono white** (`logo(name, { mono: true })`); the footer adds the tagline artwork |
+| Favicon | The **icon**, full colour |
+| Share image (OG) | Stacked, white, + the tagline artwork (`npm run og`) |
+| Photo placeholders for leaders | A soft, 16% tint of the icon until a real photo is approved |
+
+Never recolour, stretch, outline or rebuild the logo in type; keep clear space of at least the height of the "I" around it; don't place the full-colour logo on deep backgrounds (use mono white).
 
 ---
 
 ## 2. Typography
 
+Both typefaces come from the logo.
+
 | Role | Font | Use |
 |---|---|---|
-| `--font-display` | **Source Serif 4** (600, 800, 500 italic) | Headlines (800, tight leading 1.04), pull quotes and verses (500 italic): Willow's confident serif |
-| `--font-sans` | **Montserrat** (400, 500, 600, 700) | Body, UI, small-caps eyebrows and buttons (700, uppercase, tracking .08–.1em). Echoes the logo wordmark |
-| `--font-script` | **Pinyon Script** (OFL) | **Accents only**, echoing the logo's calligraphic tagline: "Fervent · Faithful · Fearless", "— Your Imara Springs family", small flourishes on section intros ("welcome home"), pillar taglines. Always paired with readable text or an `aria-label`, and never under 26px |
+| `--font-display` | **Montserrat ExtraBold 800** | Headlines (leading 1.08, tracking −.02em), as "IS" in the logo. Verses and pull quotes in Montserrat 500 (no italics) |
+| `--font-sans` | **Montserrat** (300–800, one variable file) | Body, UI, eyebrows and buttons (700, uppercase, tracked). Light 300 echoes "LIFE CHAPEL" |
+| `--font-script` | **Covered By Your Grace** (OFL) | The logo's hand lettering. **Accents only**: "— Your Imara Springs family", pillar taglines, small flourishes. Always readable text in the DOM, never under 26px |
+| *The tagline* | **The logo artwork itself** | "FERVENT | FAITHFUL | FEARLESS" is never typeset: `partials/tagline.mjs` shows the exact lettering from the logo (an `<img>` with alt text), writing on word by word |
 
-Scale: hero `clamp(2.6rem, 5.5vw, 4.6rem)` · h2 `clamp(2rem, 3.6vw, 2.75rem)` · h3 `1.5rem` · body `1.0625rem/1.7` · eyebrow `.75rem` uppercase `.16em`.
+Scale: hero `clamp(2.3rem, 5vw, 4.1rem)` · h2 `clamp(1.8rem, 3.2vw, 2.5rem)` · h3 `1.375rem` · body `1.0625rem/1.7` · eyebrow `.75rem` uppercase `.16em`.
 
-All fonts are self-hosted WOFF2 (Latin subset) with `font-display: swap`. Preload Source Serif 800 + Montserrat 400 only.
+Self-hosted WOFF2 (Latin subset, `tools/subset-fonts.py`) with `font-display: swap`: Montserrat 39 KB (preloaded) + Covered By Your Grace 18 KB. (Before round 1: 192 KB across four files.)
 
 ---
 
@@ -92,7 +109,7 @@ Real Imara Springs photos: worship, welcome teams, baptisms, small groups, kids 
 ### Modules (`assets/js/motion/`, each < 2 KB, no dependencies)
 1. **`reveal.js`:** IntersectionObserver adds `.is-in` to `[data-reveal]` (fade + 16px rise, `--ease-out`, 600ms). `[data-reveal-stagger]` children get `--i` for 70ms steps. Content is visible without JS (hidden states only under `html.js`).
 2. **`read-out.js`:** the "reading out" effect for key headlines, verses and short statements (`[data-read-out]`). It splits text into words (the original text stays once in a `.sr-only` copy; the word spans are `aria-hidden`), then reveals word by word: each word fades from 0 → 1, rises 6px and un-blurs (`filter: blur(4px)` → 0) with `--ease-out` over 600ms, ~55ms apart. The stagger is capped at 1.0s (long headlines tighten the step), so **every element is fully read out within 1.6s**. It runs once, when 35% visible. Variant `data-read-out="line"` reveals line by line for longer text.
-3. **`write-on.js`:** the handwriting write-on for Pinyon Script accents (`[data-write-on]`). It renders the phrase as SVG `<text>` and reveals it through an animated **mask**: a thick stroked path that sweeps along the writing direction with a gentle wave (stroke-dashoffset animated with WAAPI, `--ease-in-out`, `--dur-write`). Optional flourish underline: a hand-drawn path that draws after the text (400ms delay). Fallback: a left→right `clip-path` wipe. Used for: the hero tagline, the I'm New signature, pillar taglines in the circle, and section flourishes.
+3. **`write-on.js`:** the handwriting write-on for the hand-lettered accents (`[data-write-on]`, Covered By Your Grace). It renders the phrase as SVG `<text>` and reveals it through an animated **mask**: a thick stroked path that sweeps along the writing direction with a gentle wave (stroke-dashoffset animated with WAAPI, `--ease-in-out`, `--dur-write`). Optional flourish underline: a hand-drawn path that draws after the text (400ms delay). Fallback: a left→right `clip-path` wipe. Used for: the I'm New signature, pillar taglines in the circle, and section flourishes. **The logo tagline artwork** (`[data-write-on-art]`) writes on word by word instead: a left→right clip that rests briefly at each green divider (2.6s, `--ease-in-out` per word).
 4. **`crossfade.js`:** a reusable dissolve between two stacked layers (opacity with `--ease-in-out`, `--dur-slow`), used by the pillar ring photos and the carousels.
 5. **`pillar-circle.js`:**
    - **Auto-advance every 8 seconds** (`data-interval="8000"`, editable).
@@ -101,7 +118,7 @@ Real Imara Springs photos: worship, welcome teams, baptisms, small groups, kids 
    - **Pauses** on hover, on focus within, when the tab is hidden, and when off-screen. **Stops** after a user picks a pillar. A visible **Pause/Play** button satisfies WCAG 2.2.2.
    - Keyboard: arrow keys move between dots; Enter/Space selects.
 6. **`carousel.js`:** slides crossfade or slide with `--ease-in-out` 700ms; the active dot widens (10 → 28px).
-7. **`header.js`:** header shadow appears after scroll; mega-menus open with fade + 6px drop (250ms, `--ease-out`); the mobile menu slides in (400ms).
+7. **`header.js`:** header shadow appears after scroll; mega-menus open with fade + 6px drop (250ms, `--ease-out`) while **the page behind softly blurs** (`.nav-scrim`, `backdrop-filter: blur(6px)` + a light deep tint, 250ms fade; the header and panels stay crisp); the mobile menu slides in (400ms).
 8. **Page transitions:** CSS `@view-transition { navigation: auto; }` with a soft 300ms crossfade where supported.
 
 **Reduced motion:** every module checks `matchMedia('(prefers-reduced-motion: reduce)')`. There's no auto-advance, no write-on (text shows immediately), no read-out (text shows immediately), crossfades become instant, and orbit rotation stops. **No JS:** all content is visible; the pillars render as four stacked sections.
