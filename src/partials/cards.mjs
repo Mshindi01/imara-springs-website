@@ -4,6 +4,8 @@ import { url, asset } from '../lib/url.mjs';
 import { formatDate, formatTime, isoDate, isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
+import { logo } from './logo.mjs';
+import { arrowLink } from './button.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Announcement} Announcement */
@@ -208,3 +210,66 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
     </div>
   </article>`;
 }
+
+/**
+ * Leader card (lead pastors, elders, executive pastors): photo, title, name and one
+ * short word of encouragement. The whole card opens a modal with the full story
+ * ("dialog" module). Without JS the story shows inline under the card instead.
+ * Samples carry a "Sample" chip and never a real photo.
+ * @param {BuildContext} ctx
+ * @param {Person} p
+ * @param {{ headingTag?: HeadingTag, idPrefix?: string, showBranch?: boolean }} [opts]
+ *   idPrefix: keeps modal ids unique when the same person appears twice on a page
+ *   showBranch: executive pastors on Our People show their location (chip + link in the modal)
+ */
+export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', showBranch = false } = {}) {
+  const real = Boolean(p.approved && !p.sample && p.photo);
+  const photo = /** @type {string} */ (p.photo);
+  const branch = showBranch && p.branch ? ctx.data.locations.branches.find((b) => b.slug === p.branch) : undefined;
+  // Until a real (approved) photo exists, a soft version of the logo icon stands in.
+  const picture = (/** @type {string} */ sizes) =>
+    real ? img(ctx, photo, { alt: '', decorative: true, sizes }) : html`<span class="leader-photo-placeholder">${logo('icon', { mono: true })}</span>`;
+  const id = `${idPrefix}-${p.id}`;
+  const word = isKnown(p.word) ? stripDraft(p.word ?? '') : '';
+  const bio = isKnown(p.bio) ? stripDraft(p.bio ?? '') : '';
+  const paragraphs = bio.split(/\n\s*\n/).filter(Boolean);
+  const spouse = isKnown(p.spouse) ? p.spouse : '';
+  const chips = html`${p.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}${isKnown(p.title) ? html`<span class="chip chip--role">${p.title}</span>` : ''}${
+    branch ? html`<span class="chip chip--place">${icon('map-pin')}${branch.name}</span>` : ''
+  }`;
+
+  return html`<article class="leader-card${bio ? ' has-story' : ''}">
+    <div class="leader-card__photo">${real ? img(ctx, photo, { alt: p.name, sizes: '(min-width: 960px) 280px, 50vw' }) : picture('')}</div>
+    <div class="leader-card__body">
+      <p class="leader-card__chips">${chips}</p>
+      ${heading(headingTag, 'leader-card__name', p.name)}
+      ${spouse ? html`<p class="leader-card__spouse">with ${spouse}</p>` : ''}
+      ${word ? html`<p class="leader-card__word">${word}</p>` : ''}
+      ${bio
+        ? html`<button type="button" class="leader-card__open" data-dialog-open="${id}" aria-haspopup="dialog" hidden>
+            Read ${p.sample ? 'more' : `${p.name}’s story`}${icon('arrow-right')}<span class="sr-only">: ${p.name}, ${p.title ?? ''}</span>
+          </button>
+          <div class="leader-card__story" data-dialog-fallback="${id}">${paragraphs.map((t) => html`<p>${t}</p>`)}</div>`
+        : ''}
+    </div>
+    ${bio
+      ? html`<dialog class="modal modal--leader" id="${id}" aria-labelledby="${id}-title">
+          <div class="modal__inner">
+            <button type="button" class="modal__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
+            <div class="leader-modal">
+              <div class="leader-modal__photo">${picture('96px')}</div>
+              <div class="leader-modal__head">
+                <p class="leader-card__chips">${chips}</p>
+                <h2 class="modal__title" id="${id}-title">${p.name}</h2>
+                ${spouse ? html`<p class="leader-card__spouse">with ${spouse}</p>` : ''}
+              </div>
+            </div>
+            ${word ? html`<p class="leader-modal__word">${word}</p>` : ''}
+            <div class="modal__body">${paragraphs.map((t) => html`<p>${t}</p>`)}</div>
+            ${branch ? html`<p>${arrowLink({ label: `Visit ${branch.name}`, href: `/locations/${branch.slug}/` })}</p>` : ''}
+          </div>
+        </dialog>`
+      : ''}
+  </article>`;
+}
+

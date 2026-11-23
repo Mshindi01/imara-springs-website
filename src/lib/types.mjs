@@ -68,12 +68,17 @@
  * @typedef {object} Person
  * @property {string} id
  * @property {string} name
- * @property {string} role
+ * @property {string} [role]   Dream Team role (e.g. "Worship")
+ * @property {string} [title]  Leaders: "Lead Pastor", "Elder", "Executive Pastor"
+ * @property {string} [word]   Leaders: one short word of encouragement for the card (not a CV)
+ * @property {string} [bio]    Leaders: the full story, shown in a modal (blank line = new paragraph)
  * @property {string} [spouse]
- * @property {string} [bio]
  * @property {string | null} [photo]
  * @property {boolean} [executive]
  * @property {boolean} approved  Only approved people (photo + bio) are published.
+ * @property {boolean} [sample]  A clearly-labelled sample card (layout preview; never a real photo)
+ * @property {string[]} [serves] Lead pastors: branch slugs where they also serve (adds a section to that branch page)
+ * @property {string} [branch]   Executive pastors: the branch slug they lead
  */
 
 /**
@@ -84,7 +89,6 @@
  * @property {string} welcome
  * @property {{ day: string, time: string, name: string }[]} services
  * @property {{ name: string, address: string, directionsUrl: string, mapQuery: string }} venue
- * @property {Person[]} pastors
  * @property {{ channelUrl: string, latest: { id: string, title: string, date: string }[] }} youtube
  * @property {{ writeup: string }} give
  * @property {Person[]} dreamTeam  The section hides when this is empty.
@@ -196,7 +200,7 @@
  * @property {{ intro: any, ministries: Ministry[] }} ministries
  * @property {{ events: ChurchEvent[] }} events
  * @property {{ announcements: Announcement[] }} announcements
- * @property {{ meta: any, page: any, leadPastors: Person[], pastorate: Person[], elders: Person[] }} people
+ * @property {{ meta: any, page: any, leadPastors: Person[], elders: Person[], executivePastors: Person[] }} people
  * @property {{ meta: any, page: any, resources: Resource[] }} resources
  * @property {{ intro: any, meta: any, page: any, stories: Story[] }} stories
  * @property {any} give

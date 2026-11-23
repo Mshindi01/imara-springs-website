@@ -320,15 +320,19 @@ async function checkPrivacy(data, pages) {
   }
   const blocked = (data.photos?.photos ?? []).filter((p) => p.children === true && p.consent !== true).map((p) => p.file);
 
-  // People: only approved people's photos may be published.
+  // People: only approved people's photos may be published; sample cards never carry one.
   const people = [
     ...(data.people?.leadPastors ?? []),
-    ...(data.people?.pastorate ?? []),
     ...(data.people?.elders ?? []),
-    ...(data.locations?.branches ?? []).flatMap((b) => [...(b.pastors ?? []), ...(b.dreamTeam ?? [])]),
+    ...(data.people?.executivePastors ?? []),
+    ...(data.locations?.branches ?? []).flatMap((b) => b.dreamTeam ?? []),
   ];
   for (const person of people) {
-    if (person.approved !== true && person.photo) blocked.push(person.photo);
+    if ((person.approved !== true || person.sample) && person.photo) blocked.push(person.photo);
+    if (person.sample && person.photo) errors.push(`people: sample "${person.id}" has a photo. Samples use the placeholder only`);
+  }
+  for (const b of data.locations?.branches ?? []) {
+    if (b.pastors) errors.push(`locations.json "${b.slug}": "pastors" moved to people.json (executivePastors with "branch": "${b.slug}")`);
   }
 
   for (const file of blocked.filter(Boolean)) {

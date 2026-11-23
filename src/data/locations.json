@@ -22,7 +22,6 @@
         "directionsUrl": "[CONFIRM]",
         "mapQuery": "[CONFIRM]"
       },
-      "pastors": [],
       "youtube": {
         "channelUrl": "[CONFIRM]",
         "latest": []
@@ -51,7 +50,6 @@
         "directionsUrl": "[CONFIRM]",
         "mapQuery": "[CONFIRM]"
       },
-      "pastors": [],
       "youtube": {
         "channelUrl": "[CONFIRM]",
         "latest": []
@@ -80,7 +78,6 @@
         "directionsUrl": "[CONFIRM]",
         "mapQuery": "[CONFIRM]"
       },
-      "pastors": [],
       "youtube": {
         "channelUrl": "[CONFIRM]",
         "latest": []
@@ -109,7 +106,6 @@
         "directionsUrl": "[CONFIRM]",
         "mapQuery": "[CONFIRM]"
       },
-      "pastors": [],
       "youtube": {
         "channelUrl": "[CONFIRM]",
         "latest": []
@@ -151,7 +147,11 @@
   "branchPage": {
     "eyebrow": "Imara Springs Life Chapel",
     "welcomeFallback": "[Draft] One church family with many homes. We would love to see you this Sunday.",
-    "pastorsTitle": "Your pastors",
+    "leadTitle": "Lead Pastor at {branch}",
+    "leadTitlePlural": "Lead Pastors at {branch}",
+    "leadText": "One of our lead pastors also serves here at {branch}.",
+    "executiveTitle": "Executive Pastors",
+    "executiveText": "The pastors who lead {branch} day to day.",
     "pastorsPending": "Our pastors’ names and photos are coming soon.",
     "sermonsTitle": "Sermons",
     "sermonsText": "The latest messages from {branch}. Videos load from YouTube only when you press play.",

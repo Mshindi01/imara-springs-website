@@ -57,3 +57,26 @@ export function groupByMonth(items, dateOf, monthOf) {
   }
   return [...groups.values()];
 }
+
+/**
+ * People who may appear on the site: approved people, plus clearly-labelled samples
+ * (layout previews; PRIVACY.md §4: samples never carry a real photo).
+ * @template {{ approved: boolean, sample?: boolean }} T
+ * @param {T[]} list
+ */
+export function visiblePeople(list) {
+  return list.filter((p) => p.approved || p.sample);
+}
+
+/**
+ * The leaders shown on one branch page: lead pastors who also serve there (the section
+ * is left out when there are none) and the branch's executive pastors.
+ * @param {{ leadPastors: import('./types.mjs').Person[], executivePastors: import('./types.mjs').Person[] }} people
+ * @param {string} slug
+ */
+export function branchLeaders(people, slug) {
+  return {
+    leads: visiblePeople(people.leadPastors).filter((p) => p.serves?.includes(slug)),
+    executives: visiblePeople(people.executivePastors).filter((p) => p.branch === slug),
+  };
+}

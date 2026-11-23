@@ -2,7 +2,9 @@
 /**
  * Generated branch pages: /locations/<slug>/ for every branch in locations.json
  * (CONTENT §3 "Each branch page"), sections in this order:
- *   1 hero + key facts · 2 buttons (in the hero) · 3 map · 4 pastors · 5 #sermons ·
+ *   1 hero + key facts · 2 buttons (in the hero) · 3 map ·
+ *   4a lead pastor serving here (ONLY when a lead pastor's "serves" lists this branch) ·
+ *   4b executive pastors (people.json executivePastors with this "branch") · 5 #sermons ·
  *   6 Dream Team (only when the list has people) · 7 happening · 8 #give · 9 "New here?" (layout)
  *
  * Contract for every file in src/templates/: export `routes(ctx)` returning
@@ -12,13 +14,13 @@
 import { html } from '../lib/html.mjs';
 import { absoluteUrl } from '../lib/url.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
-import { sortedAnnouncements } from '../lib/data.mjs';
+import { sortedAnnouncements, branchLeaders } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { button, arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { mapFacade } from '../partials/map-facade.mjs';
 import { videoFacade } from '../partials/video-facade.mjs';
-import { personCard, announcementCard } from '../partials/cards.mjs';
+import { personCard, announcementCard, leaderCard } from '../partials/cards.mjs';
 import { modal } from '../partials/dialog.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
@@ -131,21 +133,39 @@ function findUs(b, copy) {
   </section>`;
 }
 
-/** 4 · Your pastors (with spouses). @param {BuildContext} ctx @param {Branch} b @param {any} copy */
+/**
+ * 4 · The leaders of this branch, from people.json (the same records as Our People):
+ *   4a "Lead Pastor at {branch}": rendered ONLY when a lead pastor also serves here;
+ *   4b "Executive Pastors": always (or the "coming soon" line).
+ * Cards open the full story in a modal ("dialog" module).
+ * @param {BuildContext} ctx @param {Branch} b @param {any} copy
+ */
 function pastors(ctx, b, copy) {
-  return html`<section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">${b.name}</p>
-        <h2 id="pastors-title">${copy.pastorsTitle}</h2>
+  const { leads, executives } = branchLeaders(ctx.data.people, b.slug);
+  const grid = (/** @type {import('../lib/types.mjs').Person[]} */ list) =>
+    html`<ul class="leader-grid" role="list" data-reveal-stagger>${list.map((p) => html`<li>${leaderCard(ctx, p)}</li>`)}</ul>`;
+  return html`${leads.length
+      ? html`<section class="section branch-lead" aria-labelledby="lead-title">
+          <div class="container">
+            <div class="section-head" data-reveal>
+              <p class="eyebrow">${b.name}</p>
+              <h2 id="lead-title">${fill(leads.length > 1 ? copy.leadTitlePlural : copy.leadTitle, b)}</h2>
+              <p>${fill(copy.leadText, b)}</p>
+            </div>
+            ${grid(leads)}
+          </div>
+        </section>`
+      : ''}
+    <section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">${b.name}</p>
+          <h2 id="pastors-title">${copy.executiveTitle}</h2>
+          <p>${fill(copy.executiveText, b)}</p>
+        </div>
+        ${executives.length ? grid(executives) : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
       </div>
-      ${b.pastors.length
-        ? html`<ul class="branch-people" role="list" data-reveal-stagger>
-            ${b.pastors.map((p) => html`<li>${personCard(ctx, p)}</li>`)}
-          </ul>`
-        : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
-    </div>
-  </section>`;
+    </section>`;
 }
 
 /** 5 · #sermons: the latest 3 messages as click-to-load facades. @param {BuildContext} ctx @param {Branch} b @param {any} copy */

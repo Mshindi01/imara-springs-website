@@ -3,27 +3,110 @@
     {
       "id": "pst-aluma",
       "name": "Pst Aluma",
-      "role": "Lead Pastor",
+      "title": "Lead Pastor",
       "spouse": "[CONFIRM]",
-      "bio": "[CONFIRM: detailed bio]",
+      "word": "A short word from Pst Aluma will appear here: one line of encouragement, in their own words.",
+      "bio": "Pst Aluma's full story will appear here once it has been shared with us: how they came to faith, their journey with Imara Springs, their family, and what they hope for every person who walks through our doors.",
       "photo": null,
-      "approved": false
+      "approved": false,
+      "sample": true,
+      "serves": ["imara"],
+      "servesNote": "[CONFIRM] Example only, to show the branch-page section: which branch (if any) does each lead pastor also serve at?"
     },
     {
       "id": "pst-muthengi",
       "name": "Pst Muthengi",
-      "role": "Lead Pastor",
+      "title": "Lead Pastor",
       "spouse": "[CONFIRM]",
-      "bio": "[CONFIRM: detailed bio]",
+      "word": "A short word from Pst Muthengi will appear here: one line of encouragement, in their own words.",
+      "bio": "Pst Muthengi's full story will appear here once it has been shared with us: how they came to faith, their journey with Imara Springs, their family, and what they hope for every person who walks through our doors.",
       "photo": null,
-      "approved": false
+      "approved": false,
+      "sample": true,
+      "serves": []
     }
   ],
-  "pastorate": [],
-  "elders": [],
+  "elders": [
+    {
+      "id": "sample-elder-1",
+      "name": "Sample Elder",
+      "title": "Elder",
+      "word": "Whatever season you're walking through, you don't have to walk it alone. There's a family here for you.",
+      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here: how they came to faith, how long they have been part of the church family, and where they love to serve.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-elder-2",
+      "name": "Sample Elder",
+      "title": "Elder",
+      "word": "Come as you are. God isn't finished with any of us yet, and that's good news.",
+      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-elder-3",
+      "name": "Sample Elder",
+      "title": "Elder",
+      "word": "Faith grows best around a table with friends. Pull up a chair, there's room for you.",
+      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    }
+  ],
+  "executivePastors": [
+    {
+      "id": "sample-exec-imara",
+      "name": "Sample Executive Pastor",
+      "title": "Executive Pastor",
+      "branch": "imara",
+      "word": "Every Sunday is a chance to start again. We'd love to see you this week.",
+      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-exec-syokimau",
+      "name": "Sample Executive Pastor",
+      "title": "Executive Pastor",
+      "branch": "syokimau",
+      "word": "You were made for more than getting by. Let's discover it together.",
+      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-exec-embakasi",
+      "name": "Sample Executive Pastor",
+      "title": "Executive Pastor",
+      "branch": "embakasi",
+      "word": "Bring your questions and your doubts. They're welcome here, and so are you.",
+      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-exec-narok",
+      "name": "Sample Executive Pastor",
+      "title": "Executive Pastor",
+      "branch": "narok",
+      "word": "Hope is never out of reach. Come and see what God is doing in Narok.",
+      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    }
+  ],
   "meta": {
     "title": "Our people",
-    "description": "Meet the people who lead Imara Springs Life Chapel: our lead pastors Pst Aluma and Pst Muthengi, the pastorate and our elders."
+    "description": "Meet the people who lead Imara Springs Life Chapel: our lead pastors Pst Aluma and Pst Muthengi, our elders and the executive pastors of each location."
   },
   "page": {
     "eyebrow": "Our people",
@@ -31,9 +114,11 @@
     "lead": "[Draft] Pastors and elders who love God and love people.",
     "leadTitle": "Lead Pastors",
     "leadPending": "Photos and bios of our lead pastors are coming soon.",
-    "pastorateTitle": "The Pastorate",
-    "pastoratePending": "The pastorate will be introduced here soon.",
     "eldersTitle": "Elders",
-    "eldersPending": "Our elders will be introduced here soon."
+    "eldersPending": "Our elders will be introduced here soon.",
+    "executiveTitle": "Executive Pastors",
+    "executiveLead": "Each of our locations is led day to day by its executive pastors.",
+    "executivePending": "Our executive pastors will be introduced here soon.",
+    "samplesNote": "Cards marked \"Sample\" show the layout only. Real names, photos and stories will replace them once each person has approved theirs."
   }
 }

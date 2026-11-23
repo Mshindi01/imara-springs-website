@@ -92,7 +92,7 @@ export function render(ctx) {
       <div class="container">
         <h2 class="sr-only" id="about-more-title">More about us</h2>
         <ul class="about-more__grid" role="list" data-reveal-stagger>
-          <li>${moreCard('/about/our-people/', 'users', 'Our people', 'Lead pastors, the pastorate and elders.')}</li>
+          <li>${moreCard('/about/our-people/', 'users', 'Our people', 'Lead pastors, elders and executive pastors.')}</li>
           <li>${moreCard('/about/resources/', 'file-text', 'Resources', 'Our constitution, policies and Statement of Faith.')}</li>
           <li>${moreCard('/stories/', 'heart', 'Stories & Socials', stripDraft('Stories of changed lives.'))}</li>
         </ul>
