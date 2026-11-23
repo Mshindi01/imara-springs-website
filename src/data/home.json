@@ -87,13 +87,6 @@
       "link": { "label": "Stories & socials", "href": "/stories/" }
     },
     {
-      "id": "newsletter",
-      "visible": true,
-      "title": "Stay in the loop",
-      "text": "News, events and encouragement from across our church family.",
-      "successMessage": "Coming soon: we're setting up our newsletter. Nothing was sent or saved, so please check back soon."
-    },
-    {
       "id": "cta",
       "visible": true,
       "script": "welcome home",

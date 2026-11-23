@@ -8,6 +8,7 @@
 - **Leader modal is visual:** the photo fills the top ~65%; below it only the **word of encouragement** (plain text, no drop cap), signed with name and title (· branch for executive pastors). No story in the modal; `bio` stays in `people.json` for later. The green quote panel is gone. Without JS the card shows the whole word.
 - Fixed: the dialog module lazy-loads on `[data-dialog-trigger]` too (leader cards have no inline fallback any more).
 - **Branch pages:** the lead pastor (when one serves there) on one row, the executive pastors on their own row underneath.
+- **Home: newsletter section removed.** The page closes on the **Get Connected** call to action (→ I'm New, which already has the newsletter form). `home-newsletter.mjs` deleted; the home page no longer loads the `forms` module.
 - **Sample lead pastor at ImaraLIFE is Pst Muthengi** (was Pst Aluma; still `[CONFIRM]`).
 - **Sermon thumbnails, self-hosted:** `npm run thumbs` (`tools/build-thumbs.mjs`) downloads each sermon's YouTube thumbnail once into `src/assets/images/sermons/<id>.jpg` (960px, via Pillow when installed); `videoFacade` shows it when present. The page still contacts YouTube only when someone presses play (verified: 0 third-party requests). Run it after adding sermons to `locations.json`.
 

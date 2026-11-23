@@ -16,7 +16,6 @@ import { homeMissedSunday } from '../partials/sections/home-missed-sunday.mjs';
 import { homeMinistries } from '../partials/sections/home-ministries.mjs';
 import { homeLocations } from '../partials/sections/home-locations.mjs';
 import { homeStories } from '../partials/sections/home-stories.mjs';
-import { homeNewsletter } from '../partials/sections/home-newsletter.mjs';
 import { homeCta } from '../partials/sections/home-cta.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
@@ -33,7 +32,6 @@ const SECTIONS = {
   ministries: homeMinistries,
   locations: homeLocations,
   stories: homeStories,
-  newsletter: homeNewsletter,
   cta: homeCta,
 };
 
@@ -47,7 +45,7 @@ export function meta(ctx) {
     fullTitle: true,
     description: ctx.data.home.meta.description,
     newHere: false, // Home places the band right after the pillars instead
-    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel', 'forms'],
+    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel'],
     // JSON-LD: the site-wide Church comes from partials/head.mjs on every page
   };
 }

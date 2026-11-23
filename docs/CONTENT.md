@@ -32,7 +32,7 @@
 8. **Our ministries** carousel (Children, Youth, Women, Men, Worship, Couples & Family: `[CONFIRM list]`).
 9. **One church. Many homes.:** 4 location cards + the Kisima & Compassion stand-out cards.
 10. **Stories of changed lives:** a short intro + a socials grid (click-to-load embeds later).
-11. **Stay in the loop** newsletter form (not connected in Part A: says so on submit).
+11. ~~Stay in the loop newsletter form~~ Removed (2026-11-23): the closing **Get Connected** call to action leads to I'm New, which already has the newsletter ("Get the welcome emails").
 12. **Big CTA:** "Your next step starts with hello." + Get Connected.
 13. Footer.
 
