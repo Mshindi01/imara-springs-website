@@ -6,8 +6,8 @@ import { isKnown } from '../lib/format.mjs';
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
 
-/** The two fonts preloaded on every page (DESIGN_SYSTEM §2). */
-const PRELOAD_FONTS = ['fonts/source-serif-4-roman.woff2', 'fonts/montserrat.woff2'];
+/** The font preloaded on every page (DESIGN_SYSTEM §2): Montserrat sets headlines and text. */
+const PRELOAD_FONTS = ['fonts/montserrat.woff2'];
 
 /** The branded share image (1200×630 PNG, `npm run og`). */
 const DEFAULT_OG = 'images/og-default.png';
@@ -43,7 +43,7 @@ function structuredData(ctx, meta, is404) {
       slogan: site.tagline,
       ...(hasAsset(DEFAULT_OG) ? { image: absoluteAsset(DEFAULT_OG) } : {}),
       ...(sameAs.length ? { sameAs } : {}),
-      // logo: added when the official logo files arrive
+      logo: absoluteAsset('images/logo/imara-springs-logo-stacked.svg'),
     },
   ];
   if (!is404 && ctx.route !== '/' && ctx.titles) {

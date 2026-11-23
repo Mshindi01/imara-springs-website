@@ -1,0 +1,25 @@
+/* The official logo (partials/logo.mjs). Exact brand colours; mono = currentColor. */
+
+@layer components {
+  .logo {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .logo__blue {
+    fill: var(--logo-blue);
+  }
+
+  .logo__sky {
+    fill: var(--logo-sky);
+  }
+
+  .logo__green {
+    fill: var(--logo-green);
+  }
+
+  .logo--mono path {
+    fill: currentColor;
+  }
+}

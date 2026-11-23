@@ -45,9 +45,13 @@
     text-decoration: none;
   }
 
+  .site-footer__brand .brand__logo {
+    height: 56px;
+  }
+
   .site-footer__tagline {
-    color: var(--on-deep-accent);
-    font-size: 1.75rem;
+    width: min(100%, 300px);
+    height: auto;
   }
 
   .site-footer__social {

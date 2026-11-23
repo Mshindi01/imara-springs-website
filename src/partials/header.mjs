@@ -4,23 +4,21 @@ import { url } from '../lib/url.mjs';
 import { icon } from './icon.mjs';
 import { button } from './button.mjs';
 import { megaContent } from './nav-mega.mjs';
+import { logo } from './logo.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').NavItem} NavItem */
 
 /**
- * The droplet mark + wordmark. Placeholder until the official logo files arrive
- * (Part B, brand-assets): colours come from CSS (no hex here).
+ * The official long logo (icon + ImaraSprings + LIFE CHAPEL), linking home.
+ * Full colour on white; `brand--on-dark` renders it in mono white (mobile menu).
  * @param {BuildContext} ctx
  * @param {{ className?: string }} [opts]
  */
 export function brand(ctx, { className } = {}) {
+  const onDark = Boolean(className?.includes('brand--on-dark'));
   return html`<a class="${['brand', className].filter(Boolean).join(' ')}" href="${url('/')}">
-    <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path class="brand__mark-arc" d="M34 14c9 6 15 13 15 22a15 15 0 0 1-30 0c0-4 1.5-7.5 4-10.5" fill="none" stroke-width="6" stroke-linecap="round"/>
-      <path class="brand__mark-leaf" d="M22 22c3-5 8-7 13-6-2 4-6 7-13 6z"/>
-    </svg>
-    <span class="brand__word" aria-hidden="true">${ctx.site.wordmark}</span>
+    ${logo('long', { className: 'brand__logo', mono: onDark })}
     <span class="sr-only">${ctx.site.name}, home</span>
   </a>`;
 }

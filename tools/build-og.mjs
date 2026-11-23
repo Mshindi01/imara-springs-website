@@ -34,14 +34,13 @@ async function main() {
   const chrome = CANDIDATES.find((p) => p && existsSync(p));
   if (!chrome) throw new Error('Chrome not found. Set CHROME_PATH to your Chrome executable.');
 
-  const { site, locations } = await loadData();
+  const { locations } = await loadData();
   const t = await resolvedTokens();
   const font = (/** @type {string} */ f) => pathToFileURL(join(SRC, 'assets/fonts', f)).href;
+  const logo = (/** @type {string} */ f) => pathToFileURL(join(SRC, 'assets/images/logo', f)).href;
 
   const page = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Montserrat";font-weight:400 700;src:url("${font('montserrat.woff2')}")}
-@font-face{font-family:"Pinyon Script";src:url("${font('pinyon-script.woff2')}")}
-@font-face{font-family:"Source Serif 4";font-weight:600 800;src:url("${font('source-serif-4-roman.woff2')}")}
+@font-face{font-family:"Montserrat";font-weight:300 800;src:url("${font('montserrat.woff2')}")}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
 body{position:relative;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;color:${t['on-deep']};
@@ -51,9 +50,8 @@ body{position:relative;display:grid;place-content:center;justify-items:center;ga
             linear-gradient(155deg, ${t['blue-700']}, ${t.deep} 65%)}
 .orbit{position:absolute;width:860px;height:860px;left:50%;top:50%;transform:translate(-50%,-50%);border:3px dashed color-mix(in srgb, white 14%, transparent);border-radius:50%}
 .dot{position:absolute;width:22px;height:22px;border-radius:50%}
-.word{font-weight:700;font-size:112px;letter-spacing:-3px;color:white;line-height:1}
-.sub{font-weight:600;font-size:24px;letter-spacing:9px;text-transform:uppercase}
-.script{font-family:"Pinyon Script";font-size:62px;color:${t['on-deep-accent']};line-height:1.3}
+.logo{height:250px}
+.tagline{width:520px;margin-top:6px}
 .branches{display:flex;gap:12px;margin-top:10px}
 .branches span{padding:8px 20px;border:2px solid color-mix(in srgb, white 30%, transparent);border-radius:99px;font-weight:600;font-size:22px;color:white}
 </style></head><body>
@@ -61,9 +59,8 @@ body{position:relative;display:grid;place-content:center;justify-items:center;ga
 <span class="dot" style="left:178px;top:170px;background:${t.accent}"></span>
 <span class="dot" style="right:170px;bottom:150px;background:${t.sky}"></span>
 <span class="dot" style="right:262px;top:66px;background:${t.teal};width:16px;height:16px"></span>
-<div class="word">${esc(site.wordmark)}</div>
-<div class="sub">Life Chapel</div>
-<div class="script">${esc(site.tagline)}</div>
+<img class="logo" src="${logo('imara-springs-logo-stacked-white.svg')}" alt="">
+<img class="tagline" src="${logo('fervent-faithful-fearless.svg')}" alt="">
 <div class="branches">${locations.branches.map((b) => `<span>${esc(b.name)}</span>`).join('')}</div>
 </body></html>`;
 
@@ -87,6 +84,13 @@ body{position:relative;display:grid;place-content:center;justify-items:center;ga
   );
   await rm(dir, { recursive: true, force: true }).catch(() => {});
   if (!existsSync(OUT)) throw new Error(`Chrome did not write the image (${result.stderr?.toString().slice(0, 300)})`);
+  // Optional: shrink to a 256-colour palette (≈ 300 KB → 100 KB) when Python + Pillow are there.
+  const quantise = spawnSync(
+    'python',
+    ['-c', 'import sys;from PIL import Image;p=sys.argv[1];Image.open(p).convert("RGB").quantize(256,dither=Image.Dither.FLOYDSTEINBERG).save(p,optimize=True)', OUT],
+    { stdio: 'pipe', timeout: 60000 }
+  );
+  if (quantise.status !== 0) console.warn('  (Pillow not found: PNG left unquantised; check.mjs allows 300 KB)');
   const { size } = await stat(OUT);
   console.log(`✓ og: ${OUT.replace(ROOT, '').replace(/\\/g, '/')} (${Math.round(size / 1024)} KB)`);
 }

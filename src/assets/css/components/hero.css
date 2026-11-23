@@ -1,13 +1,17 @@
-/* Hero: deep-blue gradient over the photo, centred; the "ways in" cards overlap its bottom. */
+/*
+ * Hero: the photo carries the top of the hero; the text sits low, centred, on a
+ * gradient that darkens only behind it (AA for the headline and buttons).
+ * The optional "ways in" cards overlap its bottom edge (home.json: off since round 1).
+ */
 
 @layer sections {
   .hero {
     position: relative;
     isolation: isolate;
     display: grid;
-    align-items: center;
-    min-height: clamp(520px, 78vh, 760px);
-    padding-block: clamp(80px, 12vw, 140px);
+    align-items: end;
+    min-height: clamp(560px, 88svh, 860px);
+    padding-block: clamp(120px, 18vw, 220px) clamp(56px, 8vw, 104px);
     overflow: hidden;
     background: var(--deep);
     color: var(--on-deep);
@@ -49,9 +53,14 @@
     content: "";
     position: absolute;
     inset: 0;
+    /* Clear at the top so the photo shows; deep behind the text at the bottom. */
     background:
-      radial-gradient(70rem 40rem at 50% 0%, transparent, color-mix(in srgb, var(--deep) 55%, transparent)),
-      linear-gradient(180deg, color-mix(in srgb, var(--deep) 72%, transparent), color-mix(in srgb, var(--deep) 92%, transparent));
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--deep) 18%, transparent) 0%,
+        color-mix(in srgb, var(--deep) 8%, transparent) 28%,
+        color-mix(in srgb, var(--deep) 62%, transparent) 55%,
+        color-mix(in srgb, var(--deep) 90%, transparent) 78%,
+        color-mix(in srgb, var(--deep) 96%, transparent) 100%);
   }
 
   .hero__content {
@@ -64,6 +73,12 @@
     max-width: 16ch;
     color: var(--white);
     font-size: var(--fs-hero);
+  }
+
+  .hero__tagline {
+    width: min(86vw, 440px);
+    height: auto;
+    margin-block: var(--space-1);
   }
 
   .hero__script {

@@ -2,7 +2,8 @@
 import { html, attrs } from '../lib/html.mjs';
 
 /**
- * A Pinyon Script accent that writes itself on (motion/write-on.js).
+ * A handwritten accent (Covered By Your Grace, the logo's hand lettering) that writes
+ * itself on (motion/write-on.js). For the tagline itself use partials/tagline.mjs.
  * Plain text only, never under 26px, always readable: the text stays in the DOM.
  * Pages using it must declare the "write-on" module.
  *

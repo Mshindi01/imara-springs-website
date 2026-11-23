@@ -84,7 +84,7 @@
     font-family: var(--font-display);
     font-weight: 800;
     line-height: var(--lh-display);
-    letter-spacing: -.01em;
+    letter-spacing: -.02em;
     color: var(--deep);
     text-wrap: balance;
   }

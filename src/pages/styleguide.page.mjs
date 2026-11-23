@@ -146,19 +146,19 @@ export function render(ctx) {
     'Type',
     html`
       <dl class="sg-type">
-        <div><dt>Hero · Source Serif 4 800 · clamp(2.6rem, 5.5vw, 4.6rem)</dt><dd class="sg-type__hero">${stripDraft(homeHero.title)}</dd></div>
-        <div><dt>H2 · Source Serif 4 800</dt><dd class="sg-type__h2">${data.locations.intro.title}</dd></div>
-        <div><dt>H3 · Source Serif 4 800 · 1.5rem</dt><dd class="sg-type__h3">${data.pillars.intro.title}</dd></div>
-        <div><dt>Quote · Source Serif 4 500 italic</dt><dd class="sg-type__quote">Whoever you are and wherever you're coming from, there's a seat saved for you.</dd></div>
+        <div><dt>Hero · Montserrat 800 · clamp(2.3rem, 5vw, 4.1rem)</dt><dd class="sg-type__hero">${stripDraft(homeHero.title)}</dd></div>
+        <div><dt>H2 · Montserrat 800</dt><dd class="sg-type__h2">${data.locations.intro.title}</dd></div>
+        <div><dt>H3 · Montserrat 800 · 1.375rem</dt><dd class="sg-type__h3">${data.pillars.intro.title}</dd></div>
+        <div><dt>Quote · Montserrat 500</dt><dd class="sg-type__quote">Whoever you are and wherever you're coming from, there's a seat saved for you.</dd></div>
         <div><dt>Body · Montserrat 400 · 1.0625rem / 1.7</dt><dd>${site.description}</dd></div>
         <div><dt>Small · Montserrat 500 · .9375rem</dt><dd class="sg-type__small">Service times, venues and other details appear in this size.</dd></div>
         <div><dt>Eyebrow · Montserrat 700 · .75rem · .16em</dt><dd><span class="eyebrow">One church, many homes</span></dd></div>
-        <div><dt>Pinyon Script · accents only · 26px (minimum)</dt><dd class="script sg-script-26">${site.tagline}</dd></div>
-        <div><dt>Pinyon Script · 32px</dt><dd class="script sg-script-32">— Your Imara Springs family</dd></div>
-        <div><dt>Pinyon Script · 40px</dt><dd class="script sg-script-40">welcome home</dd></div>
-        <div><dt>Pinyon Script · 56px</dt><dd class="script sg-script-56">${stripDraft(pillars[0].tagline)}</dd></div>
+        <div><dt>Covered By Your Grace · accents only · 26px (minimum)</dt><dd class="script sg-script-26">${site.tagline}</dd></div>
+        <div><dt>Covered By Your Grace · 32px</dt><dd class="script sg-script-32">— Your Imara Springs family</dd></div>
+        <div><dt>Covered By Your Grace · 40px</dt><dd class="script sg-script-40">welcome home</dd></div>
+        <div><dt>Covered By Your Grace · 56px</dt><dd class="script sg-script-56">${stripDraft(pillars[0].tagline)}</dd></div>
       </dl>`,
-    { tone: 'mist', lead: "Willow's confident serif for headlines, Montserrat for everything you read and tap, and Pinyon Script (from the logo's tagline) for small handwritten accents." }
+    { tone: 'mist', lead: "Montserrat, the logo's typeface: ExtraBold for headlines, Light for quiet labels, regular for everything you read and tap. Covered By Your Grace (the logo's hand lettering) for small handwritten accents." }
   )}
 
   ${section(

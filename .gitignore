@@ -4,3 +4,7 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# The designer's brand kit (EPS/PNG, ~40 MB). Only the optimised outputs of
+# `npm run logos` (src/partials/logo-data.mjs, src/assets/images/logo/) are committed.
+style/

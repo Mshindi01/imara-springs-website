@@ -18,7 +18,7 @@
     },
     {
       "id": "ways-in",
-      "visible": true,
+      "visible": false,
       "items": [
         { "title": "I'm new here", "text": "Start here", "href": "/im-new/", "icon": "sparkles" },
         { "title": "Find a location", "text": "Four homes, one family", "href": "/locations/", "icon": "map-pin" },

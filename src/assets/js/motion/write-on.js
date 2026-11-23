@@ -1,11 +1,12 @@
 // @ts-check
 /**
- * write-on.js: Pinyon Script phrases write themselves on, like a pen.
+ * write-on.js: handwritten phrases (Covered By Your Grace, the logo's hand lettering)
+ * write themselves on, like a marker pen.
  *
  * How: the phrase is measured line by line (Range rects + a zero-size baseline probe),
  * redrawn as SVG <text> on top of the real text, and revealed through a mask. The mask
  * is one thick stroke that zig-zags up and down along each line as a slanted sine wave
- * (leaning like the script), so letters appear stroke by stroke from left to right.
+ * (leaning slightly, like a hand), so letters appear stroke by stroke from left to right.
  * stroke-dashoffset is animated with WAAPI (--ease-in-out, 1.8–2.6s by phrase length).
  * An optional flourish underline draws afterwards. When done, the real text takes over
  * again (so it reflows and stays selectable); only the flourish stays in the SVG.
@@ -111,10 +112,10 @@ function measure(el) {
 function penPath(lines, size, kind) {
   const pen = kind === 'pen';
   const lambda = size * (pen ? 0.78 : 0.36);
-  const top = -size * 0.98;                // Pinyon's tall capitals and loops
-  const bottom = size * 0.46;              // descenders
+  const top = -size * 0.86;                // capitals and ascenders of the marker hand
+  const bottom = size * 0.34;              // descenders
   const amp = (bottom - top) / 2 + size * (pen ? 0.04 : 0.1);
-  const slant = Math.tan(((pen ? 22 : 16) * Math.PI) / 180);
+  const slant = Math.tan(((pen ? 12 : 8) * Math.PI) / 180);
   const steps = 14;                        // samples per half wave
   let d = '';
   for (const line of lines) {
@@ -127,7 +128,7 @@ function penPath(lines, size, kind) {
       const x = x0 + t * (x1 - x0);
       // start at the bottom, like a pen stroke coming up
       const y = mid + amp * Math.cos((2 * Math.PI * (x - x0)) / lambda);
-      const xs = x + (mid - y) * slant; // lean the strokes like italic script
+      const xs = x + (mid - y) * slant; // lean the strokes slightly, like a hand
       d += `${i === 0 ? 'M' : 'L'}${xs.toFixed(1)} ${y.toFixed(1)}`;
     }
   }
@@ -314,8 +315,35 @@ export function replay(el) {
   return writeOn(el, { delay: 0 });
 }
 
+/**
+ * The logo tagline artwork (partials/tagline.mjs) writes on word by word: a clip that
+ * runs left to right and rests briefly at each green divider (≈31% and ≈63% across).
+ * @param {HTMLElement} el
+ */
+function writeOnArt(el) {
+  const delay = Number(el.dataset.delay ?? 0);
+  const easing = ease('in-out'); // per segment: each word eases in and out on its own
+  const at = (/** @type {number} */ x, /** @type {number} */ offset) => ({ clipPath: `inset(-20% ${(100 - x).toFixed(1)}% -20% -2%)`, offset, easing });
+  el.classList.add('wo-ready');
+  el.animate([at(0, 0), at(31, 0.3), at(31, 0.38), at(64, 0.66), at(64, 0.74), at(102, 1)], {
+    duration: 2600,
+    delay,
+    fill: 'backwards',
+  });
+}
+
 /** @param {{ reducedMotion: boolean }} ctx */
 export function init(ctx) {
+  for (const el of document.querySelectorAll('[data-write-on-art]')) {
+    if (!(el instanceof HTMLElement)) continue;
+    if (ctx.reducedMotion || !('animate' in Element.prototype)) continue;
+    // Hide until it starts, so it never flashes in fully before writing on.
+    el.style.clipPath = 'inset(0 100% 0 0)';
+    onceVisible(el, () => {
+      el.style.clipPath = '';
+      writeOnArt(el);
+    }, 0.5);
+  }
   for (const el of document.querySelectorAll('[data-write-on]')) {
     if (!(el instanceof HTMLElement)) continue;
     if (ctx.reducedMotion || el.dataset.writeOn === 'manual') {

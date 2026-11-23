@@ -7,6 +7,7 @@ import { button } from './button.mjs';
 import { img } from './figure.mjs';
 import { readOut } from './word-reveal.mjs';
 import { scriptLine } from './script-line.mjs';
+import { tagline, isTagline } from './tagline.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
@@ -21,7 +22,7 @@ import { scriptLine } from './script-line.mjs';
 
 /**
  * The hero: a deep-blue gradient over a photo, centred eyebrow + headline (read-out)
- * + script tagline (write-on) + buttons, with the "ways in" cards overlapping its
+ * + the logo's "Fervent | Faithful | Fearless" lettering (write-on) + buttons, with the "ways in" cards overlapping its
  * bottom edge (Mariners). Needs the "read-out" and "write-on" modules.
  *
  * @param {BuildContext} ctx
@@ -36,7 +37,11 @@ export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn 
     <div class="container hero__content">
       <p class="eyebrow eyebrow--on-dark">${stripDraft(eyebrow)}</p>
       ${readOut(headingTag, stripDraft(title), { id, className: 'hero__title' })}
-      ${script ? scriptLine(script, { className: 'hero__script', flourish: true, delay: 500 }) : ''}
+      ${script
+        ? isTagline(script)
+          ? tagline({ className: 'hero__tagline', delay: 500 })
+          : scriptLine(script, { className: 'hero__script', flourish: true, delay: 500 })
+        : ''}
       ${buttons.length
         ? html`<div class="hero__buttons">${buttons.map((b, i) =>
             button({ label: b.label, href: b.href, variant: b.variant === 'outline' || i > 0 ? 'outline-on-dark' : 'primary' })
