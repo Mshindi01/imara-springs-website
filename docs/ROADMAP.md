@@ -75,4 +75,4 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 | 2026-11-23 | Ministries are tagged by location: one entry shows on `/ministries/` and on its branch page. Ministry updates (text, photos, YouTube) are a CMS feature for Part C |
 | 2026-11-23 | Lead pastors are always listed **Pst Muthengi, then Pst Aluma** |
 | 2026-11-23 | "Watch" is now **"Sermons"** (`/sermons/`; `/watch/` redirects) |
-| 2026-11-23 | Live services: a per-branch live link shows a full-width live player + a "Join us live" card on Sermons only while set. Click-to-load by default; muted autoplay awaits a privacy decision |
+| 2026-11-23 | Live services: a per-branch live link shows a full-width live player + a "Join us live" card on Sermons only while set. Always click-to-load: **no autoplay** (decided 2026-11-23) |

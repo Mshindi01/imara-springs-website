@@ -144,10 +144,9 @@
     height: 1rem;
   }
 
-  /* Wider screens: title + buttons over the bottom of the poster (or the silent preview) */
+  /* Wider screens: title + buttons over the bottom of the poster (below the player once it plays) */
   @media (min-width: 768px) {
-    .live-band:not(.is-playing) .live-band__overlay,
-    .live-band.is-preview .live-band__overlay {
+    .live-band:not(.is-playing) .live-band__overlay {
       position: absolute;
       inset-inline: 0;
       inset-block-start: 0;

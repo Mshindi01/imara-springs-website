@@ -9,7 +9,7 @@
 - **"Watch" → "Sermons":** nav, footer and links now go to **`/sermons/`**; `/watch/` redirects (301) via `site.json` `redirects` → generated `dist/_redirects` (Netlify), also honoured by `tools/serve.mjs`.
 - **ImaraLIFE sermons:** the first real message, "CULTURAL SUNDAY" (`6Sx2WvWeSMI`; title and channel read from YouTube's oEmbed), and the channel link **@ImaraLIFEchapel**.
 - **Live services:** each branch has `live: { url, title }` in `locations.json` (the CMS field in Part C). When the link is set, the branch page shows a **border-to-border 16:9 live player** under the hero (LIVE badge, title, "Join live", "Watch on YouTube"), a "Join live" button in the hero, and the **Sermons page** gets a "Join us live" card for that branch. Empty link → none of it renders. Any YouTube link form works (`lib/youtube.mjs`). Placeholder: ImaraLIFE has a **Sample** live link (its sermon video) so the layout can be seen.
-- **Privacy:** by default the live player is click-to-load ("Join live" starts it with sound). The muted autoplay you described is built and switched by `site.json` `live.autoplayMuted` (with a "Pause preview" control, never with reduced motion), but stays **off** until the church decides (PART_C_DECISIONS #10): it loads YouTube for every visitor.
+- **No autoplay (decided by Dennis, 2026-11-23):** the live player is always click-to-load. Nothing loads from YouTube until someone presses "Join live", which starts the stream with sound. The muted-autoplay option was removed entirely.
 - **YouTube facts checked:** live streams embed with the normal `/embed/VIDEO_ID` player; muted autoplay works (`autoplay=1&mute=1`; browsers allow it only muted); the channel must keep "Allow embedding" on; age-restricted streams don't play off YouTube; live chat is YouTube-only. The "whatever is live on the channel" URL (`live_stream?channel=`) isn't officially documented, so we store the specific live link.
 - New token `--live: #D62828` (the LIVE badge only; white 5.0:1).
 
@@ -249,7 +249,6 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 43 | A real hero photo (wide, calm at the top: the text now sits low) | `photos.json` → `home.json` / `theme.json` `heroImage` |
 | 44 | The designer's confirmation of the logo fonts | `fonts.css` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
-| 46 | Muted autoplay for live services: yes/no (privacy decision) | `site.json` `live.autoplayMuted` |
 
 ### Draft copy awaiting approval
 I'm New: the welcome paragraph, the three first-Sunday lines (Arrive, Worship, Kids) and the connect-card / welcome-email intros (`imnew.json`). Give: the hero line. Our People: the hero line. Pillars page: the "ways to take this step" cards and the closing "Ready for your next step?" line. Branch pages: the fallback welcome and "Give to <branch>" lines (used until each branch sends its own). Home: hero headline "Find your place in God's family.", the Sunday, pillars, ministries, locations and stories intros (all marked `[Draft]` in `home.json`); the pillar taglines and summaries; other section intros marked `[Draft]` in `src/data/`.

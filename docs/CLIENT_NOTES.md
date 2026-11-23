@@ -10,7 +10,7 @@ Plain-language updates for the church team, newest first.
 - **"Watch" is now "Sermons"** in the menu. Old "watch" links still work and take people to the new page.
 - **ImaraLIFE's sermons** now show your real video, *CULTURAL SUNDAY*, and link to the ImaraLIFE Chapel YouTube channel. Please send the channel links and recent services for the other branches.
 - **Live services:** when a branch is streaming, its page shows a big, full-width live player with a red **LIVE** badge and the service title, and the **Sermons** page shows a **"Join us live"** card for that branch. When nothing is live, none of this appears. On ImaraLIFE you can see a **Sample**.
-- **Your decision:** the live player can start playing silently as soon as someone opens the page, or wait until they press "Join live". Starting by itself means YouTube loads for every visitor (privacy), so for now it waits for the button. See `PART_C_DECISIONS.md`, #10.
+- **Privacy:** the live player never plays by itself. It starts when someone presses **"Join live"**, so nothing loads from YouTube until a visitor chooses to watch.
 - Later, with the editing tools, the office will paste the live link and press "Go live"; the title fills in from YouTube automatically.
 
 ---

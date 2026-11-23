@@ -10,20 +10,18 @@ import { logo } from './logo.mjs';
  * The live service player: border to border, 16:9, with a LIVE badge and the stream's
  * title over it. Rendered only when the branch's live link is set (liveOf()).
  *
- * Privacy (PRIVACY.md §2, CLAUDE.md rule 9): by default nothing loads from YouTube until
- * the visitor presses "Join live", which starts the stream WITH sound (a click allows it).
- * site.json live.autoplayMuted = true makes it start muted as soon as the page opens
- * (a privacy decision: YouTube then loads for everyone), with a visible pause control.
+ * Privacy (PRIVACY.md §2, CLAUDE.md rule 9): click-to-load, never autoplay (decided
+ * 2026-11-23). Nothing loads from YouTube until the visitor presses "Join live", which
+ * starts the stream with sound.
  * Without JS: "Watch on YouTube" opens the stream there. Needs the "live" module.
  *
- * @param {BuildContext} ctx
+ * @param {BuildContext} _ctx
  * @param {Branch} b
  * @param {{ id: string, title: string, sample: boolean, watch: string }} live
  */
-export function livePlayer(ctx, b, live) {
-  const autoplay = Boolean(ctx.site.live?.autoplayMuted);
+export function livePlayer(_ctx, b, live) {
   return html`<section class="live-band" id="live" aria-labelledby="live-title">
-    <div${attrs({ class: 'live-band__player', 'data-live': '', 'data-video-id': live.id, 'data-title': live.title, 'data-autoplay': autoplay ? '' : null })}>
+    <div${attrs({ class: 'live-band__player', 'data-live': '', 'data-video-id': live.id, 'data-title': live.title })}>
       <div class="live-band__poster" aria-hidden="true">${logo('icon', { mono: true })}</div>
     </div>
     <div class="live-band__overlay">
@@ -38,7 +36,6 @@ export function livePlayer(ctx, b, live) {
         </div>
         <div class="live-band__actions">
           <button type="button" class="btn btn--primary live-band__join" data-live-join hidden>${icon('play')}<span>Join live</span></button>
-          <button type="button" class="btn btn--outline-on-dark live-band__pause" data-live-pause hidden>${icon('pause')}<span>Pause preview</span></button>
           <a class="btn btn--outline-on-dark live-band__youtube" href="${live.watch}" target="_blank" rel="noopener">Watch on YouTube ${icon('arrow-up-right')}<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
