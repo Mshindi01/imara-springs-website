@@ -55,6 +55,7 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.
 - While set: the full-width live player on the branch page, a "Join live" button in its hero, and a "Join us live" card on `/sermons/`. **End live** clears it; it also clears itself after a set time (e.g. 4 hours) so a finished stream never stays up as "live".
 - Optional later: after the stream, offer to add it to the branch's latest sermons in one click.
+- Sermon links added in the Studio get their thumbnail downloaded and stored on our server automatically (what `npm run thumbs` does in Part A), so pages never load images from YouTube before someone presses play.
 
 ## Decisions log
 | Date | Decision |

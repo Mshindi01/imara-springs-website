@@ -155,7 +155,7 @@
 
   /*
    * The modal: visual first. The photo fills the top ~65%; below it only the word of
-   * encouragement, plain text with a drop cap, signed with the name and title.
+   * encouragement, plain text, signed with the name and title.
    */
   .modal--leader {
     width: min(100% - 2 * var(--gutter), 32rem);
@@ -215,17 +215,6 @@
     font-weight: 500;
     line-height: 1.6;
     text-wrap: pretty;
-  }
-
-  /* The first letter, dropped and set in the headline weight */
-  .leader-modal__word p::first-letter {
-    float: left;
-    margin: .08em .12em 0 0;
-    color: var(--blue);
-    font-family: var(--font-display);
-    font-size: 3.4em;
-    font-weight: 800;
-    line-height: .8;
   }
 
   .leader-modal__sign {

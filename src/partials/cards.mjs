@@ -215,7 +215,7 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
  * Leader card (lead pastors, elders, executive pastors): photo, title, name and one
  * short word of encouragement (clamped to three lines). The whole card opens a visual
  * modal: the photo fills the top ~65%, and below it only their word of encouragement
- * (with a drop cap), signed with their name and title. Their story ("bio") stays in the
+ * (plain text), signed with their name and title. Their story ("bio") stays in the
  * data for later but is not shown. Without JS the full word shows on the card instead.
  * Samples carry a "Sample" chip and never a real photo.
  * @param {BuildContext} ctx

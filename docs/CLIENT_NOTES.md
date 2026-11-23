@@ -7,6 +7,7 @@ Plain-language updates for the church team, newest first.
 ## Update 9: a more personal Our People
 
 - Tap a leader's card and you now see **their photo large**, with **their word of encouragement** underneath, signed with their name. (Photos appear once each person has sent and approved one.)
+- Sermons now show **the video's real thumbnail** (we keep our own copy, so the page still doesn't contact YouTube until someone presses play).
 - On each branch page, the **lead pastor** (if one serves there) and the **executive pastors** each have their own row. On ImaraLIFE the example lead pastor is now **Pst Muthengi**.
 
 ---
