@@ -3,17 +3,17 @@
   "sourceNote": "Sample events for the Part A preview. Real events will come from ChurchTrac in Part C.",
   "events": [
     {
-      "id": "sample-church-gathering",
+      "id": "sample-kids-fun-day",
       "sample": true,
-      "featured": true,
-      "ministry": null,
+      "featured": false,
+      "ministry": "children",
       "venue": "[CONFIRM]",
-      "type": "church",
-      "title": "Sample event: a church-wide gathering",
-      "summary": "This is sample text showing where a featured event will appear. Real events will come from ChurchTrac.",
-      "start": "2027-01-23T10:00:00+03:00",
-      "end": "2027-01-23T13:00:00+03:00",
-      "branch": "all"
+      "type": "ministry",
+      "title": "Sample event: a kids fun day",
+      "summary": "This is sample text showing where a ministry event will appear. Real events will come from ChurchTrac or the website editor.",
+      "start": "2027-01-09T10:00:00+03:00",
+      "end": "2027-01-09T13:00:00+03:00",
+      "branch": "imara"
     },
     {
       "id": "sample-youth-night",
@@ -27,6 +27,58 @@
       "start": "2027-01-15T17:00:00+03:00",
       "end": "2027-01-15T19:30:00+03:00",
       "branch": "all"
+    },
+    {
+      "id": "sample-worship-night",
+      "sample": true,
+      "featured": false,
+      "ministry": "worship",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: a worship night",
+      "summary": "This is sample text showing where a ministry event will appear. Real events will come from ChurchTrac or the website editor.",
+      "start": "2027-01-17T18:00:00+03:00",
+      "end": "2027-01-17T20:30:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-women-prayer",
+      "sample": true,
+      "featured": false,
+      "ministry": "women",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: women’s prayer breakfast",
+      "summary": "This is sample text showing where a ministry event will appear. Real events will come from ChurchTrac or the website editor.",
+      "start": "2027-01-21T07:00:00+03:00",
+      "end": "2027-01-21T09:00:00+03:00",
+      "branch": "syokimau"
+    },
+    {
+      "id": "sample-church-gathering",
+      "sample": true,
+      "featured": true,
+      "ministry": null,
+      "venue": "[CONFIRM]",
+      "type": "church",
+      "title": "Sample event: a church-wide gathering",
+      "summary": "This is sample text showing where a featured event will appear. Real events will come from ChurchTrac.",
+      "start": "2027-01-23T10:00:00+03:00",
+      "end": "2027-01-23T13:00:00+03:00",
+      "branch": "all"
+    },
+    {
+      "id": "sample-men-breakfast",
+      "sample": true,
+      "featured": false,
+      "ministry": "men",
+      "venue": "[CONFIRM]",
+      "type": "ministry",
+      "title": "Sample event: men’s breakfast",
+      "summary": "This is sample text showing where a ministry event will appear. Real events will come from ChurchTrac or the website editor.",
+      "start": "2027-01-26T07:30:00+03:00",
+      "end": "2027-01-26T09:30:00+03:00",
+      "branch": "embakasi"
     },
     {
       "id": "sample-syokimau-event",

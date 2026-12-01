@@ -56,6 +56,7 @@ const MODULES = {
   live: './ui/live.js',
   consent: './ui/consent.js',
   'bg-video': './ui/bg-video.js',
+  'calendar-reel': './ui/calendar-reel.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
 };

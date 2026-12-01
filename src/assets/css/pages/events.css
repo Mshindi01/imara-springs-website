@@ -358,3 +358,184 @@
     color: var(--green-700);
   }
 }
+
+@layer pages {
+  /*
+   * The calendar reel (/ministries/, partials/calendar-reel.mjs + ui/calendar-reel.js).
+   * --d = a card's distance from the middle, in card widths (written on every scroll
+   * frame): 0 = crisp and full size; further away = smaller, fainter, softer.
+   */
+  .cal-reel {
+    --card: min(340px, 78vw);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* never wider than the page: the row of cards scrolls */
+    gap: var(--space-5);
+  }
+
+  .cal-reel__panel {
+    min-width: 0;
+  }
+
+  .cal-reel__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .cal-reel__months {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .cal-reel__month {
+    display: grid;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .cal-reel__month-note {
+    color: var(--green-700);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .cal-reel__month-name {
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+  }
+
+  .cal-reel__month-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--deep);
+    cursor: pointer;
+  }
+
+  .cal-reel__month-btn:disabled {
+    opacity: .35;
+    cursor: default;
+  }
+
+  .cal-reel__month-btn .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .cal-reel__track {
+    position: relative; /* card offsetLeft is measured from the track */
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-5) 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .cal-reel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cal-reel__track:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+  }
+
+  /* With JS the first and last cards can reach the middle */
+  .cal-reel.is-enhanced .cal-reel__track {
+    padding-inline: calc(50% - var(--card) / 2);
+  }
+
+  .cal-reel__item {
+    --d: 0;
+    flex: 0 0 var(--card);
+    scroll-snap-align: center;
+  }
+
+  .cal-reel.is-enhanced .cal-reel__item {
+    opacity: calc(1 - min(var(--d), 2.4) * .3);
+    filter: blur(calc(max(var(--d) - 1, 0) * 1.4px));
+    transform: scale(calc(1 - min(var(--d), 2) * .08));
+    transform-origin: 50% 60%;
+    transition: box-shadow 300ms var(--ease-out);
+    cursor: pointer;
+  }
+
+  .cal-reel__item .card {
+    height: 100%;
+  }
+
+  .cal-reel.is-enhanced .cal-reel__item.is-centre .card {
+    box-shadow: 0 30px 60px -34px color-mix(in srgb, var(--deep) 55%, transparent);
+    border-color: transparent;
+  }
+
+  html.reduced-motion .cal-reel.is-enhanced .cal-reel__item {
+    filter: none;
+    transform: none;
+  }
+
+  .cal-reel__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .cal-reel__nav[hidden] {
+    display: none;
+  }
+
+  .cal-reel__count {
+    min-width: 4ch;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Full calendar: on the page without JS, in the modal with JS */
+  .cal-full {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-6);
+  }
+
+  .modal .cal-full {
+    margin: 0;
+  }
+
+  .cal-full__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .cal-full__title {
+    font-size: var(--fs-h3);
+  }
+
+  .modal--calendar {
+    width: min(100% - 2 * var(--gutter), 60rem);
+    max-height: calc(100dvh - 2 * var(--gutter));
+    overflow: auto;
+  }
+}

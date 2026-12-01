@@ -1,31 +1,33 @@
 // @ts-check
 /*
  * Ministries (/ministries/): CONTENT §3 "Ministries". A carousel of featured
- * ministries, a compact grid of all of them, and the ministry calendar (the next 8
- * ministry events from events.json, grouped by month). Until the list is confirmed
+ * ministries, a compact grid of all of them, and the ministry calendar: a reel of
+ * this month's ministry events with a full-calendar modal (partials/calendar-reel.mjs).
+ * Until the list is confirmed
  * the suggested names show, tagged "To be confirmed" (nothing invented).
  * Every ministry is tagged with its location (ministries.json "branch": a slug or
  * "all"); the same entry also appears on that branch's page. Location chips filter
  * the ministries and the ministry updates (posts.json; a CMS post type in Part C).
  */
 import { html } from '../lib/html.mjs';
-import { monthOf, slugify, stripDraft } from '../lib/format.mjs';
-import { upcomingEvents, groupByMonth } from '../lib/data.mjs';
+import { slugify, stripDraft } from '../lib/format.mjs';
+import { upcomingEvents } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { arrowLink } from '../partials/button.mjs';
 import { img } from '../partials/figure.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { carousel } from '../partials/carousel.mjs';
-import { eventCard, ministryTile, postCard } from '../partials/cards.mjs';
+import { ministryTile, postCard } from '../partials/cards.mjs';
 import { chips } from '../partials/ui.mjs';
 import { serveCta } from '../partials/serve-cta.mjs';
+import { calendarReel } from '../partials/calendar-reel.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = /** @type {any} */ (ctx.data.ministries);
-  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade', 'dialog'] };
+  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade', 'dialog', 'calendar-reel'] };
 }
 
 /** @param {BuildContext} ctx */
@@ -39,7 +41,7 @@ export function render(ctx) {
   const featured = items.filter((m) => m.featured).length ? items.filter((m) => m.featured) : items.slice(0, 4);
   const posts = [...ctx.data.posts.posts].sort((a, b) => b.date.localeCompare(a.date));
   const branchName = (/** @type {string} */ slug) => ctx.data.locations.branches.find((b) => b.slug === slug)?.name ?? 'All locations';
-  const calendar = groupByMonth(upcomingEvents(ctx.data.events.events, { type: 'ministry', limit: 8 }), (e) => e.start, monthOf);
+  const calendar = upcomingEvents(ctx.data.events.events, { type: 'ministry' });
 
   return html`${pageHero({
       eyebrow: data.page.eyebrow,
@@ -122,14 +124,7 @@ export function render(ctx) {
           ${arrowLink({ label: 'All events', href: '/events/' })}
         </div>
         ${calendar.length
-          ? html`<div class="month-list">
-              ${calendar.map(
-                (g) => html`<section class="month" aria-labelledby="cal-${g.key}">
-                  <h3 class="month__title" id="cal-${g.key}">${g.label}</h3>
-                  <ul class="month__items" role="list">${g.items.map((e) => html`<li>${eventCard(ctx, e, { headingTag: 'h4' })}</li>`)}</ul>
-                </section>`
-              )}
-            </div>`
+          ? calendarReel(ctx, calendar, { id: 'ministry-calendar', title: data.page.calendarTitle })
           : html`<p class="branch-pending">${icon('calendar')} ${data.page.calendarEmpty}</p>`}
       </div>
     </section>`;
