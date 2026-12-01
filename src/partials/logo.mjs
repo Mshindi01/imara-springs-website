@@ -19,6 +19,8 @@ export function logo(name, { className, mono = false, label } = {}) {
   const cls = ['logo', `logo--${name}`, mono && 'logo--mono', className].filter(Boolean).join(' ');
   const a11y = label ? html` role="img" aria-label="${label}"` : html` aria-hidden="true"`;
   // Path data is trusted build output (digits and path commands only).
-  const paths = art.paths.map((p) => `<path class="logo__${p.tone}" d="${p.d}"/>`).join('');
+  // Each path also says which part it is (.logo__icon / .logo__text), so CSS can recolour
+  // just the lettering, e.g. the home hero: colour icon, white text.
+  const paths = art.paths.map((p) => `<path class="logo__${p.tone} logo__${p.part}" d="${p.d}"/>`).join('');
   return html`<svg class="${cls}" viewBox="${art.viewBox}" focusable="false"${a11y}>${raw(paths)}</svg>`;
 }

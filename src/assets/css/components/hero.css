@@ -86,18 +86,19 @@
   }
 
   /*
-   * The official stacked logo in FULL COLOUR (home), big, in place of the eyebrow.
-   * A dark pool sits behind it (and the text below) so the colours stand out over any
-   * photo or video; a faint light halo lifts the blue wordmark off the dark.
+   * The official stacked logo (home), big, in place of the eyebrow: the icon in its
+   * colours, the lettering white. A deep-blue pool sits behind it (and the text below)
+   * so it stands out over any photo or video.
    */
   .hero__logo {
     position: relative;
     width: auto;
     height: clamp(150px, 19vw, 240px);
     margin-block-end: var(--space-2);
-    filter:
-      drop-shadow(0 0 .6px color-mix(in srgb, var(--white) 85%, transparent))
-      drop-shadow(0 0 18px color-mix(in srgb, var(--white) 16%, transparent));
+  }
+
+  .hero__logo .logo__text {
+    fill: var(--white);
   }
 
   .hero:has(.hero__logo) .hero__content {
@@ -109,13 +110,7 @@
     position: absolute;
     z-index: -1;
     inset: -22% -18% -10%;
-    /* near-black (deep mixed with black) so the colour logo stands out */
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, color-mix(in srgb, var(--deep) 30%, black) 96%, transparent) 40%,
-      color-mix(in srgb, color-mix(in srgb, var(--deep) 40%, black) 82%, transparent) 68%,
-      transparent
-    );
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--deep) 97%, transparent) 45%, color-mix(in srgb, var(--deep) 85%, transparent) 70%, transparent);
     pointer-events: none;
   }
 
