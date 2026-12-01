@@ -1,0 +1,253 @@
+/*
+ * Article pages (/news/<slug>/, templates/article.mjs) and the media parts of
+ * announcement cards. A full-screen reading layout: a tall media hero, then a
+ * narrow column of text, photos and videos.
+ */
+
+@layer components {
+  /* Hero */
+  .article-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: clamp(460px, 78svh, 760px);
+    padding-block: clamp(96px, 14vw, 160px) clamp(var(--space-7), 6vw, 5rem);
+    overflow: hidden;
+    background: linear-gradient(150deg, var(--blue-700), var(--deep) 65%);
+    color: var(--on-deep);
+  }
+
+  .article-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .article-hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--deep) 25%, transparent) 0%,
+      color-mix(in srgb, var(--deep) 55%, transparent) 45%,
+      color-mix(in srgb, var(--deep) 94%, transparent) 100%);
+  }
+
+  .article-hero__inner {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+
+  .article-hero__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .article-hero__title {
+    max-width: 22ch;
+    color: var(--white);
+    font-size: clamp(2.2rem, 5.2vw, 4rem);
+  }
+
+  .article-hero__date {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--on-deep);
+    font-weight: 600;
+  }
+
+  .article-hero__date .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--on-deep-accent);
+  }
+
+  .chip--on-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    background: color-mix(in srgb, var(--white) 16%, transparent);
+    color: var(--white);
+  }
+
+  .chip--on-dark .icon {
+    width: .85rem;
+    height: .85rem;
+  }
+
+  /* Body */
+  .article-body__inner {
+    display: grid;
+    gap: var(--space-5);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .article-body__lead {
+    color: var(--deep);
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .article-figure {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+  }
+
+  .article-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .article-figure figcaption {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .article-video {
+    margin: var(--space-3) 0;
+  }
+
+  .article-gallery {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--line);
+  }
+
+  .article-gallery__title {
+    font-size: var(--fs-h3);
+  }
+
+  .article-gallery__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+
+  .article-gallery__item {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .article-gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .article-gallery__item:hover img {
+    transform: scale(1.05);
+  }
+
+  .article-body__back {
+    margin-block-start: var(--space-4);
+  }
+
+  /* Announcement cards with media */
+  .card--with-media {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .card--with-media .card__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .card__media--video {
+    overflow: visible;
+    background: none;
+  }
+
+  .card__media--video .facade__caption {
+    display: none; /* the card's own title says what it is */
+  }
+
+  .card__media--video .facade__frame {
+    border-radius: 0;
+  }
+
+  .card__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--deep) 70%, transparent);
+    color: var(--deep);
+    transform: translate(-50%, -50%);
+  }
+
+  .card__play .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-inline-start: .15rem;
+  }
+
+  .card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    margin-block-start: var(--space-1);
+    color: var(--blue);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+
+  .card--featured .card__more {
+    color: var(--on-deep-accent);
+  }
+
+  .card__more .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* Featured: media beside the text only when the CARD itself is wide (container query),
+     so it works in any grid: full row on a branch page, a third on Home. */
+  .card--featured.card--with-media {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 620px) {
+    .card--featured.card--with-media > .card__media {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 52%;
+      aspect-ratio: auto;
+    }
+
+    .card--featured.card--with-media > .card__body {
+      margin-inline-start: 52%;
+      align-content: center;
+      min-height: 100%;
+      padding: var(--space-6);
+    }
+  }
+
+  html.reduced-motion .article-gallery__item img {
+    transition: none;
+  }
+}

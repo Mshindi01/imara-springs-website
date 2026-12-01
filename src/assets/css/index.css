@@ -30,6 +30,7 @@
 @import "components/live.css";
 @import "components/consent.css";
 @import "components/media.css";
+@import "components/article.css";
 
 @import "pages/home.css";
 @import "pages/pillars.css";

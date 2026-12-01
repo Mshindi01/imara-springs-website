@@ -56,20 +56,20 @@
   }
 
   /* Breadcrumbs on deep */
-  .page-hero .breadcrumbs {
+  :is(.page-hero, .article-hero) .breadcrumbs {
     margin-block-end: var(--space-3);
   }
 
-  .page-hero .breadcrumbs a,
-  .page-hero .breadcrumbs__sep {
+  :is(.page-hero, .article-hero) .breadcrumbs a,
+  :is(.page-hero, .article-hero) .breadcrumbs__sep {
     color: var(--on-deep);
   }
 
-  .page-hero .breadcrumbs a:hover {
+  :is(.page-hero, .article-hero) .breadcrumbs a:hover {
     color: var(--white);
   }
 
-  .page-hero .breadcrumbs [aria-current="page"] {
+  :is(.page-hero, .article-hero) .breadcrumbs [aria-current="page"] {
     color: var(--white);
   }
 

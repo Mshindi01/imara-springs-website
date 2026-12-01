@@ -11,6 +11,7 @@
       "date": "2027-01-10",
       "branch": "all",
       "ministry": null,
+      "media": "church-family",
       "link": null
     },
     {
@@ -22,6 +23,7 @@
       "date": "2027-01-17",
       "branch": "syokimau",
       "ministry": null,
+      "media": "welcome",
       "link": null
     },
     {
@@ -33,6 +35,7 @@
       "date": "2027-01-24",
       "branch": "all",
       "ministry": "youth",
+      "media": "https://youtu.be/6Sx2WvWeSMI",
       "link": null
     }
   ]

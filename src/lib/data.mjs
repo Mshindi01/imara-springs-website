@@ -93,3 +93,49 @@ export function liveOf(b) {
   const title = b.live?.title?.trim() || `${b.name} is live`;
   return { id, title, sample: Boolean(b.live?.sample), watch: watchUrl(id) };
 }
+
+/**
+ * @typedef {{ type: 'p', text: string } | { type: 'image', image: string, caption?: string }
+ *   | { type: 'youtube', url: string, title?: string }} ArticleBlock
+ * @typedef {{ slug: string, kind: 'announcement' | 'update', id: string, title: string, date: string,
+ *   branch: string, ministry?: string | null, summary: string, media?: string | null,
+ *   photos: string[], body: ArticleBlock[], sample: boolean }} Article
+ */
+
+/**
+ * Every announcement and ministry update that has a body gets its own page:
+ * /news/<slug>/ (templates/article.mjs). Cards link there when one exists.
+ * In Part C these are CMS posts with a block editor (paragraph · image · YouTube).
+ * @param {import('./types.mjs').BuildContext} ctx
+ * @returns {Article[]}
+ */
+export function articles(ctx) {
+  const d = /** @type {any} */ (ctx.data);
+  const from = (/** @type {any} */ x, /** @type {'announcement' | 'update'} */ kind) => ({
+    slug: x.slug ?? x.id,
+    kind,
+    id: x.id,
+    title: x.title,
+    date: x.date,
+    branch: x.branch ?? 'all',
+    ministry: x.ministry ?? null,
+    summary: x.summary ?? x.text ?? '',
+    media: x.media ?? x.photos?.[0] ?? null,
+    photos: x.photos ?? [],
+    body: x.body,
+    sample: Boolean(x.sample),
+  });
+  return [
+    ...(d.announcements?.announcements ?? []).filter((/** @type {any} */ a) => Array.isArray(a.body) && a.body.length).map((/** @type {any} */ a) => from(a, 'announcement')),
+    ...(d.posts?.posts ?? []).filter((/** @type {any} */ p) => Array.isArray(p.body) && p.body.length).map((/** @type {any} */ p) => from(p, 'update')),
+  ];
+}
+
+/**
+ * The article page for an announcement or update id, or null.
+ * @param {import('./types.mjs').BuildContext} ctx @param {string} id
+ */
+export function articleHref(ctx, id) {
+  const a = articles(ctx).find((x) => x.id === id);
+  return a ? `/news/${a.slug}/` : null;
+}

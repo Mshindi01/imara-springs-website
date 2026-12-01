@@ -6,6 +6,10 @@ import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
 import { logo } from './logo.mjs';
 import { videoFacade } from './video-facade.mjs';
+import { videoThumb } from './media.mjs';
+import { articleHref } from '../lib/data.mjs';
+import { youtubeId } from '../lib/youtube.mjs';
+import { arrowLink } from './button.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Announcement} Announcement */
@@ -30,23 +34,44 @@ function branchName(ctx, slug) {
 }
 
 /**
- * Announcement card. `featured` → the deep version with an accent chip.
- * Sample data (Part A) carries a visible "Sample" label.
+ * Announcement card: media on top (a photo, or a YouTube video), chips, title, summary,
+ * date, and "Read more" when the announcement has its own article (/news/<slug>/).
+ *  - photo                → the photo (links to the article when there is one)
+ *  - YouTube + article    → our thumbnail with a play badge, linking to the article
+ *  - YouTube, no article  → a click-to-load player right in the card
+ * Featured: deep, wide, media beside the text on larger screens.
  * @param {BuildContext} ctx
- * @param {Announcement} a
+ * @param {Announcement & { media?: string | null }} a
  * @param {{ headingTag?: HeadingTag }} [opts]
  */
 export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
-  const title = a.link ? html`<a class="card__link" href="${url(a.link)}">${a.title}</a>` : a.title;
-  return html`<article${attrs({ class: ['card', 'card--announcement', a.featured && 'card--featured'], 'data-branch': a.branch })}>
-    <div class="card__chips">
-      ${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
-      <span class="chip">${branchName(ctx, a.branch)}</span>
-      ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+  const article = articleHref(ctx, a.id);
+  const href = article ?? a.link;
+  const title = href ? html`<a class="card__link" href="${url(href)}">${a.title}</a>` : a.title;
+  const vid = a.media ? youtubeId(a.media) : null;
+  /** @type {unknown} */
+  let mediaHtml = '';
+  if (vid && !article) {
+    mediaHtml = html`<div class="card__media card__media--video">${videoFacade(ctx, { videoId: vid, title: a.title })}</div>`;
+  } else if (a.media) {
+    const still = vid ? videoThumb(vid) ?? 'sermon' : a.media;
+    mediaHtml = html`<div class="card__media">${img(ctx, still, { decorative: true, sizes: '(min-width: 1040px) 400px, (min-width: 760px) 50vw, 100vw' })}${
+      vid ? html`<span class="card__play" aria-hidden="true">${icon('play')}</span>` : ''
+    }</div>`;
+  }
+  return html`<article${attrs({ class: ['card', 'card--announcement', a.media && 'card--with-media', a.featured && 'card--featured'], 'data-branch': a.branch })}>
+    ${mediaHtml}
+    <div class="card__body">
+      <div class="card__chips">
+        ${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
+        <span class="chip">${branchName(ctx, a.branch)}</span>
+        ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+      </div>
+      ${heading(headingTag, 'card__title', title)}
+      <p class="card__text">${a.summary}</p>
+      <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(a.date)}">${formatDate(a.date)}</time></p>
+      ${article ? html`<span class="card__more" aria-hidden="true">Read more ${icon('arrow-right')}</span>` : ''}
     </div>
-    ${heading(headingTag, 'card__title', title)}
-    <p class="card__text">${a.summary}</p>
-    <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(a.date)}">${formatDate(a.date)}</time></p>
   </article>`;
 }
 
@@ -305,6 +330,7 @@ export function ministryTile(ctx, m, { headingTag = 'h3', filter = false, link =
  */
 export function postCard(ctx, p, { headingTag = 'h3', filter = false } = {}) {
   const ministry = ctx.data.ministries.ministries.find((/** @type {any} */ m) => m.slug === p.ministry);
+  const article = articleHref(ctx, p.id);
   const photos = (p.photos ?? []).slice(0, 2);
   return html`<li${attrs({ class: 'post-card', 'data-filter-item': filter ? '' : null, 'data-branch': filter ? p.branch ?? 'all' : null })}>
     <article class="post-card__inner">
@@ -317,9 +343,10 @@ export function postCard(ctx, p, { headingTag = 'h3', filter = false } = {}) {
           ${ministry ? html`<span class="chip chip--role">${ministry.name}</span>` : ''}
           <span class="chip chip--place">${icon('map-pin')}${branchName(ctx, p.branch ?? 'all')}</span>
         </p>
-        ${heading(headingTag, 'post-card__title', p.title)}
+        ${heading(headingTag, 'post-card__title', article ? html`<a class="post-card__link" href="${url(article)}">${p.title}</a>` : p.title)}
         <p class="post-card__date"><time datetime="${isoDate(p.date)}">${formatDate(p.date)}</time></p>
         <p class="post-card__text">${p.text}</p>
+        ${article ? html`<p>${arrowLink({ label: 'Read the full update', href: article })}</p>` : ''}
         ${(p.youtube ?? []).map((/** @type {{ videoId: string, title: string }} */ v) => videoFacade(ctx, { videoId: v.videoId, title: v.title, poster: 'sermon', demo: Boolean(p.sample) }))}
       </div>
     </article>

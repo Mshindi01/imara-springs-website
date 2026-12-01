@@ -9,8 +9,47 @@
       "branch": "syokimau",
       "ministry": "youth-syokimau",
       "text": "This is a sample of a ministry update. A leader writes a few words about what happened, adds one or two photos and, if they like, a YouTube link. It appears on the Ministries page and on SyokimauLIFE's page.",
-      "photos": ["small-group", "church-family"],
-      "youtube": [{ "videoId": "", "title": "Sample video from the weekend" }]
+      "photos": [
+        "small-group",
+        "church-family",
+        "kids"
+      ],
+      "youtube": [
+        {
+          "videoId": "",
+          "title": "Sample video from the weekend"
+        }
+      ],
+      "slug": "sample-a-weekend-with-the-youth",
+      "media": "small-group",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample article, showing how a ministry update or an announcement opens as its own full page. A leader writes a few paragraphs, adds photos where they belong in the story, and can drop in a YouTube video."
+        },
+        {
+          "type": "p",
+          "text": "Each article is tagged with its branch and ministry, so it appears on the Ministries page, on that branch's page, and here with a link back. Later, the church office will write these in the website's editor without touching any code."
+        },
+        {
+          "type": "image",
+          "image": "church-family",
+          "caption": "Sample photo: a picture placed inside the story, with a caption."
+        },
+        {
+          "type": "p",
+          "text": "Videos stay switched off until someone presses play, so nothing loads from YouTube unless a visitor chooses to watch."
+        },
+        {
+          "type": "youtube",
+          "url": "https://youtu.be/6Sx2WvWeSMI",
+          "title": "Sample video: CULTURAL SUNDAY"
+        },
+        {
+          "type": "p",
+          "text": "Below the story, any extra photos appear as a small gallery. Tap one to see it full size."
+        }
+      ]
     },
     {
       "id": "sample-kids-update",
@@ -20,7 +59,9 @@
       "branch": "embakasi",
       "ministry": "children-embakasi",
       "text": "Another sample update, this time with a single photo. Updates are tagged with their location and ministry, so each one shows up in the right places automatically.",
-      "photos": ["kids"],
+      "photos": [
+        "kids"
+      ],
       "youtube": []
     }
   ]
