@@ -5,6 +5,7 @@ import { head } from './head.mjs';
 import { header } from './header.mjs';
 import { footer } from './footer.mjs';
 import { newHereBand } from './new-here-band.mjs';
+import { consent } from './consent.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
@@ -14,12 +15,13 @@ import { newHereBand } from './new-here-band.mjs';
  * The page shell: skip link, header (mega-menus + mobile menu), <main>, the
  * "New here?" band (every page except /im-new/), footer.
  * meta.chrome === false → a minimal shell (the A1 coming-soon page).
- * Pages with chrome always load the "header" and "reveal" modules.
+ * Pages with chrome always load the "header", "reveal" and "consent" modules (the cookie
+ * prompt + settings render on every page with chrome).
  * @param {{ ctx: BuildContext, meta: PageMeta, body: SafeHtml, is404?: boolean }} props
  */
 export function layout({ ctx, meta, body, is404 = false }) {
   const chrome = meta.chrome !== false;
-  const modules = new Set([...(chrome ? ['header', 'reveal'] : []), ...(meta.modules ?? [])]);
+  const modules = new Set([...(chrome ? ['header', 'reveal', 'consent'] : []), ...(meta.modules ?? [])]);
   const showNewHere = chrome && meta.newHere !== false && ctx.route !== '/im-new/';
 
   return html`<!doctype html>
@@ -38,6 +40,7 @@ export function layout({ ctx, meta, body, is404 = false }) {
     : html`<footer class="site-footer site-footer--minimal">
         <div class="container"><p>© ${currentYear()} ${ctx.site.name} · ${ctx.site.tagline}</p></div>
       </footer>`}
+  ${chrome ? consent(ctx) : ''}
 </body>
 </html>
 `;

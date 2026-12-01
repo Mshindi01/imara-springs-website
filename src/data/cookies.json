@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Cookie policy",
+    "description": "How the Imara Springs Life Chapel website uses cookies: only for videos and maps, and only with your permission."
+  },
+  "updated": "2026-12-01",
+  "prompt": {
+    "title": "Cookies",
+    "text": "We only use cookies when you watch videos or open maps (YouTube and Google Maps). You choose.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings"
+  },
+  "settings": {
+    "title": "Cookie settings",
+    "lead": "Choose what this website may load. You can change this any time from the link at the bottom of every page.",
+    "save": "Save my choice",
+    "acceptAll": "Accept all",
+    "categories": [
+      {
+        "id": "essential",
+        "title": "Essential",
+        "text": "Remembers this choice in your browser. It is not a cookie, nothing is shared, and it is always on.",
+        "locked": "Always on"
+      },
+      {
+        "id": "media",
+        "title": "Videos & maps",
+        "text": "Lets YouTube videos play in the background of some pages and loads Google Maps. YouTube and Google may set their own cookies."
+      },
+      {
+        "id": "analytics",
+        "title": "Statistics",
+        "text": "Counting visits to improve the website. We don't use any statistics tools yet; if we add one, we'll ask you first.",
+        "locked": "Not used"
+      }
+    ]
+  },
+  "page": {
+    "eyebrow": "Cookie policy",
+    "title": "Cookies, in plain words.",
+    "lead": "Our own website sets no cookies. Videos and maps from YouTube and Google can, so they only load when you allow them, or when you press play.",
+    "whatTitle": "What are cookies?",
+    "what": "Cookies are small files a website saves in your browser, for example to remember settings or to count visits. Some come from other companies whose content appears on a page.",
+    "tableTitle": "Who may set cookies on this website",
+    "changeTitle": "Changing your choice",
+    "change": "Your choice is saved in your browser for this website only. You can change it at any time.",
+    "changeButton": "Open cookie settings",
+    "changeNoJs": "With JavaScript switched off, nothing from YouTube or Google loads unless you press play or \"Show map\"."
+  },
+  "table": [
+    {
+      "provider": "YouTube (Google)",
+      "what": "Our sermon and live-service players, and background videos on some pages",
+      "when": "Background videos: only after you allow \"Videos & maps\". Players: only when you press play or \"Join live\"",
+      "policy": "https://policies.google.com/privacy"
+    },
+    {
+      "provider": "Google Maps",
+      "what": "The map on each branch page",
+      "when": "Only when you press \"Show map\"",
+      "policy": "https://policies.google.com/privacy"
+    },
+    {
+      "provider": "ChurchTrac",
+      "what": "Our connect card (opens on ChurchTrac's own website)",
+      "when": "Only on ChurchTrac's site, after you open the card",
+      "policy": null
+    }
+  ]
+}

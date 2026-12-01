@@ -53,6 +53,8 @@ const MODULES = {
   chips: './ui/chips.js',
   facade: './ui/facade.js',
   live: './ui/live.js',
+  consent: './ui/consent.js',
+  'bg-video': './ui/bg-video.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
 };

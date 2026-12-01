@@ -303,6 +303,21 @@ async function checkContrast() {
  * @param {Page[]} pages
  */
 async function checkPrivacy(data, pages) {
+  // Nothing third-party may load before consent or a click: no YouTube/Google iframes
+  // and no YouTube-hosted images in the built HTML (JS adds them after consent or play).
+  for (const page of pages) {
+    for (const tag of page.tags) {
+      const src = tag.attrs.get('src') ?? '';
+      const srcset = tag.attrs.get('srcset') ?? '';
+      if (tag.name === 'iframe' && /youtube|google\./i.test(src)) {
+        errors.push(`${page.rel}: an <iframe> to ${src} loads before consent. Use a facade (video-facade, map-facade, background video)`);
+      }
+      if (/ytimg\.com|img\.youtube\.com/i.test(`${src} ${srcset}`)) {
+        errors.push(`${page.rel}: ${src} loads from YouTube before consent. Run "npm run thumbs" and use our own copy`);
+      }
+    }
+  }
+
   // WhatsApp links anywhere in the data or templates.
   for (const file of await walk(SRC)) {
     const rel = toPosix(relative(ROOT, file));

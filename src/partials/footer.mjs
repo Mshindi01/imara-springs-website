@@ -53,6 +53,7 @@ export function footer(ctx) {
       <ul class="site-footer__legal" role="list">
         <li><a href="${url(site.cta.newHere.href)}">I'm new</a></li>
         ${site.footer.legal.map((l) => html`<li><a href="${url(l.href)}">${l.label}</a></li>`)}
+        <li><button type="button" class="site-footer__cookies" data-cookie-settings hidden>Cookie settings</button></li>
       </ul>
     </div>
   </div>

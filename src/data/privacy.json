@@ -1,14 +1,56 @@
 {
   "meta": {
     "title": "Privacy & data protection",
-    "description": "How the Imara Springs Life Chapel website handles your privacy: no cookies or tracking, click-to-load videos and maps, and the Kenya Data Protection Act 2019."
+    "description": "How our website handles your privacy: no tracking, cookies only for videos and maps with your permission, and the Kenya Data Protection Act 2019."
   },
   "hero": {
     "eyebrow": "Privacy & data protection",
     "title": "Your privacy matters to us.",
     "lead": "In plain words: what this website collects, and what it doesn't."
   },
-  "updated": "2026-11-11",
+  "updated": "2026-12-01",
   "contact": "[CONFIRM: who to contact about personal data (name / email)]",
-  "policyResource": "data-protection-policy"
+  "policyResource": "data-protection-policy",
+  "points": [
+    {
+      "icon": "check",
+      "title": "We collect nothing ourselves",
+      "text": "This website does not collect, store or sell personal information about you. There is no account, login or tracking on our side."
+    },
+    {
+      "icon": "cookie",
+      "title": "Cookies only if you allow them",
+      "text": "Our own website sets no cookies. YouTube and Google Maps can, so a small prompt asks you first. Your choice is remembered in your browser, and you can change it from \"Cookie settings\" at the bottom of every page."
+    },
+    {
+      "icon": "play",
+      "title": "Videos and maps, your way",
+      "text": "If you allow \"Videos & maps\", some pages play a silent background video from YouTube. If you don't, you see a still picture instead. Sermon videos, live services and maps always wait until you press play, \"Join live\" or \"Show map\"."
+    },
+    {
+      "icon": "image",
+      "title": "Pictures come from us",
+      "text": "Sermon thumbnails are our own copies stored on this website, so showing them doesn't contact YouTube."
+    },
+    {
+      "icon": "mail",
+      "title": "Our forms are not switched on yet",
+      "text": "The welcome-email form doesn't send or save anything yet. We will update this page before it does."
+    },
+    {
+      "icon": "link",
+      "title": "The connect card is ChurchTrac's",
+      "text": "Our connect card is a ChurchTrac form that opens in a new tab. What you enter there goes to our church through ChurchTrac, not through this website."
+    },
+    {
+      "icon": "server",
+      "title": "Our host keeps basic logs",
+      "text": "Like every website, our host (Netlify) briefly keeps technical logs (such as IP address and pages requested) to keep the site running and secure."
+    },
+    {
+      "icon": "users",
+      "title": "Photos with permission",
+      "text": "We only share photos of people with their permission. Children appear only with a parent's consent and are never named."
+    }
+  ]
 }
