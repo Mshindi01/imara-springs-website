@@ -57,6 +57,7 @@ const MODULES = {
   consent: './ui/consent.js',
   'bg-video': './ui/bg-video.js',
   'calendar-reel': './ui/calendar-reel.js',
+  'ministry-grid': './ui/ministry-grid.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
 };

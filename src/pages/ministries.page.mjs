@@ -17,7 +17,8 @@ import { arrowLink } from '../partials/button.mjs';
 import { img } from '../partials/figure.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { carousel } from '../partials/carousel.mjs';
-import { ministryTile, postCard } from '../partials/cards.mjs';
+import { postCard } from '../partials/cards.mjs';
+import { ministryGrid } from '../partials/ministry-grid.mjs';
 import { chips } from '../partials/ui.mjs';
 import { serveCta } from '../partials/serve-cta.mjs';
 import { calendarReel } from '../partials/calendar-reel.mjs';
@@ -27,7 +28,7 @@ import { calendarReel } from '../partials/calendar-reel.mjs';
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = /** @type {any} */ (ctx.data.ministries);
-  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade', 'dialog', 'calendar-reel'] };
+  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade', 'dialog', 'calendar-reel', 'ministry-grid'] };
 }
 
 /** @param {BuildContext} ctx */
@@ -49,13 +50,6 @@ export function render(ctx) {
       lead: data.intro.lead,
       crumbs: [{ label: 'Home', href: '/' }, { label: 'Ministries' }],
     })}
-
-    <section class="ministries-serve" aria-label="Serve with us">
-      <div class="container ministries-serve__bar" data-reveal>
-        <p class="ministries-serve__text">${icon('hand-heart')} <span>There's a place for you to serve, in every ministry and every branch.</span></p>
-        ${serveCta(ctx, { id: 'ministries' })}
-      </div>
-    </section>
 
     <section class="section ministries-featured" aria-labelledby="featured-title">
       <div class="container">
@@ -80,6 +74,13 @@ export function render(ctx) {
       </div>
     </section>
 
+    <section class="ministries-serve" aria-label="Serve with us">
+      <div class="container ministries-serve__bar" data-reveal>
+        <p class="ministries-serve__text">${icon('hand-heart')} <span>There's a place for you to serve, in every ministry and every branch.</span></p>
+        ${serveCta(ctx, { id: 'ministries' })}
+      </div>
+    </section>
+
     <section class="section section--mist ministries-all" aria-labelledby="all-title">
       <div class="container">
         <div class="section-bar" data-reveal>
@@ -97,9 +98,7 @@ export function render(ctx) {
             : ''}
         </div>
         <div id="ministries-filtered" class="ministries-filtered">
-          <ul class="ministry-grid" role="list" data-reveal-stagger>
-            ${items.map((m) => ministryTile(ctx, m, { filter: confirmed }))}
-          </ul>
+          ${ministryGrid(ctx, items, { filter: confirmed })}
           ${items.some((m) => m.sample) ? html`<p class="people-note">${icon('info')} ${data.page.samplesNote}</p>` : ''}
           ${posts.length
             ? html`<div class="ministry-updates">
