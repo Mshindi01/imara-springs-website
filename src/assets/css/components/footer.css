@@ -46,7 +46,13 @@
   }
 
   .site-footer__brand .brand__logo {
-    height: 56px;
+    height: 52px;
+  }
+
+  /* The footer logo in full colour; a crisp thin light edge lifts the blue wordmark off the deep */
+  .brand--colour-on-dark .brand__logo {
+    height: 60px;
+    filter: drop-shadow(0 0 .5px color-mix(in srgb, var(--white) 85%, transparent));
   }
 
   .site-footer__tagline {

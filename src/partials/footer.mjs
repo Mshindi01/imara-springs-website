@@ -27,7 +27,7 @@ export function footer(ctx) {
   <div class="container">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        ${brand(ctx, { className: 'brand--on-dark' })}
+        ${brand(ctx, { className: 'brand--colour-on-dark' })}
         ${tagline({ className: 'site-footer__tagline', animate: false })}
         <p class="site-footer__text">One church family with many homes, led by ${site.leadPastors.join(' and ')}.</p>
         ${button({ label: site.cta.primary.label, href: site.cta.primary.href, variant: 'primary' })}

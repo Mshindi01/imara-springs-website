@@ -47,7 +47,7 @@ export function render(ctx) {
           <div class="container">
             <h2 class="sr-only" id="featured-events-title">Featured</h2>
             <ul class="events-featured__list" role="list" data-reveal-stagger>
-              ${featured.map((e) => html`<li>${eventCard(ctx, e, { featured: true })}</li>`)}
+              ${featured.map((e) => html`<li>${eventCard(ctx, e, { featured: true, idPrefix: 'evf' })}</li>`)}
             </ul>
           </div>
         </section>`
@@ -73,7 +73,7 @@ export function render(ctx) {
               ${months.map(
                 (g) => html`<section class="month" aria-labelledby="month-${g.key}">
                   <h3 class="month__title" id="month-${g.key}">${g.label}</h3>
-                  <ul class="month__items" role="list">${g.items.map((e) => html`<li>${eventCard(ctx, e, { headingTag: 'h4', filter: true })}</li>`)}</ul>
+                  <ul class="month__items" role="list">${g.items.map((e) => html`<li>${eventCard(ctx, e, { headingTag: 'h4', filter: true, idPrefix: 'ev' })}</li>`)}</ul>
                 </section>`
               )}
             </div>`

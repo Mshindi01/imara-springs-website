@@ -47,7 +47,7 @@ export function calendarReel(ctx, events, { id, title, today = new Date() }) {
     ${months.map(
       (m) => html`<div${attrs({ class: 'cal-reel__panel', 'data-month': m.key, 'data-label': m.label, hidden: m.key !== current.key })}>
         <ul class="cal-reel__track" role="list" tabindex="0" aria-label="${title}: ${m.label}">
-          ${m.items.map((e) => html`<li class="cal-reel__item">${eventCard(ctx, e, { headingTag: 'h3' })}</li>`)}
+          ${m.items.map((e) => html`<li class="cal-reel__item">${eventCard(ctx, e, { headingTag: 'h3', idPrefix: `${id}-reel` })}</li>`)}
         </ul>
       </div>`
     )}
@@ -72,7 +72,7 @@ export function calendarReel(ctx, events, { id, title, today = new Date() }) {
         ${months.map(
           (g) => html`<section class="month" aria-labelledby="${id}-m-${g.key}">
             <h4 class="month__title" id="${id}-m-${g.key}">${g.label}</h4>
-            <ul class="month__items" role="list">${g.items.map((e) => html`<li>${eventCard(ctx, e, { headingTag: 'h4', filter: true })}</li>`)}</ul>
+            <ul class="month__items" role="list">${g.items.map((e) => html`<li>${eventCard(ctx, e, { headingTag: 'h4', filter: true, idPrefix: `${id}-cal` })}</li>`)}</ul>
           </section>`
         )}
       </div>

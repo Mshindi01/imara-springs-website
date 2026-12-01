@@ -12,9 +12,9 @@ const branchName = (ctx, slug) => (slug === 'all' ? 'All locations' : ctx.data.l
 
 /**
  * "All ministries" as image cards with just the title (e.g. "Youth Ministry").
- * Tapping a card opens a screen-wide BLUE panel right under that card's row
- * (ui/ministry-grid.js): the cards below move down to make room, like an expanding
- * gallery. The panel holds the ministry's description, location, who it's for, when
+ * Tapping a card opens a BLUE panel beside it, in the same row (right of the card, or
+ * left when the card ends its row; underneath on phones): ui/ministry-grid.js. The
+ * other cards flow around it. The panel holds the ministry's description, location, who it's for, when
  * it meets, and "I'd like to serve". Tapping the same card (or the ×) closes it.
  * Each card carries data-branch, so the location chips filter the grid.
  * Without JS every card shows its details right underneath it.
@@ -31,7 +31,6 @@ export function ministryGrid(ctx, items, { filter = false } = {}) {
         <button type="button" class="min-card" aria-expanded="false" data-min-open disabled>
           <span class="min-card__media">${img(ctx, m.image ?? 'ministry', { decorative: true, sizes: '(min-width: 960px) 300px, 50vw' })}</span>
           <span class="min-card__title">${m.name}</span>
-          <span class="min-card__icon" aria-hidden="true">${icon('plus')}</span>
         </button>
         <div class="min-info" data-min-info>
           <div class="min-info__text">

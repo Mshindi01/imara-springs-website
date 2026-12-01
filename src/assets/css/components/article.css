@@ -256,12 +256,12 @@
     outline: none;
   }
 
-  .card--announcement:has(.card__open:focus-visible) {
+  :is(.card--announcement, .card--event):has(.card__open:focus-visible) {
     outline: 3px solid var(--blue);
     outline-offset: 3px;
   }
 
-  html.js .card--announcement:hover {
+  html.js :is(.card--announcement, .card--event):hover {
     transform: translateY(-3px);
     box-shadow: 0 24px 50px -32px color-mix(in srgb, var(--deep) 55%, transparent);
   }
@@ -270,7 +270,7 @@
     cursor: text;
   }
 
-  html:not(.js) .card--announcement .card__more {
+  html:not(.js) :is(.card--announcement, .card--event) .card__more {
     display: none;
   }
 

@@ -217,24 +217,34 @@ export function storyCard(ctx, s, { headingTag = 'h3' } = {}) {
 const titleCase = (slug) => slug.replace(/-and-/g, ' & ').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
 /**
- * Event card: a date badge, title (→ the event page), time, branch / ministry chips.
- * Sample data (Part A) carries a visible "Sample" label.
+ * Event card: media on top (a photo, or a YouTube video's thumbnail with a play badge),
+ * a date badge, chips, title and time. The WHOLE CARD opens a modal (there are no event
+ * pages): the large photo or a click-to-load video, chips, title, date and time, place,
+ * and the description. Without JS the description shows on the card ("dialog" module).
  * @param {BuildContext} ctx
  * @param {import('../lib/types.mjs').ChurchEvent} e
- * @param {{ headingTag?: HeadingTag, featured?: boolean, filter?: boolean }} [opts]
- *   filter: add the data-filter-item / data-show tokens used by the /events/ chips
- * Media (events.json "media": a photo, or a YouTube video's thumbnail with a play
- * badge) sits on top of the card, like announcements; the event page has the rest.
+ * @param {{ headingTag?: HeadingTag, featured?: boolean, filter?: boolean, idPrefix?: string }} [opts]
+ *   filter: add the data-filter-item / data-show tokens used by the location chips
+ *   idPrefix: keeps modal ids unique when the same event appears twice on a page
  */
-export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter = false } = {}) {
+export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter = false, idPrefix = 'ev' } = {}) {
   const branches = ctx.data.locations.branches.map((b) => b.slug);
   const tokens = [...(e.branch === 'all' ? branches : [e.branch]), ...(e.type === 'ministry' ? ['ministry'] : [])].join(' ');
+  const id = `${idPrefix}-${e.id}`;
   const vid = e.media ? youtubeId(e.media) : null;
   const still = vid ? videoThumb(vid) ?? 'sermon' : e.media;
+  const time = `${formatTime(e.start)}${e.end ? ` to ${formatTime(e.end)}` : ''}`;
+  const place = `${branchName(ctx, e.branch)}${isKnown(/** @type {any} */ (e).venue) ? ` · ${/** @type {any} */ (e).venue}` : ''}`;
+  const chips = html`${featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
+    <span class="chip">${branchName(ctx, e.branch)}</span>
+    ${e.ministry ? html`<span class="chip">${titleCase(e.ministry)}</span>` : ''}
+    ${e.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
+
   return html`<article${attrs({
     class: ['card', 'card--event', still && 'card--event-media', featured && 'card--featured'],
     'data-filter-item': filter ? '' : null,
     'data-show': filter ? tokens : null,
+    'data-dialog-trigger': '',
   })}>
     ${still
       ? html`<div class="card--event__media">${img(ctx, /** @type {string} */ (still), { decorative: true, sizes: '(min-width: 1040px) 420px, (min-width: 760px) 50vw, 100vw' })}${
@@ -246,16 +256,29 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
       <span class="event-date__month">${formatDate(e.start, { month: 'short' })}</span>
     </p>
     <div class="card--event__body">
-      <div class="card__chips">
-        ${featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
-        <span class="chip">${branchName(ctx, e.branch)}</span>
-        ${e.ministry ? html`<span class="chip">${titleCase(e.ministry)}</span>` : ''}
-        ${e.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
-      </div>
-      ${heading(headingTag, 'card__title', html`<a class="card__link" href="${url(`/events/${e.id}/`)}">${e.title}</a>`)}
+      <div class="card__chips">${chips}</div>
+      ${heading(headingTag, 'card__title', html`<button type="button" class="card__open" data-dialog-open="${id}" aria-haspopup="dialog">${e.title}</button>`)}
       <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(e.start)}">${formatDate(e.start, { weekday: 'short', day: 'numeric', month: 'long' })} · ${formatTime(e.start)}</time></p>
-      ${featured ? html`<p class="card__text">${e.summary}</p>` : ''}
+      ${featured ? html`<p class="card__text">${e.summary}</p>` : html`<p class="card__full" data-dialog-fallback="${id}">${e.summary}</p>`}
     </div>
+    <dialog class="modal modal--announcement" id="${id}" aria-labelledby="${id}-title">
+      <div class="ann-modal">
+        <button type="button" class="modal__close ann-modal__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
+        ${vid
+          ? html`<div class="ann-modal__media ann-modal__media--video">${videoFacade(ctx, { videoId: vid, title: e.title })}</div>`
+          : still
+            ? html`<div class="ann-modal__media">${img(ctx, /** @type {string} */ (still), { decorative: true, sizes: '(min-width: 760px) 720px, 100vw' })}</div>`
+            : ''}
+        <div class="ann-modal__body">
+          <p class="card__chips">${chips}</p>
+          <h2 class="modal__title ann-modal__title" id="${id}-title">${e.title}</h2>
+          <p class="ann-modal__meta">${icon('calendar')}<time datetime="${isoDate(e.start)}">${formatDate(e.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time><span aria-hidden="true">·</span>${icon('clock')}${time}</p>
+          <p class="ann-modal__meta">${icon('map-pin')}${place}</p>
+          <p class="ann-modal__lead">${e.summary}</p>
+          ${e.sample ? html`<p class="muted">This is a sample event. Real events will come from ChurchTrac or the website editor.</p>` : ''}
+        </div>
+      </div>
+    </dialog>
   </article>`;
 }
 

@@ -6,7 +6,7 @@
  *    (in card widths) is written to --d on every scroll frame; CSS turns it into scale,
  *    fade and a little blur, so the middle card is crisp and the far ones are faint.
  *  - Tapping a faint card brings it to the middle (it doesn't open yet); tapping the
- *    middle card follows its link. Prev / next buttons, ← → keys and swipe also work.
+ *    middle card opens its modal. Prev / next buttons, ← → keys and swipe also work.
  *  - Month arrows step through the months that have events.
  *  - "View full calendar" moves the full list (on the page without JS) into a modal.
  *  - Reduced motion: no scaling or blur (CSS), and jumps instead of smooth scrolls.
@@ -94,13 +94,19 @@ function setup(root) {
   for (const panel of panels) {
     const t = /** @type {HTMLElement} */ (panel.querySelector('.cal-reel__track'));
     t.addEventListener('scroll', onScroll, { passive: true });
-    // A tap on a faint card brings it to the middle first.
-    t.addEventListener('click', (e) => {
-      const item = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('.cal-reel__item'));
-      if (!item || item.classList.contains('is-centre')) return;
-      e.preventDefault();
-      centre(items().indexOf(item));
-    });
+    // A tap on a faint card brings it to the middle first (captured before the card's
+    // own button sees it, so its modal doesn't open yet); the middle card opens its modal.
+    t.addEventListener(
+      'click',
+      (e) => {
+        const item = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('.cal-reel__item'));
+        if (!item || item.classList.contains('is-centre')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        centre(items().indexOf(item));
+      },
+      true
+    );
     t.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
@@ -128,8 +134,20 @@ function setup(root) {
     dialog.addEventListener('close', () => open.focus());
   }
 
-  // Start on the first event in the month that hasn't happened yet.
+  // Start on the first event of the month. Scroll-snap can settle on a neighbour once the
+  // enhanced padding applies, so centre again when layout has settled (unless the visitor
+  // has already moved the reel).
+  let touched = false;
+  panels.forEach((p) => p.querySelector('.cal-reel__track')?.addEventListener('pointerdown', () => (touched = true), { once: true }));
+  root.querySelectorAll('[data-cal-step], [data-cal-month]').forEach((b) => b.addEventListener('click', () => (touched = true)));
   showMonth(index);
+  const settle = () => {
+    if (touched) return;
+    centre(0, 'auto');
+    paint();
+  };
+  setTimeout(settle, 150);
+  window.addEventListener('load', settle, { once: true });
 }
 
 export function init() {

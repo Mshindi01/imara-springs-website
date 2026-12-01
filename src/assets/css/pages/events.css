@@ -590,7 +590,8 @@
     display: grid;
     gap: var(--space-4);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-    align-items: start;
+    grid-auto-flow: row dense; /* the other cards fill in around the open panel */
+    align-items: stretch;
   }
 
   .min-card {
@@ -639,30 +640,10 @@
     position: absolute;
     z-index: 1;
     inset: auto var(--space-5) var(--space-5);
-    padding-inline-end: 2.5rem;
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 800;
     line-height: 1.15;
-  }
-
-  .min-card__icon {
-    position: absolute;
-    z-index: 1;
-    inset: auto var(--space-4) var(--space-5) auto;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--deep);
-    transition: transform 300ms var(--ease-out);
-  }
-
-  .min-card__icon .icon {
-    width: 1.1rem;
-    height: 1.1rem;
   }
 
   .min-grid.is-enhanced .min-card:hover {
@@ -680,10 +661,6 @@
 
   .min-grid__item.is-open .min-card {
     box-shadow: 0 0 0 3px var(--blue), 0 20px 40px -24px color-mix(in srgb, var(--deep) 70%, transparent);
-  }
-
-  .min-grid__item.is-open .min-card__icon {
-    transform: rotate(45deg);
   }
 
   /* The card details: under the card without JS; moved into the panel with JS */
@@ -746,10 +723,8 @@
 
   /* The screen-wide panel (JS) */
   .min-panel {
-    --notch-x: 50%;
     position: relative;
-    grid-column: 1 / -1;
-    overflow: hidden;
+    display: grid;
     border-radius: var(--radius-lg);
   }
 
@@ -758,6 +733,8 @@
   }
 
   .min-panel__inner {
+    display: grid;
+    align-content: center;
     position: relative;
     padding: clamp(var(--space-5), 4vw, var(--space-7));
     border-radius: var(--radius-lg);
@@ -766,17 +743,29 @@
       linear-gradient(150deg, var(--blue), var(--deep) 75%);
   }
 
-  /* a small notch pointing up at the open card */
+  /* a small notch on the side that faces the open card */
   .min-panel::before {
     content: "";
     position: absolute;
     z-index: 1;
-    inset-block-start: 0;
-    inset-inline-start: calc(var(--notch-x) - 10px);
+    inset-block-start: calc(50% - 10px);
     width: 0;
     height: 0;
     border: 10px solid transparent;
-    border-block-start-color: var(--mist); /* the section behind */
+  }
+
+  .min-panel[data-side="right"]::before {
+    inset-inline-start: -19px;
+    border-inline-end-color: var(--blue);
+  }
+
+  .min-panel[data-side="left"]::before {
+    inset-inline-end: -19px;
+    border-inline-start-color: var(--deep);
+  }
+
+  .min-panel[data-side="below"]::before {
+    display: none;
   }
 
   .min-panel .min-info {
@@ -785,12 +774,8 @@
     background: none;
   }
 
-  @media (min-width: 760px) {
-    .min-panel .min-info {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: var(--space-7);
-    }
+  .min-panel .min-info {
+    align-content: center;
   }
 
   .min-panel__close {
@@ -820,8 +805,7 @@
   }
 
   html.reduced-motion .min-card,
-  html.reduced-motion .min-card__media img,
-  html.reduced-motion .min-card__icon {
+  html.reduced-motion .min-card__media img {
     transition: none;
   }
 }
