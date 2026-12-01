@@ -123,3 +123,13 @@
     font-size: 1.125rem;
   }
 }
+
+@layer layout {
+  /* A section bar with more than one action (e.g. "I'd like to serve" + "All ministries") */
+  .section-bar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+  }
+}

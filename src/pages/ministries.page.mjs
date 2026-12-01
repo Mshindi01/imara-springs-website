@@ -18,13 +18,14 @@ import { pageHero } from '../partials/page-hero.mjs';
 import { carousel } from '../partials/carousel.mjs';
 import { eventCard, ministryTile, postCard } from '../partials/cards.mjs';
 import { chips } from '../partials/ui.mjs';
+import { serveCta } from '../partials/serve-cta.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = /** @type {any} */ (ctx.data.ministries);
-  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade'] };
+  return { title: m.title, description: m.description, modules: ['read-out', 'carousel', 'chips', 'facade', 'dialog'] };
 }
 
 /** @param {BuildContext} ctx */
@@ -46,6 +47,13 @@ export function render(ctx) {
       lead: data.intro.lead,
       crumbs: [{ label: 'Home', href: '/' }, { label: 'Ministries' }],
     })}
+
+    <section class="ministries-serve" aria-label="Serve with us">
+      <div class="container ministries-serve__bar" data-reveal>
+        <p class="ministries-serve__text">${icon('hand-heart')} <span>There's a place for you to serve, in every ministry and every branch.</span></p>
+        ${serveCta(ctx, { id: 'ministries' })}
+      </div>
+    </section>
 
     <section class="section ministries-featured" aria-labelledby="featured-title">
       <div class="container">

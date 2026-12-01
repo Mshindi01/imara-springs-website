@@ -28,6 +28,14 @@
       "label": "Give",
       "href": "/give/"
     },
+    "serve": {
+      "label": "I'd like to serve",
+      "href": "[CONFIRM: the ChurchTrac serve / get-involved link]",
+      "soon": {
+        "title": "Serving sign-up is coming soon",
+        "text": "Our online sign-up to serve is on its way. Until then, speak to any of our pastors or the welcome team on Sunday."
+      }
+    },
     "newHere": {
       "text": "New here? We'd love to meet you.",
       "label": "Start here",

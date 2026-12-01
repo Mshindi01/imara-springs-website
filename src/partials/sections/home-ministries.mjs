@@ -4,6 +4,7 @@ import { stripDraft, slugify } from '../../lib/format.mjs';
 import { arrowLink } from '../button.mjs';
 import { ministryCard } from '../cards.mjs';
 import { carousel } from '../carousel.mjs';
+import { serveCta } from '../serve-cta.mjs';
 
 /**
  * 8 · Our ministries: our carousel, from ministries.json. Until the list is
@@ -26,7 +27,10 @@ export function homeMinistries(ctx, s) {
           <h2 id="home-ministries-title">${s.title}</h2>
           <p class="muted">${stripDraft(s.text)}</p>
         </div>
-        ${arrowLink({ label: s.link.label, href: s.link.href })}
+        <div class="section-bar__actions">
+          ${serveCta(ctx, { id: 'home' })}
+          ${arrowLink({ label: s.link.label, href: s.link.href })}
+        </div>
       </div>
       ${carousel({
         id: 'home-ministries-carousel',

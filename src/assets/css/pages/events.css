@@ -303,3 +303,58 @@
     margin: 0;
   }
 }
+
+@layer pages {
+  /* "I'd like to serve" (partials/serve-cta.mjs) */
+  .serve-cta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .serve-cta__note {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  .serve-cta__note .icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ministries-serve {
+    padding-block: var(--space-6) 0;
+  }
+
+  .ministries-serve__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--leaf-50);
+  }
+
+  .ministries-serve__text {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--deep);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .ministries-serve__text .icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--green-700);
+  }
+}

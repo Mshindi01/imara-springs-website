@@ -48,7 +48,7 @@ export function meta(ctx) {
     bodyClass: 'page-home',
     description: ctx.data.home.meta.description,
     newHere: false, // Home places the band right after the pillars instead
-    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel', 'count-up'],
+    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel', 'count-up', 'dialog'],
     // JSON-LD: the site-wide Church comes from partials/head.mjs on every page
   };
 }
