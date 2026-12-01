@@ -223,15 +223,24 @@ const titleCase = (slug) => slug.replace(/-and-/g, ' & ').replace(/-/g, ' ').rep
  * @param {import('../lib/types.mjs').ChurchEvent} e
  * @param {{ headingTag?: HeadingTag, featured?: boolean, filter?: boolean }} [opts]
  *   filter: add the data-filter-item / data-show tokens used by the /events/ chips
+ * Media (events.json "media": a photo, or a YouTube video's thumbnail with a play
+ * badge) sits on top of the card, like announcements; the event page has the rest.
  */
 export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter = false } = {}) {
   const branches = ctx.data.locations.branches.map((b) => b.slug);
   const tokens = [...(e.branch === 'all' ? branches : [e.branch]), ...(e.type === 'ministry' ? ['ministry'] : [])].join(' ');
+  const vid = e.media ? youtubeId(e.media) : null;
+  const still = vid ? videoThumb(vid) ?? 'sermon' : e.media;
   return html`<article${attrs({
-    class: ['card', 'card--event', featured && 'card--featured'],
+    class: ['card', 'card--event', still && 'card--event-media', featured && 'card--featured'],
     'data-filter-item': filter ? '' : null,
     'data-show': filter ? tokens : null,
   })}>
+    ${still
+      ? html`<div class="card--event__media">${img(ctx, /** @type {string} */ (still), { decorative: true, sizes: '(min-width: 1040px) 420px, (min-width: 760px) 50vw, 100vw' })}${
+          vid ? html`<span class="card__play" aria-hidden="true">${icon('play')}</span>` : ''
+        }</div>`
+      : ''}
     <p class="event-date" aria-hidden="true">
       <span class="event-date__day">${formatDate(e.start, { day: 'numeric' })}</span>
       <span class="event-date__month">${formatDate(e.start, { month: 'short' })}</span>

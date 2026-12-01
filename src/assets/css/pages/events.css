@@ -51,6 +51,47 @@
     gap: var(--space-2);
   }
 
+  /* Event media on top of the card (like announcements): bleeds to the card's edges */
+  .card--event-media {
+    overflow: hidden;
+  }
+
+  .card--event__media {
+    position: relative;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
+    overflow: hidden;
+    background: var(--mist);
+  }
+
+  .card--event__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease-out);
+  }
+
+  .card--event-media:hover .card--event__media img {
+    transform: scale(1.04);
+  }
+
+  /* In month lists (events page, full calendar) a slimmer banner keeps them compact */
+  .month__items .card--event__media {
+    aspect-ratio: 3 / 1;
+  }
+
+  /* Featured (full width on /events/): a wide banner, not a tall 16:9 */
+  @media (min-width: 760px) {
+    .events-featured .card--event__media {
+      aspect-ratio: 3 / 1;
+    }
+  }
+
+  html.reduced-motion .card--event__media img {
+    transition: none;
+  }
+
   .card--event .card__title {
     font-size: 1.1875rem;
   }

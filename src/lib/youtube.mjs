@@ -3,7 +3,9 @@
  * YouTube helpers (build time). The CMS (Part C) will store whatever link the church
  * pastes, so accept every common form:
  *   https://youtu.be/ID · https://www.youtube.com/watch?v=ID · https://www.youtube.com/live/ID
- *   https://www.youtube.com/embed/ID · https://m.youtube.com/watch?v=ID · a bare 11-character ID
+ *   https://www.youtube.com/embed/ID · https://m.youtube.com/watch?v=ID
+ * Only real links count: a bare 11-character string is NOT treated as a video id,
+ * because photo keys like "small-group" or "tile-accent" are 11 characters too.
  */
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
@@ -15,7 +17,6 @@ const ID = /^[A-Za-z0-9_-]{11}$/;
 export function youtubeId(link) {
   const value = String(link ?? '').trim();
   if (!value) return null;
-  if (ID.test(value)) return value;
   let url;
   try {
     url = new URL(value);

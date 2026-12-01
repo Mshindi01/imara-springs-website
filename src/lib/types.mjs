@@ -58,6 +58,7 @@
  * @property {string} icon
  * @property {string} tagline
  * @property {string} summary
+ * @property {string | null} [media]  a photo key or a YouTube link (cards + the event page hero)
  * @property {string} body
  * @property {{ reference: string, text: string }} scripture
  * @property {{ title: string, body: string, href?: string }[]} ways
