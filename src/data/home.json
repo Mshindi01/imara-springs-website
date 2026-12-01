@@ -7,6 +7,7 @@
     {
       "id": "hero",
       "visible": true,
+      "logo": true,
       "eyebrow": "Imara Springs Life Chapel · One church, many homes",
       "title": "[Draft] Find your place in God's family.",
       "script": "Fervent · Faithful · Fearless",

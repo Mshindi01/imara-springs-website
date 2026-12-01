@@ -43,6 +43,7 @@ export function meta(ctx) {
   return {
     title: ctx.data.home.meta.title,
     fullTitle: true,
+    bodyClass: 'page-home',
     description: ctx.data.home.meta.description,
     newHere: false, // Home places the band right after the pillars instead
     modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel'],

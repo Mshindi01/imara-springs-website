@@ -21,5 +21,6 @@ export function homeHero(ctx, s, { withWays }) {
     id: 'home-title',
     settle: true,
     withWays,
+    logo: Boolean(s.logo),
   });
 }

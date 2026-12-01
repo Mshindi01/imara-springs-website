@@ -137,10 +137,25 @@ function mobileMenu(header) {
   matchMedia('(min-width: 1140px)').addEventListener('change', (e) => e.matches && dialog.open && closeMenu());
 }
 
+/**
+ * Home: while the big logo in the hero is on screen, the header's logo steps back
+ * (html.hero-logo-visible fades it out); it returns once the hero logo scrolls away.
+ * Keyboard focus on it always brings it back (CSS :focus-within).
+ */
+function heroLogo() {
+  const big = document.querySelector('.hero__logo');
+  if (!big || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  new IntersectionObserver(([entry]) => root.classList.toggle('hero-logo-visible', entry.isIntersecting), {
+    rootMargin: '-76px 0px 0px 0px', // the sticky header's height: "visible" means below it
+  }).observe(big);
+}
+
 export function init() {
   const header = /** @type {HTMLElement | null} */ (document.querySelector('[data-header]'));
   if (!header) return;
   scrollShadow(header);
+  heroLogo();
   megaMenus(header);
   mobileMenu(header);
 }

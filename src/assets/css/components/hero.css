@@ -75,6 +75,15 @@
     font-size: var(--fs-hero);
   }
 
+  /* The official stacked logo, white, in place of the eyebrow (home) */
+  .hero__logo {
+    width: auto;
+    height: clamp(104px, 14vw, 156px);
+    margin-block-end: var(--space-3);
+    color: var(--white);
+    filter: drop-shadow(0 6px 24px color-mix(in srgb, var(--deep) 45%, transparent));
+  }
+
   .hero__tagline {
     width: min(86vw, 440px);
     height: auto;

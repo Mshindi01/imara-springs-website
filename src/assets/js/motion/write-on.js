@@ -316,33 +316,75 @@ export function replay(el) {
 }
 
 /**
- * The logo tagline artwork (partials/tagline.mjs) writes on word by word: a clip that
- * runs left to right and rests briefly at each green divider (≈31% and ≈63% across).
- * @param {HTMLElement} el
+ * The logo tagline artwork (partials/tagline.mjs): "FERVENT | FAITHFUL | FEARLESS".
+ * The <img> stays hidden from the first paint (motion.css), then the cached SVG is
+ * inlined so each LETTER can be written on, left to right, like a marker pen: every
+ * letter wipes in from the left with a small rise (≈420ms, --ease-out, 60ms apart),
+ * with a short breath at each green divider (≈2.4s in all).
+ * If the SVG can't be read, the whole image wipes in instead.
+ * @param {HTMLImageElement} img
  */
-function writeOnArt(el) {
-  const delay = Number(el.dataset.delay ?? 0);
-  const easing = ease('in-out'); // per segment: each word eases in and out on its own
-  const at = (/** @type {number} */ x, /** @type {number} */ offset) => ({ clipPath: `inset(-20% ${(100 - x).toFixed(1)}% -20% -2%)`, offset, easing });
-  el.classList.add('wo-ready');
-  el.animate([at(0, 0), at(31, 0.3), at(31, 0.38), at(64, 0.66), at(64, 0.74), at(102, 1)], {
-    duration: 2600,
-    delay,
-    fill: 'backwards',
+async function writeOnArt(img) {
+  const delay = Number(img.dataset.delay ?? 0);
+  const easing = ease('out');
+  /** @type {SVGSVGElement | null} */
+  let svg = null;
+  try {
+    const res = await fetch(img.currentSrc || img.src);
+    const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+    const parsed = doc.documentElement;
+    if (parsed && parsed.nodeName === 'svg') svg = /** @type {SVGSVGElement} */ (document.importNode(parsed, true));
+  } catch {
+    /* fall back to the wipe below */
+  }
+
+  if (!svg) {
+    img.classList.add('wo-ready');
+    img.animate([{ clipPath: 'inset(-20% 100% -20% -2%)' }, { clipPath: 'inset(-20% -2% -20% -2%)' }], {
+      duration: 2200,
+      delay,
+      easing: ease('in-out'),
+      fill: 'backwards',
+    });
+    return;
+  }
+
+  // The inline SVG takes the image's place: same class, size and accessible name.
+  svg.querySelector('title')?.remove();
+  svg.setAttribute('class', `${img.className} tagline-art`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', img.alt);
+  svg.setAttribute('width', String(img.width));
+  svg.setAttribute('height', String(img.height));
+  svg.setAttribute('focusable', 'false');
+  const paths = /** @type {SVGPathElement[]} */ ([...svg.querySelectorAll('path')]);
+  img.replaceWith(svg);
+
+  let t = delay;
+  paths.forEach((path) => {
+    const divider = /9DCB3B/i.test(path.getAttribute('fill') ?? '');
+    if (divider) t += 160; // a breath before the divider…
+    path.animate(
+      [
+        { opacity: 0, clipPath: 'inset(-10% 100% -10% -10%)', transform: 'translateY(12%)' },
+        { opacity: 1, clipPath: 'inset(-10% -10% -10% -10%)', transform: 'none' },
+      ],
+      { duration: divider ? 300 : 420, delay: t, easing, fill: 'backwards' }
+    );
+    t += divider ? 220 : 60; // …and after it
   });
 }
 
 /** @param {{ reducedMotion: boolean }} ctx */
 export function init(ctx) {
-  for (const el of document.querySelectorAll('[data-write-on-art]')) {
-    if (!(el instanceof HTMLElement)) continue;
-    if (ctx.reducedMotion || !('animate' in Element.prototype)) continue;
-    // Hide until it starts, so it never flashes in fully before writing on.
-    el.style.clipPath = 'inset(0 100% 0 0)';
-    onceVisible(el, () => {
-      el.style.clipPath = '';
-      writeOnArt(el);
-    }, 0.5);
+  for (const el of document.querySelectorAll('img[data-write-on-art]')) {
+    const img = /** @type {HTMLImageElement} */ (el);
+    // motion.css keeps it hidden from the first paint until it writes on (no flash).
+    if (ctx.reducedMotion || !('animate' in Element.prototype)) {
+      img.classList.add('wo-ready');
+      continue;
+    }
+    onceVisible(img, () => writeOnArt(img), 0.5);
   }
   for (const el of document.querySelectorAll('[data-write-on]')) {
     if (!(el instanceof HTMLElement)) continue;

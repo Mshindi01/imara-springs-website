@@ -134,6 +134,16 @@
     position: relative;
   }
 
+  /* The logo tagline artwork: hidden from the first paint until it writes on (no flash) */
+  html.js:not(.reduced-motion):not(.motion-failed) [data-write-on-art]:not(.wo-ready) {
+    visibility: hidden;
+  }
+
+  .tagline-art path {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
   .wo-svg {
     position: absolute;
     inset: 0;

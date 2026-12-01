@@ -8,6 +8,7 @@ import { img } from './figure.mjs';
 import { readOut } from './word-reveal.mjs';
 import { scriptLine } from './script-line.mjs';
 import { tagline, isTagline } from './tagline.mjs';
+import { logo as brandLogo } from './logo.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
@@ -27,15 +28,18 @@ import { tagline, isTagline } from './tagline.mjs';
  *
  * @param {BuildContext} ctx
  * @param {{ eyebrow: string, title: string, script?: string, buttons?: { label: string, href: string, variant?: any }[],
- *           image: string, waysIn?: WayIn[], headingTag?: 'h1' | 'h2', id?: string, settle?: boolean, withWays?: boolean }} props
+ *           image: string, waysIn?: WayIn[], headingTag?: 'h1' | 'h2', id?: string, settle?: boolean, withWays?: boolean, logo?: boolean }} props
+ *   logo: show the official stacked logo (white, centred) in place of the eyebrow (home)
  *   settle: the photo eases from 1.1 → 1.0 scale over 1.6s (CSS, --ease-out)
  *   withWays: leave room for ways-in cards rendered separately right after the hero
  */
-export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn = [], headingTag = 'h1', id = 'hero-title', settle = false, withWays = false }) {
+export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn = [], headingTag = 'h1', id = 'hero-title', settle = false, withWays = false, logo = false }) {
   return html`<section${attrs({ class: ['hero', (waysIn.length || withWays) && 'hero--with-ways', settle && 'hero--settle'], 'aria-labelledby': id })}>
     <div class="hero__media">${img(ctx, image, { decorative: true, eager: headingTag === 'h1' })}</div>
     <div class="container hero__content">
-      <p class="eyebrow eyebrow--on-dark">${stripDraft(eyebrow)}</p>
+      ${logo
+        ? brandLogo('stacked', { mono: true, label: ctx.site.name, className: 'hero__logo' })
+        : html`<p class="eyebrow eyebrow--on-dark">${stripDraft(eyebrow)}</p>`}
       ${readOut(headingTag, stripDraft(title), { id, className: 'hero__title' })}
       ${script
         ? isTagline(script)
