@@ -39,7 +39,7 @@ export function hero(ctx, { eyebrow, title, script, buttons = [], image, waysIn 
     <div class="hero__media">${media(ctx, image, { decorative: true, eager: headingTag === 'h1' })}</div>
     <div class="container hero__content">
       ${logo
-        ? brandLogo('stacked', { mono: true, label: ctx.site.name, className: 'hero__logo' })
+        ? brandLogo('stacked', { label: ctx.site.name, className: 'hero__logo' })
         : html`<p class="eyebrow eyebrow--on-dark">${stripDraft(eyebrow)}</p>`}
       ${readOut(headingTag, stripDraft(title), { id, className: 'hero__title' })}
       ${script

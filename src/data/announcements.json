@@ -12,7 +12,17 @@
       "branch": "all",
       "ministry": null,
       "media": "church-family",
-      "link": null
+      "link": null,
+      "body": [
+        {
+          "type": "p",
+          "text": "This is sample text showing how an announcement opens: a larger picture, the date and place, and the full details, without leaving the page."
+        },
+        {
+          "type": "p",
+          "text": "Real announcements will come from ChurchTrac or the website editor, with their own photos or a YouTube video."
+        }
+      ]
     },
     {
       "id": "sample-branch",
@@ -24,7 +34,17 @@
       "branch": "syokimau",
       "ministry": null,
       "media": "welcome",
-      "link": null
+      "link": null,
+      "body": [
+        {
+          "type": "p",
+          "text": "A sample announcement that belongs to one branch. It appears on that branch's page and on the home page."
+        },
+        {
+          "type": "p",
+          "text": "Tap anywhere outside this window, or the close button, to go back."
+        }
+      ]
     },
     {
       "id": "sample-ministry",
@@ -36,7 +56,13 @@
       "branch": "all",
       "ministry": "youth",
       "media": "https://youtu.be/6Sx2WvWeSMI",
-      "link": null
+      "link": null,
+      "body": [
+        {
+          "type": "p",
+          "text": "A sample announcement with a video. The video only loads from YouTube when you press play."
+        }
+      ]
     }
   ]
 }

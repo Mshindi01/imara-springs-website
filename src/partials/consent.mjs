@@ -6,7 +6,7 @@ import { icon } from './icon.mjs';
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
 /**
- * The cookie prompt (a small card, bottom left) + the settings dialog. Both start hidden;
+ * The cookie prompt (a screen-wide bar along the bottom, deep blue) + the settings dialog. Both start hidden;
  * ui/consent.js shows the card on a first visit and wires the buttons
  * (DESIGN_SYSTEM: consent). Copy: cookies.json. Without JS nothing shows and every
  * embed stays click-to-load.
@@ -15,14 +15,16 @@ import { icon } from './icon.mjs';
 export function consent(ctx) {
   const { prompt, settings } = ctx.data.cookies;
   return html`<section class="consent" data-consent hidden aria-labelledby="consent-title">
+    <div class="container consent__inner">
     <div class="consent__text">
       <h2 class="consent__title" id="consent-title">${icon('cookie')}${prompt.title}</h2>
       <p>${prompt.text} <a href="${url('/cookies/')}">Cookie policy</a></p>
     </div>
     <div class="consent__actions">
       <button type="button" class="btn btn--primary btn--sm" data-consent-accept>${prompt.accept}</button>
-      <button type="button" class="btn btn--outline btn--sm" data-consent-decline>${prompt.decline}</button>
+      <button type="button" class="btn btn--outline-on-dark btn--sm" data-consent-decline>${prompt.decline}</button>
       <button type="button" class="consent__settings" data-consent-settings>${prompt.settings}</button>
+    </div>
     </div>
   </section>
   <dialog class="modal modal--consent" id="cookie-settings" aria-labelledby="cookie-settings-title">

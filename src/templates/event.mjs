@@ -1,16 +1,15 @@
 // @ts-check
 /**
- * Generated event pages: /events/<id>/ from events.json, each with an "Add to
- * calendar" file (/events/<id>/event.ics) written at build time.
+ * Generated event pages: /events/<id>/ from events.json. (No "Add to calendar" file:
+ * removed 2026-12-01 at the church's request.)
  * See location.mjs for the template contract.
  */
 import { html } from '../lib/html.mjs';
 import { absoluteUrl } from '../lib/url.mjs';
 import { formatDate, formatTime, isKnown } from '../lib/format.mjs';
 import { icon } from '../partials/icon.mjs';
-import { button, arrowLink } from '../partials/button.mjs';
+import { arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
-import { icsEvent } from '../lib/ics.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -51,20 +50,6 @@ export function routes(ctx) {
             }),
       },
       render: (/** @type {BuildContext} */ c) => renderEvent(c, e),
-      files: [
-        {
-          name: 'event.ics',
-          content: icsEvent({
-            uid: `${e.id}@imarasprings`,
-            title: e.title,
-            description: e.summary,
-            start: e.start,
-            end: e.end,
-            location: venue || `${where}, ${ctx.site.name}`,
-            url: absoluteUrl(`/events/${e.id}/`),
-          }),
-        },
-      ],
     };
   });
 }
@@ -88,17 +73,7 @@ function renderEvent(ctx, e) {
       <div class="container container--narrow stack stack--lg">
         ${e.sample ? html`<p class="sample-note">${icon('info')} This is a sample event showing how event pages will look. Real events will come from ChurchTrac.</p>` : ''}
         <p class="event-detail__summary">${e.summary}</p>
-        <div class="cluster">
-          ${button({
-            label: 'Add to calendar',
-            href: `/events/${e.id}/event.ics`,
-            variant: 'secondary',
-            iconName: 'calendar',
-            extra: { download: `${e.id}.ics` },
-          })}
-          ${arrowLink({ label: 'All events', href: '/events/' })}
-        </div>
-        <p class="muted event-detail__note">The calendar file works with Google Calendar, Apple Calendar and Outlook. Nothing is shared with us.</p>
+        <p>${arrowLink({ label: 'All events', href: '/events/' })}</p>
       </div>
     </section>`;
 }

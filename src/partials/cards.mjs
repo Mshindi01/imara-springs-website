@@ -34,44 +34,58 @@ function branchName(ctx, slug) {
 }
 
 /**
- * Announcement card: media on top (a photo, or a YouTube video), chips, title, summary,
- * date, and "Read more" when the announcement has its own article (/news/<slug>/).
- *  - photo                → the photo (links to the article when there is one)
- *  - YouTube + article    → our thumbnail with a play badge, linking to the article
- *  - YouTube, no article  → a click-to-load player right in the card
- * Featured: deep, wide, media beside the text on larger screens.
+ * Announcement card: media on top (a photo, or a YouTube video's thumbnail with a play
+ * badge), chips, title, summary, date. The WHOLE CARD opens a modal (no new page):
+ * a large photo, or a click-to-load player for a video, then the chips, title, date,
+ * place, the full text (announcements.json "body": paragraphs), and the link if any.
+ * Without JS the full text shows on the card instead ("dialog" module).
+ * Featured: deep, and media beside the text when the card itself is wide.
  * @param {BuildContext} ctx
- * @param {Announcement & { media?: string | null }} a
+ * @param {Announcement & { media?: string | null, body?: { type: string, text?: string }[] }} a
  * @param {{ headingTag?: HeadingTag }} [opts]
  */
 export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
-  const article = articleHref(ctx, a.id);
-  const href = article ?? a.link;
-  const title = href ? html`<a class="card__link" href="${url(href)}">${a.title}</a>` : a.title;
+  const id = `ann-${a.id}`;
   const vid = a.media ? youtubeId(a.media) : null;
-  /** @type {unknown} */
-  let mediaHtml = '';
-  if (vid && !article) {
-    mediaHtml = html`<div class="card__media card__media--video">${videoFacade(ctx, { videoId: vid, title: a.title })}</div>`;
-  } else if (a.media) {
-    const still = vid ? videoThumb(vid) ?? 'sermon' : a.media;
-    mediaHtml = html`<div class="card__media">${img(ctx, still, { decorative: true, sizes: '(min-width: 1040px) 400px, (min-width: 760px) 50vw, 100vw' })}${
-      vid ? html`<span class="card__play" aria-hidden="true">${icon('play')}</span>` : ''
-    }</div>`;
-  }
-  return html`<article${attrs({ class: ['card', 'card--announcement', a.media && 'card--with-media', a.featured && 'card--featured'], 'data-branch': a.branch })}>
-    ${mediaHtml}
+  const still = vid ? videoThumb(vid) ?? 'sermon' : a.media;
+  const paragraphs = (a.body ?? []).filter((b) => b.type === 'p' && b.text).map((b) => stripDraft(b.text ?? ''));
+  const date = html`<time datetime="${isoDate(a.date)}">${formatDate(a.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time>`;
+  const chips = html`${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
+    <span class="chip">${branchName(ctx, a.branch)}</span>
+    ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
+
+  return html`<article${attrs({ class: ['card', 'card--announcement', still && 'card--with-media', a.featured && 'card--featured'], 'data-branch': a.branch, 'data-dialog-trigger': '' })}>
+    ${still
+      ? html`<div class="card__media">${img(ctx, still, { decorative: true, sizes: '(min-width: 1040px) 400px, (min-width: 760px) 50vw, 100vw' })}${
+          vid ? html`<span class="card__play" aria-hidden="true">${icon('play')}</span>` : ''
+        }</div>`
+      : ''}
     <div class="card__body">
-      <div class="card__chips">
-        ${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
-        <span class="chip">${branchName(ctx, a.branch)}</span>
-        ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
-      </div>
-      ${heading(headingTag, 'card__title', title)}
+      <div class="card__chips">${chips}</div>
+      ${heading(headingTag, 'card__title', html`<button type="button" class="card__open" data-dialog-open="${id}" aria-haspopup="dialog">${a.title}</button>`)}
       <p class="card__text">${a.summary}</p>
       <p class="card__meta">${icon('calendar')}<time datetime="${isoDate(a.date)}">${formatDate(a.date)}</time></p>
-      ${article ? html`<span class="card__more" aria-hidden="true">Read more ${icon('arrow-right')}</span>` : ''}
+      <span class="card__more" aria-hidden="true">Read more ${icon('arrow-right')}</span>
+      ${paragraphs.length ? html`<div class="card__full" data-dialog-fallback="${id}">${paragraphs.map((t) => html`<p>${t}</p>`)}</div>` : ''}
     </div>
+    <dialog class="modal modal--announcement" id="${id}" aria-labelledby="${id}-title">
+      <div class="ann-modal">
+        <button type="button" class="modal__close ann-modal__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
+        ${vid
+          ? html`<div class="ann-modal__media ann-modal__media--video">${videoFacade(ctx, { videoId: vid, title: a.title })}</div>`
+          : still
+            ? html`<div class="ann-modal__media">${img(ctx, /** @type {string} */ (still), { decorative: true, sizes: '(min-width: 760px) 720px, 100vw' })}</div>`
+            : ''}
+        <div class="ann-modal__body">
+          <p class="card__chips">${chips}</p>
+          <h2 class="modal__title ann-modal__title" id="${id}-title">${a.title}</h2>
+          <p class="ann-modal__meta">${icon('calendar')}${date}<span aria-hidden="true">·</span>${icon('map-pin')}${branchName(ctx, a.branch)}</p>
+          <p class="ann-modal__lead">${a.summary}</p>
+          ${paragraphs.map((t) => html`<p>${t}</p>`)}
+          ${a.link ? html`<p>${arrowLink({ label: 'Find out more', href: a.link })}</p>` : ''}
+        </div>
+      </div>
+    </dialog>
   </article>`;
 }
 

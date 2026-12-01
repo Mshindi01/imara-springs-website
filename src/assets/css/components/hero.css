@@ -85,13 +85,23 @@
     font-size: var(--fs-hero);
   }
 
-  /* The official stacked logo, white, in place of the eyebrow (home) */
+  /*
+   * The official stacked logo in FULL COLOUR (home), in place of the eyebrow. The logo's
+   * blue wordmark disappears on the deep hero, so it sits on a frosted white card, as it
+   * does on white in the brand kit: exact colours, always readable over photo or video.
+   */
   .hero__logo {
+    box-sizing: content-box;
     width: auto;
-    height: clamp(104px, 14vw, 156px);
+    height: clamp(92px, 11vw, 128px);
     margin-block-end: var(--space-3);
-    color: var(--white);
-    filter: drop-shadow(0 6px 24px color-mix(in srgb, var(--deep) 45%, transparent));
+    padding: clamp(14px, 1.6vw, 20px) clamp(20px, 2.4vw, 30px);
+    border: 1px solid color-mix(in srgb, var(--white) 60%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--white) 90%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--deep) 80%, transparent);
   }
 
   .hero__tagline {

@@ -173,19 +173,6 @@
     aspect-ratio: 16 / 9;
   }
 
-  .card__media--video {
-    overflow: visible;
-    background: none;
-  }
-
-  .card__media--video .facade__caption {
-    display: none; /* the card's own title says what it is */
-  }
-
-  .card__media--video .facade__frame {
-    border-radius: 0;
-  }
-
   .card__play {
     position: absolute;
     inset: 50% auto auto 50%;
@@ -245,6 +232,151 @@
       min-height: 100%;
       padding: var(--space-6);
     }
+  }
+
+  /* Announcement cards: the title is a button that opens the modal; it covers the card */
+  .card__open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .card__open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .card__open:focus-visible {
+    outline: none;
+  }
+
+  .card--announcement:has(.card__open:focus-visible) {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  html.js .card--announcement:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 50px -32px color-mix(in srgb, var(--deep) 55%, transparent);
+  }
+
+  html:not(.js) .card__open {
+    cursor: text;
+  }
+
+  html:not(.js) .card--announcement .card__more {
+    display: none;
+  }
+
+  .card__full {
+    display: grid;
+    gap: var(--space-2);
+    color: inherit;
+    font-size: var(--fs-small);
+  }
+
+  /* The announcement modal: a large picture (or video), then the full story */
+  .modal--announcement {
+    width: min(100% - 2 * var(--gutter), 46rem);
+    max-height: calc(100dvh - 2 * var(--gutter));
+    overflow: auto;
+  }
+
+  .ann-modal {
+    position: relative;
+  }
+
+  .ann-modal__close {
+    z-index: 3;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--white) 92%, transparent);
+    box-shadow: 0 6px 20px -8px color-mix(in srgb, var(--deep) 50%, transparent);
+  }
+
+  .ann-modal__media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--mist);
+  }
+
+  .ann-modal__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ann-modal__media--video {
+    aspect-ratio: auto;
+    background: var(--deep);
+  }
+
+  .ann-modal__media--video .facade__frame {
+    border-radius: 0;
+  }
+
+  .ann-modal__media--video .facade__caption {
+    padding: var(--space-2) var(--space-5) var(--space-3);
+    color: var(--on-deep);
+  }
+
+  .ann-modal__media--video .facade__title {
+    display: none; /* the modal has its own title */
+  }
+
+  /* Chips inside a modal keep their light style, even when the card behind is dark */
+  .modal .chip:not(.chip--accent, .chip--sample) {
+    background: var(--mist);
+    color: var(--deep);
+  }
+
+  .modal .chip.chip--sample {
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+
+  .ann-modal__body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-6) clamp(var(--space-5), 5vw, var(--space-7)) var(--space-7);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .ann-modal__title {
+    padding: 0;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    line-height: 1.15;
+  }
+
+  .ann-modal__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .ann-modal__meta .icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--green-700);
+  }
+
+  .ann-modal__lead {
+    color: var(--deep);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.55;
   }
 
   html.reduced-motion .article-gallery__item img {

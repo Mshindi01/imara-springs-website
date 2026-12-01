@@ -20,7 +20,7 @@ export function meta(_ctx) {
   return {
     title: 'Events',
     description: 'What’s coming up across Imara Springs Life Chapel: church-wide events, branch events and ministry gatherings, with dates you can add to your calendar.',
-    modules: ['read-out', 'chips'],
+    modules: ['read-out', 'chips', 'dialog', 'facade'],
   };
 }
 

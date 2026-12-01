@@ -103,8 +103,8 @@ export function liveOf(b) {
  */
 
 /**
- * Every announcement and ministry update that has a body gets its own page:
- * /news/<slug>/ (templates/article.mjs). Cards link there when one exists.
+ * Every ministry update that has a body gets its own page: /news/<slug>/
+ * (templates/article.mjs). (Announcements open in a modal instead: cards.mjs.)
  * In Part C these are CMS posts with a block editor (paragraph · image · YouTube).
  * @param {import('./types.mjs').BuildContext} ctx
  * @returns {Article[]}
@@ -126,7 +126,6 @@ export function articles(ctx) {
     sample: Boolean(x.sample),
   });
   return [
-    ...(d.announcements?.announcements ?? []).filter((/** @type {any} */ a) => Array.isArray(a.body) && a.body.length).map((/** @type {any} */ a) => from(a, 'announcement')),
     ...(d.posts?.posts ?? []).filter((/** @type {any} */ p) => Array.isArray(p.body) && p.body.length).map((/** @type {any} */ p) => from(p, 'update')),
   ];
 }
