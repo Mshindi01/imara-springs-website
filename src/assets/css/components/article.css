@@ -293,6 +293,11 @@
   }
 
   .ann-modal__close {
+    /* sticky: stays at the top while a long announcement or event scrolls */
+    position: sticky;
+    inset-block-start: var(--space-4);
+    display: grid;
+    margin: var(--space-4) var(--space-4) calc(-44px - var(--space-4)) auto;
     z-index: 3;
     border-color: transparent;
     background: color-mix(in srgb, var(--white) 92%, transparent);
