@@ -42,6 +42,7 @@ const MODULES = {
   reveal: './motion/reveal.js',
   'read-out': './motion/read-out.js',
   'write-on': './motion/write-on.js',
+  'count-up': './motion/count-up.js',
   drift: './motion/drift.js',
   carousel: './ui/carousel.js',
   dialog: './ui/dialog.js',

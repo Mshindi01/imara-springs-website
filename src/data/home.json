@@ -45,6 +45,21 @@
       "button": { "label": "Take your next step", "href": "/pillars/" }
     },
     {
+      "id": "metrics",
+      "visible": true,
+      "eyebrow": "Numbers speak",
+      "statement": "[Draft] Every number is a name: a life changed, a family made new, a church family growing across our four homes.",
+      "media": "church-family",
+      "items": [
+        {
+          "value": 500,
+          "suffix": "+",
+          "label": "Lives given to Christ",
+          "text": "[Draft] People who have said yes to Jesus with our church family, and are now taking their next steps with us."
+        }
+      ]
+    },
+    {
       "id": "new-here",
       "visible": true
     },

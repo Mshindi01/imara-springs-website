@@ -11,6 +11,7 @@ import { homeHero } from '../partials/sections/home-hero.mjs';
 import { homeWaysIn } from '../partials/sections/home-ways-in.mjs';
 import { homeSunday } from '../partials/sections/home-sunday.mjs';
 import { homePillars } from '../partials/sections/home-pillars.mjs';
+import { homeMetrics } from '../partials/sections/home-metrics.mjs';
 import { homeHappening } from '../partials/sections/home-happening.mjs';
 import { homeMissedSunday } from '../partials/sections/home-missed-sunday.mjs';
 import { homeMinistries } from '../partials/sections/home-ministries.mjs';
@@ -26,6 +27,7 @@ const SECTIONS = {
   'ways-in': homeWaysIn,
   sunday: homeSunday,
   pillars: homePillars,
+  metrics: homeMetrics,
   'new-here': (/** @type {BuildContext} */ ctx) => newHereBand(ctx),
   happening: homeHappening,
   'missed-sunday': homeMissedSunday,
@@ -46,7 +48,7 @@ export function meta(ctx) {
     bodyClass: 'page-home',
     description: ctx.data.home.meta.description,
     newHere: false, // Home places the band right after the pillars instead
-    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel'],
+    modules: ['read-out', 'write-on', 'pillar-circle', 'chips', 'carousel', 'count-up'],
     // JSON-LD: the site-wide Church comes from partials/head.mjs on every page
   };
 }
