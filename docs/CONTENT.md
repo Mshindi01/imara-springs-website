@@ -22,14 +22,15 @@
 ## 3. Pages & sections (from the approved sketch)
 
 ### Home `/`
-1. **Hero:** eyebrow "Imara Springs Life Chapel · One church, many homes", headline **"Find your place in God's family."** `[Draft]`, the script tagline *Fervent · Faithful · Fearless* (write-on), buttons **Get Connected** + **Find a location**.
+1. **Hero:** the **stacked logo** (white, centred; it replaced the eyebrow, 2026-12-01), headline **"Find your place in God's family."** `[Draft]`, the logo lettering *Fervent | Faithful | Fearless* (writes on letter by letter), buttons **Get Connected** + **Find a location**. Behind it: a photo **or** a YouTube video (silent, after cookie consent).
 2. **Ways in** (4 overlapping cards): I'm new here · Find a location · Watch a sermon (→ `/watch/`) · Give.
 3. **Join us this Sunday:** branch chips → `[service times] · [venue]` + "Directions & details" → the branch page.
 4. **Pillars circle** + "Connect. Follow. Belong. Grow." + **Take your next step** → `/pillars/`.
+4b. **Numbers speak** (metrics): a statement + glass cards with rolling numbers (**500+ lives given to Christ**); any number of items.
 5. **"New here?" band.**
 6. **What's happening:** 1 featured + 2 announcements (sample data labelled "from ChurchTrac" until Part C) + "Full calendar →".
 7. **Missed Sunday?** (deep band): "Every branch shares its own messages" + 4 branch buttons → `/locations/<slug>/#sermons`.
-8. **Our ministries** carousel (Children, Youth, Women, Men, Worship, Couples & Family: `[CONFIRM list]`).
+8. **Our ministries** carousel, with **I'd like to serve** (→ ChurchTrac, `[CONFIRM]` link) (Children, Youth, Women, Men, Worship, Couples & Family: `[CONFIRM list]`).
 9. **One church. Many homes.:** 4 location cards + the Kisima & Compassion stand-out cards.
 10. **Stories of changed lives:** a short intro + a socials grid (click-to-load embeds later).
 11. ~~Stay in the loop newsletter form~~ Removed (2026-11-23): the closing **Get Connected** call to action leads to I'm New, which already has the newsletter ("Get the welcome emails").

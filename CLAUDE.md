@@ -28,7 +28,7 @@ Hard rules for Part A:
 6. **Out of scope until Part C:** payment providers (PesaPal/Flutterwave/Stripe), paybills, the poster maker, the ChurchTrac announcements feed (Part A uses clearly-labelled sample announcements), and the newsletter backend (Part A has a styled form, not connected). **No WhatsApp group links, ever** (privacy).
 7. **Never invent facts:** names, times, venues, history, bios, numbers. Unknowns are `[CONFIRM]` placeholders, listed in `docs/PROGRESS.md`.
 8. **Accessibility:** WCAG 2.2 AA. Everything works without JS (motion is enhancement only). Auto-rotating content has a visible pause control.
-9. **Privacy:** no cookies or trackers in Part A, so no consent banner. Third-party embeds (YouTube, Google Maps, social) are **click-to-load** facades. Children only in consented photos, never named.
+9. **Privacy:** our own site sets no cookies and has no trackers. **Nothing third-party loads before consent or a click:** a cookie prompt (`partials/consent.mjs`, choice in `localStorage`) gates background videos; sermon players, the live player and maps stay **click-to-load** facades; YouTube thumbnails are our own copies (`npm run thumbs`). `/cookies/` and `/privacy/` describe exactly this. Children only in consented photos, never named.
 
 ## 3. Tech (Part A)
 
@@ -47,9 +47,9 @@ Hard rules for Part A:
 
 ```
 src/
-  pages/      index · im-new · pillars · locations/index · watch · ministries · events · give
+  pages/      index · im-new · pillars · locations/index · sermons · ministries · events · give · cookies
               about/index · about/our-people · about/resources · stories/index · privacy · 404
-  templates/  location.mjs (→ /locations/<slug>/)  story.mjs  event.mjs
+  templates/  location.mjs (→ /locations/<slug>/)  story.mjs  event.mjs  article.mjs (→ /news/<slug>/)
   partials/   layout head header footer nav-mega new-here-band cta-band cards pillar-circle carousel
               script-line word-reveal forms figure video-facade map-facade
   data/       site.json theme.json home.json pillars.json locations.json ministries.json events.json

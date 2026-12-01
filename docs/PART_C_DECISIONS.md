@@ -13,6 +13,8 @@ The preview website is a finished, fast, private draft. To turn on the features 
 | 7 | **Who edits the site** | Names and roles (e.g. the office edits events and announcements; branch admins edit their branch page; one person approves). The editor will include the **theme-of-the-year colours** screen. | ☐ |
 | 8 | **Poster maker** (optional) | A tool for making branded event posters from the website's events. Wanted? | ☐ |
 | 10 | **Live services** | The live player never plays by itself (decided: it starts when someone presses "Join live", so nothing loads from YouTube before that). Still to decide: who presses "Go live" for each branch? | ☐ |
+| 11 | **Events from Excel** | The editor will import events from an Excel sheet, then let you check and edit each one before posting. Who keeps the sheet, and can we agree one template (columns) for every branch? | ☐ |
+| 12 | **Photo sizes** | Every photo goes through a crop preview locked to where it appears. Who signs off on photos (one person, or each branch)? | ☐ |
 | 9 | **Ministry updates** | Short posts from each ministry (a few words, one or two photos, YouTube links), shown on the Ministries page and the branch page. Who may post for each ministry and branch, and should someone approve posts before they go live? | ☐ |
 
 **Before Part C starts we also need** the sign-off of the page list and wording, the photos (with consent for any children), and the service times, venues and pastors for each branch (see `QUESTIONS_FOR_THE_CHURCH.md`).

@@ -1,8 +1,23 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part B, round 2 done (2026-11-23). ⏸ Waiting for review.**
+> Updated at the end of every phase. **Current: Part B, phase 1 changes done (2026-12-01). ⏸ Waiting for review.**
 
 ## Done
+
+### Phase 1 changes (2026-12-01, the client's list via Dennis)
+- **Nav:** "Our Locations".
+- **Home hero:** the stacked logo (white, centred) replaces the eyebrow; the header logo fades out while it is on screen and returns on scroll (`ui/header.js` `heroLogo()`).
+- **Tagline fixed:** it no longer flashes; the logo lettering writes on **letter by letter** (the cached SVG is inlined; `motion/write-on.js`).
+- **Cookie prompt + /cookies/ + privacy rewrite:** `partials/consent.mjs`, `ui/consent.js`, `ui/consent-state.js` (`localStorage` "imara-consent", versioned); a footer "Cookie settings" button; `privacy.json` points rewritten; `check.mjs` fails on YouTube/Google iframes or YouTube images in built HTML.
+- **Media = photo or YouTube** (`partials/media.mjs` + `ui/bg-video.js`): a silent, looping, captionless background video after consent (pause button, off-screen pause, never with reduced motion), else our own thumbnail. Home hero, page heroes (`backdrop`, branch `heroMedia`), I'm New, pillar photos, story tiles, articles, metrics. `npm run thumbs` scans every YouTube link → `images/video/`. **Sample:** the home hero uses the CULTURAL SUNDAY video.
+- **Metrics "Numbers speak"** (below the pillars): media background, statement, glass cards; **500+ lives given to Christ**; digits roll in (`motion/count-up.js`). 1/2/3 items lay out by themselves.
+- **"I'd like to serve"** (`partials/serve-cta.mjs`): home ministries + `/ministries/`; a "coming soon" note until the ChurchTrac link is set.
+- **Articles** `/news/<slug>/` (`templates/article.mjs`, `lib/data.mjs` `articles()`): media hero, blocks (paragraph · image · YouTube), gallery (lightbox). One sample: the youth update.
+- **Announcement cards** with photos or YouTube (thumbnail + play badge → article; or a facade), "Read more"; the featured card uses a container query.
+- **Ministry calendar reel** (`partials/calendar-reel.mjs`, `ui/calendar-reel.js`): this month on a line, far cards faint, tap to centre, month arrows, "View full calendar" modal with location chips; "Coming up in January" while December is empty. Four more labelled sample January events.
+- **Sermon resources** (`partials/sermon-resources.mjs`): "Resources (n)" → modal → tap for description + Download. Sample: CULTURAL SUNDAY with a generated sample PDF.
+- **CMS plan** written up (ROADMAP "Phase 1 requests", LATER_CPANEL, PART_C_DECISIONS #11–12): photo-or-video slots, crop preview on every upload, Excel event import with review, block-editor articles, metrics, sermon resources.
+
 
 ### Round 3: leader modal, branch rows (2026-11-23)
 - **Leader modal is visual:** the photo fills the top ~65%; below it only the **word of encouragement** (plain text, no drop cap), signed with name and title (· branch for executive pastors). No story in the modal; `bio` stays in `people.json` for later. The green quote panel is gone. Without JS the card shows the whole word.
@@ -257,6 +272,11 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 42 | Ministry updates: real posts in Part C; until then the two samples (keep or remove) | `posts.json` |
 | 43 | A real hero photo (wide, calm at the top: the text now sits low) | `photos.json` → `home.json` / `theme.json` `heroImage` |
 | 44 | The designer's confirmation of the logo fonts | `fonts.css` |
+| 47 | The ChurchTrac **"I'd like to serve"** link | `site.json` `cta.serve.href` |
+| 48 | The **home hero media**: a photo or a YouTube video (the CULTURAL SUNDAY video is a sample) | `home.json` hero `image` |
+| 49 | Wording for the metrics statement and line ("Numbers speak"; `[Draft]`) and a photo/video behind it | `home.json` metrics |
+| 50 | Real photos for announcements; real articles (the youth update is a sample) | `announcements.json`, `posts.json` |
+| 51 | Real sermon resources (the two CULTURAL SUNDAY files are samples) | `locations.json` `youtube.latest[].resources` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
 
 ### Draft copy awaiting approval

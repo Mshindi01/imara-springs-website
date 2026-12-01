@@ -4,6 +4,23 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 10: phase 1 changes
+
+- **The menu** now says **"Our Locations"**.
+- **The home page opens with our logo**, large and centred. While it's on screen, the small logo at the top steps aside, then comes back as you scroll.
+- **"Fervent | Faithful | Fearless"** now writes itself on smoothly, letter by letter, in the logo's own handwriting.
+- **Photo or video, everywhere:** the big pictures (like the top of the home page) can now be a photo **or a YouTube video** that plays silently in the background. You can see a sample on the home page using *Cultural Sunday*.
+- **Cookies:** a small, friendly prompt asks visitors once. If they accept, background videos play; if not, they see a still picture. There's a new **Cookie policy** page and a **Cookie settings** link at the bottom of every page, and the **Privacy** page has been updated.
+- **"Numbers speak":** a new section on the home page with **500+ lives given to Christ**, the number rolling in like a counter. More numbers can be added any time and the layout adjusts.
+- **"I'd like to serve"** button on the home page and the Ministries page. Please send the ChurchTrac link it should open.
+- **Full-page news:** an announcement or ministry update can open as its own page with text, photos and a video. One sample is in place.
+- **Announcements** now show a photo or a video.
+- **A new ministry calendar:** this month's events sit on a line you can slide through; tap a faint one to bring it forward, or open **View full calendar** to see everything.
+- **Sermon resources:** a sermon can now carry notes, slides or study guides. Tap **Resources**, then a resource to see what it is and download it. *Cultural Sunday* has two samples.
+- **For the editing tools later:** every photo upload will show a crop preview, so you see exactly how it will look on the site, and events can be imported from an **Excel sheet**, then checked one by one before posting.
+
+---
+
 ## Update 9: a more personal Our People
 
 - Tap a leader's card and you now see **their photo large**, with **their word of encouragement** underneath, signed with their name. (Photos appear once each person has sent and approved one.)

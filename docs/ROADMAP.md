@@ -51,6 +51,16 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - Data: a `posts` table (id, title, body, date, branch, ministry, status, author) + `post_photos` + `post_videos`; `bin/import-part-a.php` imports `posts.json` (samples are skipped).
 - Later, optionally: a page per update (`/ministries/updates/<slug>/`) and an RSS feed.
 
+**Phase 1 requests (2026-12-01), for the CMS (C2/C3):**
+- **Every media slot is "Photo or YouTube video".** The editor offers both: upload a photo, or paste a YouTube link (the thumbnail is fetched and stored on our server automatically; the video plays silently in the background after visitor consent).
+- **Upload with crop preview, everywhere a photo goes in.** Each slot has a fixed shape (hero 16:9, cards 3:2 / 16:9, leader 5:4, round avatars 1:1, article images free). The cropper is locked to that shape and shows a live preview of the result on desktop and phone, with a focal point for responsive crops; the server makes the srcset sizes in WebP/AVIF and strips EXIF/GPS. The admin sees exactly what goes on the site before saving.
+- **Events from Excel:** an **Import** button takes an .xlsx/.csv (a downloadable template: title, date, start, end, branch, ministry, venue, summary, image). It maps the columns, flags errors and duplicates, then opens a **review screen** where each row can be edited one by one, and posted one at a time or all together. The same screen works for ChurchTrac imports (C3).
+- **Articles (news):** one post type for announcements and ministry updates: title, summary, media, branch + ministry tags, and a **block editor** (paragraph · image with caption · YouTube), plus an optional gallery; publish now or schedule. Each post gets `/news/<slug>/`.
+- **Metrics ("Numbers speak"):** add, remove and reorder items (value, prefix/suffix, label, line of text) and the section media; 1, 2 or 3 items lay themselves out.
+- **Sermons:** link (thumbnail fetched), title, date, and **resources** (upload a file or paste a link; title, type, description), shown in the sermon's resources modal.
+- **"I'd like to serve" link** (ChurchTrac) in the site settings; per branch later if needed.
+- **Cookie settings:** categories editable when analytics or other services are added; bumping the version asks everyone again.
+
 **Live services, planned for C2** (requested in round 2; Part A shows the layout with a sample on ImaraLIFE):
 - Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.
 - While set: the full-width live player on the branch page, a "Join live" button in its hero, and a "Join us live" card on `/sermons/`. **End live** clears it; it also clears itself after a set time (e.g. 4 hours) so a finished stream never stays up as "live".
@@ -77,3 +87,7 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 | 2026-11-23 | Lead pastors are always listed **Pst Muthengi, then Pst Aluma** |
 | 2026-11-23 | "Watch" is now **"Sermons"** (`/sermons/`; `/watch/` redirects) |
 | 2026-11-23 | Live services: a per-branch live link shows a full-width live player + a "Join us live" card on Sermons only while set. Always click-to-load: **no autoplay** (decided 2026-11-23) |
+| 2026-12-01 | **Cookie prompt + /cookies/** (the client: "let's not curtail ourselves"). Nothing third-party before consent; background YouTube videos only after "Videos & maps"; players and maps stay click-to-load |
+| 2026-12-01 | Media slots take a **photo or a YouTube video** (silent background loop after consent, with pause) |
+| 2026-12-01 | Home: the stacked logo in the hero (the header logo steps back over it), "Numbers speak" metrics (500+ lives given to Christ), "I'd like to serve" → ChurchTrac. Nav: "Our Locations" |
+| 2026-12-01 | Articles at /news/<slug>/ for announcements and ministry updates; the ministry calendar becomes a reel + full-calendar modal; sermons can carry resources |

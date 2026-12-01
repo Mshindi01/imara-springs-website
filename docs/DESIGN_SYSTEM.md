@@ -80,6 +80,16 @@ Self-hosted WOFF2 (Latin subset, `tools/subset-fonts.py`) with `font-display: sw
 - **Carousels:** our own (`ui/carousel.js`): scroll-snap track + prev/next + dots + counter, keyboard support, swipe, `aria-roledescription`, no autoplay unless stated.
 - **Facades:** YouTube and Google Maps load only on click (no cookies before the click).
 
+### Phase 1 components (2026-12-01)
+- **Media slot** (`partials/media.mjs`): a photo key → `img()`; a YouTube link → our thumbnail + a silent, looping background video after consent (`ui/bg-video.js`), with a round glass **Pause/Play** button in the section's bottom corner. Heroes with video get a steadier veil (`.hero:has(.bg-video)`).
+- **Cookie prompt** (`partials/consent.mjs`): a white card, bottom left (max 26rem), Accept (primary) · Decline (outline) · "Cookie settings" (text link) → a settings dialog with switches (`.switch`: a real checkbox drawn as track + thumb).
+- **Metrics** (`home-metrics.mjs`): full-width media under a deep veil; eyebrow left, statement right (≥ 900px); **glass cards** (7% white, 22% white border, 16px backdrop blur); numbers in Montserrat **300** at 3.75–7rem with a white → `--on-deep-accent` gradient; uppercase tracked label.
+- **Article** (`templates/article.mjs`): a 78svh media hero, chips (`.chip--on-dark`), read-out title; a narrow column at 1.125rem/1.8; rounded figures with captions; facade videos; a 4:3 gallery.
+- **Announcement card**: media on top (16:9) + a lime play badge for videos; the featured card puts media beside the text only when the card itself is ≥ 620px wide (container query).
+- **Calendar reel** (`partials/calendar-reel.mjs`): cards 340px on a scroll-snap line; `--d` (distance from the middle in card widths) → `scale(1 − min(d,2)·0.08)`, `opacity 1 − min(d,2.4)·0.3`, blur beyond 1; a month heading with round arrows; "View full calendar" (outline, small) → a 60rem modal.
+- **Sermon resources**: a glass pill "Resources (n)" on the deep band → a modal of `<details>` rows (leaf icon tile, title, type; opens to description + Download).
+- **Modals** always use their own colours, even inside dark sections.
+
 ### The pillars circle (signature component)
 Built from `src/partials/pillar-circle.mjs` + `assets/js/ui/pillar-circle.js` + CSS. Reference: `docs/reference/mariners-pillar-circle.png`.
 - An outer **photo ring** (a circle with a crossfading photo per pillar; two stacked layers so photos dissolve rather than cut), a white inner circle, and a **dashed orbit** with **4 dots at N/E/S/W** that are real `<button>`s labelled Connect (accent), Follow (blue), Belong (sky), Grow (teal). The centre shows an icon, the pillar name (serif) and a one-line tagline.
@@ -120,7 +130,10 @@ Real Imara Springs photos: worship, welcome teams, baptisms, small groups, kids 
    - Keyboard: arrow keys move between dots; Enter/Space selects.
 6. **`carousel.js`:** slides crossfade or slide with `--ease-in-out` 700ms; the active dot widens (10 → 28px).
 7. **`header.js`:** header shadow appears after scroll; mega-menus open with fade + 6px drop (250ms, `--ease-out`) while **the page behind softly blurs** (`.nav-scrim`, `backdrop-filter: blur(6px)` + a light deep tint, 250ms fade; the header and panels stay crisp); the mobile menu slides in (400ms).
-8. **Page transitions:** CSS `@view-transition { navigation: auto; }` with a soft 300ms crossfade where supported.
+8. **`count-up.js`:** odometer numbers: each digit is a 0–9 strip (twice over) that spins and settles (1.5s + 180ms per column, 90ms stagger, `--ease-out`) when half on screen; the real number stays in the DOM.
+9. **Tagline write-on** (`write-on.js`, `[data-write-on-art]`): the logo lettering's letters wipe in left to right with a small rise (420ms each, 60ms apart, a breath at each divider); pre-hidden from first paint, so no flash.
+10. **`calendar-reel.js`** and **`bg-video.js`**: see "Phase 1 components" above.
+11. **Page transitions:** CSS `@view-transition { navigation: auto; }` with a soft 300ms crossfade where supported.
 
 **Reduced motion:** every module checks `matchMedia('(prefers-reduced-motion: reduce)')`. There's no auto-advance, no write-on (text shows immediately), no read-out (text shows immediately), crossfades become instant, and orbit rotation stops. **No JS:** all content is visible; the pillars render as four stacked sections.
 
