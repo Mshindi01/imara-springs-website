@@ -13,6 +13,31 @@
     color: var(--on-deep);
   }
 
+  /* A photo or silent background video behind the hero, under the deep gradient */
+  .page-hero__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .page-hero__backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .page-hero--media {
+    background: var(--deep);
+  }
+
+  .page-hero--media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, color-mix(in srgb, var(--deep) 94%, transparent) 25%, color-mix(in srgb, var(--deep) 55%, transparent));
+  }
+
   .page-hero__inner {
     display: grid;
     justify-items: start;

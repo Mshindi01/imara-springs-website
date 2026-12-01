@@ -11,7 +11,8 @@
       "eyebrow": "Imara Springs Life Chapel · One church, many homes",
       "title": "[Draft] Find your place in God's family.",
       "script": "Fervent · Faithful · Fearless",
-      "image": null,
+      "image": "https://youtu.be/6Sx2WvWeSMI",
+      "imageNote": "Sample: a YouTube link here plays silently behind the hero after visitors accept cookies; a photo key shows a photo. Swap for the real hero media.",
       "buttons": [
         { "label": "Get Connected", "href": "/im-new/", "variant": "primary" },
         { "label": "Find a location", "href": "/locations/", "variant": "outline" }

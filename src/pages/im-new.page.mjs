@@ -9,7 +9,8 @@ import { url } from '../lib/url.mjs';
 import { stripDraft } from '../lib/format.mjs';
 import { icon } from '../partials/icon.mjs';
 import { button } from '../partials/button.mjs';
-import { img } from '../partials/figure.mjs';
+
+import { media } from '../partials/media.mjs';
 import { readOut } from '../partials/word-reveal.mjs';
 import { scriptLine } from '../partials/script-line.mjs';
 import { carousel } from '../partials/carousel.mjs';
@@ -35,7 +36,7 @@ export function render(ctx) {
   const [arrive, worship, kids, stay] = firstSunday.slides;
   const slides = [
     html`<div class="fs-slide fs-slide--overlay">
-      ${img(ctx, arrive.image, { decorative: true })}
+      ${media(ctx, arrive.image, { decorative: true })}
       <div class="fs-slide__text">
         <p class="eyebrow eyebrow--on-dark">${arrive.eyebrow}</p>
         <h3 class="fs-slide__title">${arrive.title}</h3>
@@ -48,7 +49,7 @@ export function render(ctx) {
         <h3 class="fs-slide__title">${worship.title}</h3>
         <p>${stripDraft(worship.text)}</p>
       </div>
-      <div class="fs-slide__media">${img(ctx, worship.image, { decorative: true })}</div>
+      <div class="fs-slide__media">${media(ctx, worship.image, { decorative: true })}</div>
     </div>`,
     html`<div class="fs-slide fs-slide--split fs-slide--reverse">
       <div class="fs-slide__text">
@@ -56,7 +57,7 @@ export function render(ctx) {
         <h3 class="fs-slide__title">${kids.title}</h3>
         <p>${stripDraft(kids.text)}</p>
       </div>
-      <div class="fs-slide__media">${img(ctx, kids.image, { decorative: true })}</div>
+      <div class="fs-slide__media">${media(ctx, kids.image, { decorative: true })}</div>
     </div>`,
     html`<div class="fs-slide fs-slide--deep">
       <span class="fs-slide__orbit" aria-hidden="true"></span>
@@ -81,7 +82,7 @@ export function render(ctx) {
         </div>
         <div class="new-hero__photo">
           ${pillarDeco()}
-          <div class="new-hero__circle">${img(ctx, hero.image, { eager: true })}</div>
+          <div class="new-hero__circle">${media(ctx, hero.image, { eager: true })}</div>
         </div>
       </div>
     </section>

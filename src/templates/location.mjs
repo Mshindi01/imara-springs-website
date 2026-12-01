@@ -25,6 +25,7 @@ import { videoFacade } from '../partials/video-facade.mjs';
 import { personCard, announcementCard, leaderCard, ministryTile, postCard } from '../partials/cards.mjs';
 import { modal } from '../partials/dialog.mjs';
 import { livePlayer } from '../partials/live-player.mjs';
+import { media } from '../partials/media.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -89,6 +90,7 @@ function renderBranch(ctx, b) {
   const live = liveOf(b);
   return html`${pageHero({
       className: 'page-hero--branch',
+      backdrop: b.heroMedia ? media(ctx, b.heroMedia, { decorative: true, eager: true }) : undefined,
       eyebrow: isKnown(b.area) && b.area !== b.name ? `${copy.eyebrow} · ${b.area}` : copy.eyebrow,
       title: b.name,
       lead: isKnown(b.welcome) ? b.welcome : copy.welcomeFallback,

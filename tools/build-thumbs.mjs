@@ -1,12 +1,13 @@
 // @ts-check
 /**
- * Sermon thumbnails, self-hosted (dev time only; the images are committed):
- *   locations.json branches[].youtube.latest[].id  →  src/assets/images/sermons/<id>.jpg
+ * YouTube thumbnails, self-hosted (dev time only; the images are committed):
+ *   every YouTube link or sermon id in src/data/*.json  →  src/assets/images/video/<id>.jpg
+ *   (sermons, live links, and media slots that hold a video: heroes, articles, announcements)
  *
- * Why: the sermon players are click-to-load (PRIVACY.md §2). Showing YouTube's own
- * thumbnail (i.ytimg.com) would contact YouTube on page load, so we download each
- * thumbnail once, here, and serve our own copy. The facade then shows the real
- * thumbnail and still loads nothing from YouTube until someone presses play.
+ * Why: nothing loads from YouTube before consent or a click (PRIVACY.md §2). Showing
+ * YouTube's own thumbnail (i.ytimg.com) would contact YouTube on page load, so we
+ * download each thumbnail once, here, and serve our own copy: the sermon facades and
+ * the stills of background videos (partials/media.mjs) use it.
  *
  * Tries maxresdefault (1280×720), then hq720, then hqdefault. When Python + Pillow are
  * installed the image is resized to 960px wide (≈ 60–120 KB); otherwise it is kept as is.
@@ -20,8 +21,9 @@ import { existsSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, loadData } from './lib/shared.mjs';
+import { youtubeId } from '../src/lib/youtube.mjs';
 
-const OUT = join(ROOT, 'src/assets/images/sermons');
+const OUT = join(ROOT, 'src/assets/images/video');
 const SIZES = ['maxresdefault', 'hq720', 'hqdefault'];
 const force = process.argv.includes('--force');
 
@@ -45,8 +47,27 @@ function shrink(file) {
 }
 
 async function main() {
-  const { locations } = await loadData();
-  const ids = [...new Set(locations.branches.flatMap((/** @type {any} */ b) => (b.youtube?.latest ?? []).map((/** @type {any} */ v) => v.id)).filter(Boolean))];
+  const data = await loadData();
+  /** @type {Set<string>} */
+  const found = new Set();
+  // Walk every data file: sermon ids ({ "id": "…" } inside youtube.latest) and any string that is a YouTube link.
+  const walk = (/** @type {unknown} */ value, /** @type {boolean} */ sermons = false) => {
+    if (typeof value === 'string') {
+      if (/youtu.?be/i.test(value)) {
+        const id = youtubeId(value);
+        if (id) found.add(id);
+      }
+    } else if (Array.isArray(value)) {
+      value.forEach((v) => walk(v, sermons));
+    } else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) {
+        if (sermons && k === 'id' && typeof v === 'string') found.add(v);
+        else walk(v, sermons || k === 'latest');
+      }
+    }
+  };
+  walk(data);
+  const ids = [...found];
   await mkdir(OUT, { recursive: true });
   let added = 0;
   for (const id of ids) {
@@ -62,7 +83,7 @@ async function main() {
     console.log(`  + ${id}.jpg (${got.size}${resized ? ', resized' : ''}, ${Math.round(statSync(file).size / 1024)} KB)`);
     added++;
   }
-  console.log(`✓ thumbs: ${added} new, ${ids.length} sermon${ids.length === 1 ? '' : 's'} in locations.json → src/assets/images/sermons/`);
+  console.log(`✓ thumbs: ${added} new, ${ids.length} video${ids.length === 1 ? '' : 's'} in src/data → src/assets/images/video/`);
 }
 
 main().catch((err) => {

@@ -21,7 +21,7 @@ import { consent } from './consent.mjs';
  */
 export function layout({ ctx, meta, body, is404 = false }) {
   const chrome = meta.chrome !== false;
-  const modules = new Set([...(chrome ? ['header', 'reveal', 'consent'] : []), ...(meta.modules ?? [])]);
+  const modules = new Set([...(chrome ? ['header', 'reveal', 'consent', 'bg-video'] : []), ...(meta.modules ?? [])]);
   const showNewHere = chrome && meta.newHere !== false && ctx.route !== '/im-new/';
 
   return html`<!doctype html>

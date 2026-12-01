@@ -89,6 +89,7 @@ const LAZY = {
   // the opener button stays hidden until the module runs, so watch a visible element:
   // an inline fallback, or a card that opens a dialog (leader cards)
   dialog: '[data-dialog-fallback], [data-dialog-trigger]',
+  'bg-video': '[data-bg-video]',
 };
 
 /** @param {string} name @param {string} path */

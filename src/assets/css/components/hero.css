@@ -63,6 +63,16 @@
         color-mix(in srgb, var(--deep) 96%, transparent) 100%);
   }
 
+  /* Video (or any busy footage) behind the hero: a steadier veil so the logo and text read */
+  .hero:has(.bg-video) .hero__media::after {
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--deep) 55%, transparent) 0%,
+        color-mix(in srgb, var(--deep) 50%, transparent) 35%,
+        color-mix(in srgb, var(--deep) 78%, transparent) 62%,
+        color-mix(in srgb, var(--deep) 94%, transparent) 100%);
+  }
+
   .hero__content {
     display: grid;
     justify-items: center;

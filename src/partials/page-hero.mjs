@@ -15,11 +15,14 @@ import { breadcrumbs } from './ui.mjs';
  *
  * @param {{ eyebrow?: string, title: string, lead?: string, crumbs?: { label: string, href?: string }[],
  *           facts?: { icon: string, label: string, value: unknown }[], buttons?: ButtonProps[],
- *           id?: string, className?: string }} props
+ *           id?: string, className?: string, backdrop?: unknown }} props
  *   facts: label is for screen readers (the icon stands in for it visually)
+ *   backdrop: optional media behind the hero (a photo or a silent background video:
+ *     pass media(ctx, key) from partials/media.mjs); the deep gradient lies over it
  */
-export function pageHero({ eyebrow, title, lead, crumbs, facts = [], buttons = [], id = 'page-title', className }) {
-  return html`<section${attrs({ class: ['page-hero', className], 'aria-labelledby': id })}>
+export function pageHero({ eyebrow, title, lead, crumbs, facts = [], buttons = [], id = 'page-title', className, backdrop }) {
+  return html`<section${attrs({ class: ['page-hero', className, backdrop && 'page-hero--media'], 'aria-labelledby': id })}>
+    ${backdrop ? html`<div class="page-hero__backdrop">${backdrop}</div>` : ''}
     <div class="page-hero__orbit" aria-hidden="true"><span></span><span></span></div>
     <div class="container page-hero__inner">
       ${crumbs?.length ? breadcrumbs(crumbs) : ''}

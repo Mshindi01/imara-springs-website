@@ -3,14 +3,14 @@ import { html, attrs } from '../lib/html.mjs';
 import { isKnown } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
-import { hasAsset } from '../lib/url.mjs';
+import { videoThumb } from './media.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
 /**
  * A click-to-load YouTube player (PRIVACY.md §2). Nothing loads from YouTube
  * until the visitor presses play; then ui/facade.js swaps in a youtube-nocookie.com
- * iframe. The thumbnail is OUR copy (images/sermons/<id>.jpg, downloaded once by
+ * iframe. The thumbnail is OUR copy (images/video/<id>.jpg, downloaded once by
  * `npm run thumbs`), so showing it contacts nobody; without one, the poster placeholder.
  *  - unknown video id → a "coming soon" state with a channel link when known
  *  - demo: true → pressing play only shows a note (styleguide)
@@ -19,8 +19,7 @@ import { hasAsset } from '../lib/url.mjs';
  */
 export function videoFacade(ctx, { videoId, title, channelUrl, poster = 'sermon', demo = false }) {
   const ready = demo || isKnown(videoId);
-  const thumb = !demo && isKnown(videoId) ? `images/sermons/${videoId}.jpg` : '';
-  const picture = thumb && hasAsset(thumb) ? thumb : poster;
+  const picture = (!demo && isKnown(videoId) && videoThumb(/** @type {string} */ (videoId))) || poster;
   return html`<figure${attrs({
     class: ['facade', 'facade--video', !ready && 'facade--empty'],
     'data-facade': ready ? 'youtube' : null,

@@ -4,7 +4,8 @@ import { url, asset } from '../lib/url.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { button } from './button.mjs';
-import { img, resolveImage } from './figure.mjs';
+import { resolveImage } from './figure.mjs';
+import { media } from './media.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Pillar} Pillar */
@@ -70,7 +71,7 @@ function pillarDetail(ctx, p, page, index) {
           const alt = placeholder ? `${p.name}: photo coming soon` : image.alt;
           return html`<li class="pillar-gallery__item pillar-gallery__item--${n + 1}">
             <a class="pillar-gallery__link" href="${asset(image.src)}" data-lightbox="${p.slug}" data-caption="${alt}">
-              ${img(ctx, key, { alt })}
+              ${media(ctx, key, { alt })}
               <span class="sr-only"> (view larger)</span>
             </a>
           </li>`;

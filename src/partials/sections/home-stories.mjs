@@ -2,7 +2,8 @@
 import { html } from '../../lib/html.mjs';
 import { stripDraft } from '../../lib/format.mjs';
 import { arrowLink } from '../button.mjs';
-import { img } from '../figure.mjs';
+
+import { media } from '../media.mjs';
 
 /**
  * 10 · Stories of changed lives: intro + a 6-tile grid. Placeholders in Part A;
@@ -20,7 +21,7 @@ export function homeStories(ctx, s) {
         <p>${arrowLink({ label: s.link.label, href: s.link.href })}</p>
       </div>
       <ul class="home-stories__tiles" role="list" aria-label="Story photos (coming soon)" data-reveal-stagger>
-        ${s.tiles.map((/** @type {string} */ key) => html`<li class="home-stories__tile">${img(ctx, key, { decorative: true })}</li>`)}
+        ${s.tiles.map((/** @type {string} */ key) => html`<li class="home-stories__tile">${media(ctx, key, { decorative: true })}</li>`)}
       </ul>
     </div>
   </section>`;
