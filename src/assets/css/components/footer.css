@@ -49,10 +49,14 @@
     height: 52px;
   }
 
-  /* The footer logo in full colour; a crisp thin light edge lifts the blue wordmark off the deep */
+  /* The footer logo: icon in colour, lettering white */
   .brand--colour-on-dark .brand__logo {
     height: 60px;
-    filter: drop-shadow(0 0 .5px color-mix(in srgb, var(--white) 85%, transparent));
+  }
+
+  /* like the home hero: the icon keeps its colours, the lettering is white */
+  .brand--colour-on-dark .logo__text {
+    fill: var(--white);
   }
 
   .site-footer__tagline {
