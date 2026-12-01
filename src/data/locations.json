@@ -25,7 +25,26 @@
       "youtube": {
         "channelUrl": "https://www.youtube.com/@ImaraLIFEchapel",
         "latest": [
-          { "id": "6Sx2WvWeSMI", "title": "CULTURAL SUNDAY" }
+          {
+            "id": "6Sx2WvWeSMI",
+            "title": "CULTURAL SUNDAY",
+            "resources": [
+              {
+                "title": "Sample: sermon notes",
+                "type": "PDF",
+                "description": "A sample of how a sermon resource appears: a short line about what's inside, for example the main points and Bible passages from Sunday's message, to read again during the week.",
+                "file": "docs/samples/sample-sermon-notes.pdf",
+                "sample": true
+              },
+              {
+                "title": "Sample: small group questions",
+                "type": "PDF",
+                "description": "Another sample: questions for small groups or families to talk through together after the service.",
+                "file": "docs/samples/sample-sermon-notes.pdf",
+                "sample": true
+              }
+            ]
+          }
         ]
       },
       "live": {

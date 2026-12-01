@@ -35,6 +35,15 @@
     line-height: 1.15;
   }
 
+  /* A modal sits on white even when it lives inside a dark section */
+  .modal :is(.modal__title, h2, h3) {
+    color: var(--deep);
+  }
+
+  .modal .eyebrow {
+    color: var(--green-700);
+  }
+
   .modal__body {
     color: var(--muted);
     font-size: 1.0625rem;

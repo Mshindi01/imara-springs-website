@@ -1,0 +1,38 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 453 >>
+stream
+BT /F1 20 Tf 72 760 Td (Sample sermon notes) Tj ET
+BT /F1 12 Tf 72 736 Td (Imara Springs Life Chapel) Tj ET
+BT /F1 12 Tf 72 712 Td () Tj ET
+BT /F1 12 Tf 72 688 Td (This is a SAMPLE file. It shows how sermon resources work on the website:) Tj ET
+BT /F1 12 Tf 72 664 Td (tap a resource to read what it is, then download it.) Tj ET
+BT /F1 12 Tf 72 640 Td () Tj ET
+BT /F1 12 Tf 72 616 Td (Real notes, slides and study guides will replace this sample.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000745 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+815
+%%EOF

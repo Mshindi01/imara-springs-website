@@ -26,6 +26,7 @@ import { personCard, announcementCard, leaderCard, ministryTile, postCard } from
 import { modal } from '../partials/dialog.mjs';
 import { livePlayer } from '../partials/live-player.mjs';
 import { media } from '../partials/media.mjs';
+import { sermonResources } from '../partials/sermon-resources.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -196,7 +197,10 @@ function sermons(ctx, b, copy) {
       <ul class="branch-sermons__list" role="list" tabindex="0" aria-labelledby="sermons-title" data-reveal-stagger>
         ${SERMON_SLOTS.map((slot, i) => {
           const v = b.youtube.latest[i];
-          return html`<li>${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}</li>`;
+          return html`<li class="branch-sermons__item">
+            ${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}
+            ${v ? sermonResources({ id: `${b.slug}-${i}`, title: v.title, resources: /** @type {any} */ (v).resources ?? [] }) : ''}
+          </li>`;
         })}
       </ul>
     </div>

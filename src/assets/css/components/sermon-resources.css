@@ -1,0 +1,150 @@
+/*
+ * Sermon resources (partials/sermon-resources.mjs): a "Resources (n)" button under a
+ * sermon opens a modal; each resource is a native <details>: tap to see what it is and
+ * the Download button. Without JS the same list sits inline under the sermon.
+ */
+
+@layer components {
+  .sermon-res {
+    margin-block-start: var(--space-3);
+  }
+
+  .sermon-res__open,
+  .sermon-res__inline > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 40px;
+    padding: .35rem .9rem;
+    border: 1px solid color-mix(in srgb, var(--white) 35%, transparent);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--white) 8%, transparent);
+    color: var(--white);
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sermon-res__inline > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sermon-res__open:hover {
+    background: color-mix(in srgb, var(--white) 16%, transparent);
+  }
+
+  .sermon-res__open .icon,
+  .sermon-res__inline > summary .icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--on-deep-accent);
+  }
+
+  .sermon-res__inline[open] > .res-list {
+    margin-block-start: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  /* The list (modal, or inline without JS) */
+  .modal--resources {
+    width: min(100% - 2 * var(--gutter), 34rem);
+    max-height: calc(100dvh - 2 * var(--gutter));
+    overflow: auto;
+  }
+
+  .res-list {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .res-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--ink);
+    transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+
+  .res-item[open] {
+    border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
+    box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--deep) 50%, transparent);
+  }
+
+  .res-item__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .res-item__head::-webkit-details-marker {
+    display: none;
+  }
+
+  .res-item__head:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+
+  .res-item__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+
+  .res-item__icon .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .res-item__name {
+    display: grid;
+  }
+
+  .res-item__title {
+    color: var(--deep);
+    font-weight: 700;
+  }
+
+  .res-item__type {
+    color: var(--muted);
+    font-size: .8125rem;
+  }
+
+  .res-item__chevron {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--muted);
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .res-item[open] .res-item__chevron {
+    transform: rotate(180deg);
+  }
+
+  .res-item__body {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    padding: 0 var(--space-4) var(--space-4) calc(var(--space-4) + 2.5rem + var(--space-3));
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
+  html.reduced-motion .res-item,
+  html.reduced-motion .res-item__chevron {
+    transition: none;
+  }
+}

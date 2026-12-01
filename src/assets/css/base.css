@@ -183,7 +183,7 @@
 
   /* Eyebrows on deep surfaces must stay readable (green-700 on deep fails contrast). */
   .eyebrow--on-dark,
-  :is(.section--deep, .hero, .card--featured, .card--family, .sg-slide--deep, .sg-slide--overlay, .cta-band__card) .eyebrow {
+  :is(.section--deep, .hero, .card--featured, .card--family, .sg-slide--deep, .sg-slide--overlay, .cta-band__card) .eyebrow:not(.modal .eyebrow) {
     color: var(--on-deep-accent);
   }
 
