@@ -159,8 +159,9 @@
    * rule, their word, the bio and family. Photo on top on phones.
    */
   .modal--profile {
-    width: min(100% - 2 * var(--gutter), 62rem);
+    width: min(100% - 2 * var(--gutter), 68rem); /* roomy: about 10% wider than before */
     max-height: calc(100dvh - 2 * var(--gutter));
+    overflow-x: hidden; /* never sideways */
     overflow-y: auto;
   }
 
@@ -174,6 +175,7 @@
     .profile {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       align-items: stretch;
+      min-height: min(640px, calc(100dvh - 2 * var(--gutter))); /* a little longer too */
     }
   }
 
@@ -247,8 +249,11 @@
   @media (min-width: 860px) {
     .profile__photo {
       order: 0;
+      /* stretch to the row's height, inside its margin (no fixed shape, so a long bio
+         can't push the modal wider) */
       height: auto;
-      aspect-ratio: 4 / 5;
+      min-height: 0;
+      align-self: stretch;
       margin: var(--space-6) var(--space-6) var(--space-6) 0;
       border-radius: var(--radius);
       box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--deep) 55%, transparent);
@@ -373,11 +378,7 @@
     gap: var(--space-5);
   }
 
-  @media (min-width: 900px) {
-    .team-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
+  /* each team on its own full-width row */
 
   .team-card {
     position: relative;
@@ -392,7 +393,8 @@
 
   .team-card__media {
     grid-area: 1 / 1;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 21 / 9; /* wide and big: the whole container width */
+    min-height: 260px;
     overflow: hidden;
   }
 
@@ -407,31 +409,21 @@
     grid-area: 1 / 1;
     z-index: 1;
     display: grid;
-    align-content: end;
-    justify-items: start;
-    gap: var(--space-2);
-    padding: var(--space-5) var(--space-6);
-    background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--deep) 90%, transparent));
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--deep) 60%, transparent), transparent),
+      color-mix(in srgb, var(--deep) 30%, transparent);
+    text-align: center;
   }
 
   .team-card__name {
     color: var(--white);
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
-  }
-
-  .team-card__count {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--on-deep);
-    font-size: var(--fs-small);
-    font-weight: 600;
-  }
-
-  .team-card__count .icon {
-    width: 1rem;
-    height: 1rem;
-    color: var(--on-deep-accent);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: .02em;
+    text-transform: uppercase;
   }
 
   .team-card__open {
@@ -490,6 +482,9 @@
   /* The wide modal */
   .modal--team {
     width: min(100% - 2 * var(--gutter), 64rem);
+    max-height: calc(100dvh - 2 * var(--gutter));
+    overflow-x: hidden;
+    overflow-y: auto; /* long teams scroll */
   }
 
   .team-modal {
@@ -497,6 +492,11 @@
   }
 
   .team-modal__close {
+    /* sticky: stays at the top while a long team list scrolls */
+    position: sticky;
+    inset-block-start: var(--space-4);
+    display: grid;
+    margin: var(--space-4) var(--space-4) calc(-44px - var(--space-4)) auto;
     z-index: 3;
     border-color: transparent;
     background: color-mix(in srgb, var(--white) 92%, transparent);

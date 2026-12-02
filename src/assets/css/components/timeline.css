@@ -139,61 +139,136 @@
     background: var(--accent);
   }
 
+  /*
+   * An event (like the reference): a dashed stem from the dot to the year and title, and
+   * a round photo popping out of a disc in the line's colour. Above or below the line.
+   */
   .tl__card {
     position: absolute;
     inset-inline-start: 50%;
-    display: grid;
-    gap: .2rem;
-    width: calc(var(--col) - 24px);
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(var(--col) - 30px);
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--deep);
     font: inherit;
     text-align: center;
     cursor: pointer;
     transform: translateX(-50%);
-    transition: box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
-  }
-
-  /* the merger: its card starts at the join and runs right, below the line */
-  .tl__event--merger .tl__card {
-    inset-inline-start: calc(50% + 18px);
-    inset-block-start: 22px;
-    transform: none;
-    text-align: start;
-  }
-
-  .tl.is-enhanced .tl__event--merger .tl__card {
-    transform: scale(calc(1 - min(var(--d), 2) * .06));
-    transform-origin: 0 0;
   }
 
   .is-above .tl__card {
-    inset-block-end: 20px;
+    inset-block-end: 12px;
+    flex-direction: column-reverse; /* stem at the bottom, then the label, then the photo */
   }
 
   .is-below .tl__card {
-    inset-block-start: 20px;
+    inset-block-start: 12px;
+  }
+
+  .tl__stem {
+    width: 0;
+    height: 34px;
+    border-inline-start: 2px dashed color-mix(in srgb, var(--lane) 70%, var(--line));
+  }
+
+  .tl__label {
+    display: grid;
+    gap: .15rem;
+    padding: var(--space-2) 0;
   }
 
   .tl__year {
-    color: var(--green-700);
-    font-size: .75rem;
+    color: var(--lane);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
     font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+
+  .tl__event--merged .tl__year,
+  .tl__event--merger .tl__year {
+    color: var(--green-700);
   }
 
   .tl__title {
-    font-weight: 700;
-    line-height: 1.3;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  /* the round photo, popping out of a colour disc */
+  .tl__photo {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin-block: var(--space-1);
+    transform: translateX(22px);
+  }
+
+  .is-below .tl__photo {
+    transform: translateX(-22px);
+  }
+
+  .tl__photo::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-block-start: -14px;
+    inset-inline-end: -18px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--lane);
+  }
+
+  .is-below .tl__photo::before {
+    inset-block-start: auto;
+    inset-block-end: -14px;
+    inset-inline-start: -18px;
+    inset-inline-end: auto;
+  }
+
+  .tl__photo img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border: 4px solid var(--white);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--deep) 60%, transparent);
+    transition: transform 400ms var(--ease-out);
+  }
+
+  .tl__card:hover .tl__photo img,
+  .is-centre .tl__photo img {
+    transform: scale(1.06);
   }
 
   .tl__card:focus-visible {
     outline: 3px solid var(--blue);
-    outline-offset: 3px;
+    outline-offset: 6px;
+    border-radius: var(--radius);
+  }
+
+  /* the merger: its label runs to the right of the join, below the line */
+  .tl__event--merger .tl__card {
+    inset-inline-start: calc(50% + 16px);
+    inset-block-start: 14px;
+    inset-block-end: auto;
+    align-items: flex-start;
+    text-align: start;
+    transform: none;
+  }
+
+  .tl__event--merger .tl__stem {
+    display: none;
   }
 
   /* Far from the middle: smaller, greyish and faint */
@@ -201,19 +276,28 @@
     opacity: calc(1 - min(var(--d), 3) * .22);
     filter: grayscale(calc(min(var(--d), 1.5) * .66));
     transform: translateX(-50%) scale(calc(1 - min(var(--d), 2) * .06));
+    transition: filter 300ms var(--ease-out);
+  }
+
+  .tl.is-enhanced .tl__event--merger .tl__card {
+    transform: scale(calc(1 - min(var(--d), 2) * .06));
+    transform-origin: 0 0;
   }
 
   .tl.is-enhanced .tl__event:not(.is-centre) .tl__dot {
     opacity: calc(1 - min(var(--d), 3) * .2);
   }
 
-  .tl.is-enhanced .is-centre .tl__card {
-    border-color: var(--lane);
-    box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--deep) 55%, transparent);
-  }
-
   html.reduced-motion .tl.is-enhanced .tl__card {
     transform: translateX(-50%);
+    transition: none;
+  }
+
+  html.reduced-motion .tl.is-enhanced .tl__event--merger .tl__card {
+    transform: none;
+  }
+
+  html.reduced-motion .tl__photo img {
     transition: none;
   }
 

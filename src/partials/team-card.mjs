@@ -13,8 +13,8 @@ import { img } from './figure.mjs';
  */
 
 /**
- * A team as one WIDE photo card (branch pages): the photo with the team's name over it
- * and how many people are in it. Tapping it opens a wide modal: the photo across the
+ * A team as one WIDE, BIG photo card (branch pages, each on its own row): the photo
+ * with the team's name centred over it. Tapping it opens a wide modal: the photo across the
  * top, the team name, a line about it, and the list of people with their roles.
  * Without JS the list shows under the card instead ("dialog" module).
  * @param {BuildContext} ctx
@@ -24,7 +24,6 @@ import { img } from './figure.mjs';
 export function teamCard(ctx, t, { idPrefix, headingTag = 'h3' }) {
   const id = `${idPrefix}-${t.id}`;
   const photo = t.photo ?? 'church-family';
-  const count = t.members.length;
   const list = html`<ul class="team-list" role="list">
     ${t.members.map(
       (m) => html`<li class="team-list__item">
@@ -36,11 +35,10 @@ export function teamCard(ctx, t, { idPrefix, headingTag = 'h3' }) {
   const title = headingTag === 'h4' ? html`<h4 class="team-card__name">${t.name}</h4>` : html`<h3 class="team-card__name">${t.name}</h3>`;
 
   return html`<article class="team-card" data-dialog-trigger>
-    <div class="team-card__media">${img(ctx, photo, { decorative: true, sizes: '(min-width: 900px) 580px, 100vw' })}</div>
+    <div class="team-card__media">${img(ctx, photo, { decorative: true, sizes: '(min-width: 1220px) 1180px, 100vw' })}</div>
     <div class="team-card__overlay">
       ${t.sample ? html`<p><span class="chip chip--sample">Sample</span></p>` : ''}
       ${title}
-      <p class="team-card__count">${icon('users')} ${count} ${count === 1 ? 'person' : 'people'}</p>
       <button type="button" class="team-card__open" data-dialog-open="${id}" aria-haspopup="dialog" hidden>
         See the team${icon('arrow-right')}<span class="sr-only">: ${t.name}</span>
       </button>

@@ -16,14 +16,14 @@ import { img } from './figure.mjs';
 
 /* Geometry (px): one column per event; three lanes. */
 const COL = 230;
-const LANE = { lifespring: 145, imara: 375, merged: 260 };
-const HEIGHT = 520;
+const LANE = { imara: 235, merged: 315, lifespring: 395 };
+const HEIGHT = 690;
 /* room before the first column for the lane name tags */
 const LEAD = 190;
 
 /**
- * Our history as a HORIZONTAL "Y": Lifespring Chapel (older, so its line starts further
- * left) and Nairobi Chapel Imara run as two lines that curve together at the merger,
+ * Our history as a HORIZONTAL "Y": Nairobi Chapel Imara (top line) and Lifespring Chapel
+ * (bottom line; older, so it starts further left) curve together at the merger,
  * then carry on as one line: Imara Springs Life Chapel. Each event is a dot with its
  * year and title; the one in the middle is crisp, the others fade (ui/timeline.js, like
  * the calendar reel). Tapping a faint one brings it to the middle; tapping the middle
@@ -75,9 +75,9 @@ export function historyTimeline(ctx, history) {
         )}
         <ol class="tl__events" role="list">
         ${items.map((e, i) => {
-          // lifespring cards sit above its line, imara cards below; the merger card sits to the
-          // right of the join (clear of both curves); after it, cards alternate above/below
-          const above = e.lineage === 'lifespring' || (e.lineage === 'merged' && (i - m) % 2 === 1);
+          // Imara (top line) events rise above it, Lifespring (bottom line) events hang below;
+          // the merger sits to the right of the join; after it, events alternate.
+          const above = e.lineage === 'imara' || (e.lineage === 'merged' && (i - m) % 2 === 1);
           const id = `tl-${e.id}`;
           return html`<li${attrs({
             class: ['tl__event', `tl__event--${e.lineage}`, above ? 'is-above' : 'is-below'],
@@ -86,9 +86,13 @@ export function historyTimeline(ctx, history) {
             'data-dialog-trigger': '',
           })}>
             <span class="tl__dot" aria-hidden="true"></span>
-            <button type="button" class="tl__card" data-dialog-open="${id}" aria-haspopup="dialog">
-              <span class="tl__year">${year(e.year)}</span>
-              <span class="tl__title">${stripDraft(e.title)}</span>
+            <button type="button" class="tl__card${e.image ? ' has-photo' : ''}" data-dialog-open="${id}" aria-haspopup="dialog">
+              <span class="tl__stem" aria-hidden="true"></span>
+              <span class="tl__label">
+                <span class="tl__year">${year(e.year)}</span>
+                <span class="tl__title">${stripDraft(e.title)}</span>
+              </span>
+              ${e.image ? html`<span class="tl__photo" aria-hidden="true">${img(ctx, e.image, { decorative: true, sizes: '120px' })}</span>` : ''}
             </button>
             <dialog class="modal modal--announcement" id="${id}" aria-labelledby="${id}-title">
               <div class="ann-modal">
