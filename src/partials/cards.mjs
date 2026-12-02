@@ -284,10 +284,10 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
 
 /**
  * Leader card (lead pastors, elders, executive pastors): photo, title, name and one
- * short word of encouragement (clamped to three lines). The whole card opens a visual
- * modal: the photo fills the top ~65%, and below it only their word of encouragement
- * (plain text), signed with their name and title. Their story ("bio") stays in the
- * data for later but is not shown. Without JS the full word shows on the card instead.
+ * short word of encouragement (clamped to three lines). The whole card opens a PROFILE
+ * modal: "NAME – TITLE" with an accent rule, their word, the full bio and family on the
+ * left, a tall portrait on the right (photo on top on phones). Without JS the full word
+ * shows on the card instead.
  * Samples carry a "Sample" chip and never a real photo.
  * @param {BuildContext} ctx
  * @param {Person} p
@@ -304,38 +304,41 @@ export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', sho
     real ? img(ctx, photo, { alt: '', decorative: true, sizes }) : html`<span class="leader-photo-placeholder">${logo('icon', { mono: true })}</span>`;
   const id = `${idPrefix}-${p.id}`;
   const word = isKnown(p.word) ? stripDraft(p.word ?? '') : '';
+  const bio = isKnown(p.bio) ? stripDraft(p.bio ?? '') : '';
+  const paragraphs = bio.split(/\n\s*\n/).filter(Boolean);
   const spouse = isKnown(p.spouse) ? p.spouse : '';
   const chips = html`${p.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}${isKnown(p.title) ? html`<span class="chip chip--role">${p.title}</span>` : ''}${
     branch ? html`<span class="chip chip--place">${icon('map-pin')}${branch.name}</span>` : ''
   }`;
   const signature = [p.title, branch?.name].filter((x) => isKnown(x)).join(' · ');
 
-  return html`<article class="leader-card${word ? ' has-story' : ''}"${word ? html` data-dialog-trigger` : ''}>
+  const opens = Boolean(word || bio);
+  return html`<article class="leader-card${opens ? ' has-story' : ''}"${opens ? html` data-dialog-trigger` : ''}>
     <div class="leader-card__photo">${real ? img(ctx, photo, { alt: p.name, sizes: '(min-width: 960px) 280px, 50vw' }) : picture('')}</div>
     <div class="leader-card__body">
       <p class="leader-card__chips">${chips}</p>
       ${heading(headingTag, 'leader-card__name', p.name)}
       ${spouse ? html`<p class="leader-card__spouse">with ${spouse}</p>` : ''}
-      ${word
-        ? html`<p class="leader-card__word">${word}</p>
-          <button type="button" class="leader-card__open" data-dialog-open="${id}" aria-haspopup="dialog" hidden>
-            Read more${icon('arrow-right')}<span class="sr-only">: a word from ${p.name}</span>
+      ${word ? html`<p class="leader-card__word">${word}</p>` : ''}
+      ${opens
+        ? html`<button type="button" class="leader-card__open" data-dialog-open="${id}" aria-haspopup="dialog" hidden>
+            View profile${icon('arrow-right')}<span class="sr-only">: ${p.name}</span>
           </button>`
         : ''}
     </div>
-    ${word
-      ? html`<dialog class="modal modal--leader" id="${id}" aria-labelledby="${id}-title">
-          <div class="leader-modal">
-            <button type="button" class="modal__close leader-modal__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
-            <div class="leader-modal__photo">${real ? img(ctx, photo, { alt: p.name, sizes: '(min-width: 600px) 520px, 100vw' }) : picture('')}</div>
-            <div class="leader-modal__text">
+    ${word || bio
+      ? html`<dialog class="modal modal--profile" id="${id}" aria-labelledby="${id}-title">
+          <div class="profile">
+            <button type="button" class="modal__close profile__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
+            <div class="profile__text">
               ${p.sample ? html`<p class="leader-card__chips"><span class="chip chip--sample">Sample</span></p>` : ''}
-              <blockquote class="leader-modal__word"><p>${word}</p></blockquote>
-              <p class="leader-modal__sign">
-                <span class="leader-modal__name" id="${id}-title">${p.name}</span>
-                ${signature ? html`<span class="leader-modal__role">${signature}</span>` : ''}
-              </p>
+              <h2 class="profile__name" id="${id}-title">${p.name}${signature ? html`<span class="profile__dash" aria-hidden="true"> – </span><span class="profile__role">${signature}</span>` : ''}</h2>
+              <span class="profile__rule" aria-hidden="true"></span>
+              ${word ? html`<p class="profile__word">${word}</p>` : ''}
+              ${paragraphs.map((t) => html`<p>${t}</p>`)}
+              ${spouse ? html`<p class="profile__family">${icon('heart')} Married to ${spouse}</p>` : ''}
             </div>
+            <div class="profile__photo">${real ? img(ctx, photo, { alt: p.name, sizes: '(min-width: 900px) 420px, 100vw' }) : picture('')}</div>
           </div>
         </dialog>`
       : ''}
