@@ -223,7 +223,7 @@
  * @property {{ note: string, posts: Post[] }} posts
  * @property {{ events: ChurchEvent[] }} events
  * @property {{ announcements: Announcement[] }} announcements
- * @property {{ meta: any, page: any, leadPastors: Person[], elders: Person[], executivePastors: Person[] }} people
+ * @property {{ meta: any, page: any, leadPastors: Person[], foundingPastors: Person[], elders: Person[], executivePastors: Person[] }} people
  * @property {{ meta: any, page: any, resources: Resource[] }} resources
  * @property {{ intro: any, meta: any, page: any, stories: Story[] }} stories
  * @property {any} give

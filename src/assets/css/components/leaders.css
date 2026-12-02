@@ -317,6 +317,30 @@
   }
 
 
+  /* Our People: Lead Pastors and Founding Pastors side by side on one row */
+  .people-duo {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  @media (min-width: 1000px) {
+    .people-duo {
+      grid-template-columns: auto auto;
+      justify-content: start;
+      align-items: start;
+      gap: clamp(var(--space-6), 4vw, 4.5rem);
+    }
+
+    .people-duo__group .leader-grid {
+      grid-template-columns: repeat(var(--n, 2), minmax(200px, 250px));
+    }
+
+    .people-duo__group--founders {
+      padding-inline-start: clamp(var(--space-6), 4vw, 4.5rem);
+      border-inline-start: 1px solid var(--line);
+    }
+  }
+
   .people-note {
     display: flex;
     align-items: center;

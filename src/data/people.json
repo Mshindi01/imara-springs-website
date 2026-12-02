@@ -28,6 +28,28 @@
       "serves": []
     }
   ],
+  "foundingPastors": [
+    {
+      "id": "sample-founding-1",
+      "name": "Sample Founding Pastor",
+      "title": "Founding Pastor",
+      "word": "Every season God has been faithful. Keep building on the Rock.",
+      "bio": "This is a sample profile showing how a founding pastor will be introduced: the bishops and pastors who started Lifespring Chapel and Nairobi Chapel Imara, the two churches that became Imara Springs Life Chapel.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    },
+    {
+      "id": "sample-founding-2",
+      "name": "Sample Founding Pastor",
+      "title": "Founding Pastor",
+      "word": "What God started in a small room, He is still growing in every one of you.",
+      "bio": "This is a sample profile showing how a founding pastor will be introduced: the bishops and pastors who started Lifespring Chapel and Nairobi Chapel Imara, the two churches that became Imara Springs Life Chapel.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "photo": null,
+      "approved": false,
+      "sample": true
+    }
+  ],
   "elders": [
     {
       "id": "sample-elder-1",
@@ -121,6 +143,8 @@
     "executiveTitle": "Executive Pastors",
     "executiveLead": "Each of our locations is led day to day by its executive pastors.",
     "executivePending": "Our executive pastors will be introduced here soon.",
-    "samplesNote": "Cards marked \"Sample\" show the layout only. Real names, photos and stories will replace them once each person has approved theirs."
+    "samplesNote": "Cards marked \"Sample\" show the layout only. Real names, photos and stories will replace them once each person has approved theirs.",
+    "foundingTitle": "Founding Pastors",
+    "foundingPending": "Our founding pastors will be introduced here soon."
   }
 }
