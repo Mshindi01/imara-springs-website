@@ -47,6 +47,10 @@ Please answer these for **each** branch:
 27. The **documents** as PDFs: Constitution, Finance Policy, Data Protection Policy, Statement of Faith.
 36. Who should people **contact about their personal data** (a name, a role, or an email address)?
 
+45. **Our history:** the key moments of **Lifespring Chapel**, of **Nairobi Chapel Imara**, the **merger** (when, and how it came about), and since. For each: the year, a photo, and a few lines.
+46. **Founding pastors:** the bishops and pastors who planted the two churches: names, titles, a photo, a short word and their story.
+47. For **each location**: a photo of the **Advisory** team and of the **Pastorate**, with everyone's name and role.
+
 ## 5. Ministries, giving, events and stories
 28. The **ministries at each branch** (each branch has its own children's, youth and women's ministries and so on), and any that are church-wide. For each one: a sentence about it, who it's for, and when it meets.
 39. Which ministries should be **featured** in the slideshow on the Ministries page?

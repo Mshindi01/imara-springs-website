@@ -4,6 +4,16 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 11: our story and our people
+
+- **Our history is now a timeline shaped like a "Y".** Lifespring Chapel (the older church) and Nairobi Chapel Imara each have their own line; the two lines curve together at the merger and carry on as Imara Springs Life Chapel. Slide along it: the moment in the middle is clear, the others fade. Tap one to read its story. The moments you see now are **samples**: please send the real milestones (year, a photo and a few lines each).
+- **Pastors' profiles:** tapping a pastor now opens a proper profile: name and title, a few words from them, their story and family, beside a large photo.
+- **Founding Pastors** now sit beside our Lead Pastors on the Our People page.
+- **Each location's page** shows its lead pastor (if one serves there) and two **team photos**: the **Advisory** and the **Pastorate**. Tap a team to see everyone's name and role. Please send a team photo and the list of names for each location.
+- Also: events and announcements open in a window instead of a new page, the ministry details open beside the card, and the logo text is white on the dark areas.
+
+---
+
 ## Update 10: phase 1 changes
 
 - **The menu** now says **"Our Locations"**.

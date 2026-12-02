@@ -61,6 +61,11 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - **"I'd like to serve" link** (ChurchTrac) in the site settings; per branch later if needed.
 - **Cookie settings:** categories editable when analytics or other services are added; bumping the version asks everyone again.
 
+**Phase 2 requests (2026-12-02), for the CMS:**
+- **History timeline editor:** add, edit and remove milestones (title, year, which church: Lifespring · Nairobi Chapel Imara · the merger · Imara Springs, a photo, the story) and **drag them into order** anywhere on the timeline; the "Y" redraws itself (lines start at each church's first milestone and join at the merger).
+- **People:** lead pastors, founding pastors, elders and executive pastors each with a profile (title, word, bio, family, photo with crop preview, approval).
+- **Branch teams:** per branch, Advisory and Pastorate as a team photo (wide crop) plus a list of names and roles; teams can be added or renamed.
+
 **Live services, planned for C2** (requested in round 2; Part A shows the layout with a sample on ImaraLIFE):
 - Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.
 - While set: the full-width live player on the branch page, a "Join live" button in its hero, and a "Join us live" card on `/sermons/`. **End live** clears it; it also clears itself after a set time (e.g. 4 hours) so a finished stream never stays up as "live".
@@ -91,3 +96,6 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 | 2026-12-01 | Media slots take a **photo or a YouTube video** (silent background loop after consent, with pause) |
 | 2026-12-01 | Home: the stacked logo in the hero (the header logo steps back over it), "Numbers speak" metrics (500+ lives given to Christ), "I'd like to serve" → ChurchTrac. Nav: "Our Locations" |
 | 2026-12-01 | Articles at /news/<slug>/ for announcements and ministry updates; the ministry calendar becomes a reel + full-calendar modal; sermons can carry resources |
+| 2026-12-02 | Announcements and events open in modals (no event pages); ministry lists are image cards with a side panel |
+| 2026-12-02 | History is a horizontal "Y": Lifespring Chapel (older) + Nairobi Chapel Imara merge into Imara Springs Life Chapel |
+| 2026-12-02 | Our People: Founding Pastors beside the Lead Pastors; profile modals. Branch level: no individual profiles, just Advisory and Pastorate team photos (lead pastors who serve there stay individual) |

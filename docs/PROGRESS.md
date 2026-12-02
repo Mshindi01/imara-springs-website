@@ -1,8 +1,16 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part B, phase 1 changes done (2026-12-01). ⏸ Waiting for review.**
+> Updated at the end of every phase. **Current: Part B, phase 2 done (2026-12-02): history timeline, people and teams. ⏸ Waiting for review.**
 
 ## Done
+
+### Phase 2: history, people and teams (2026-12-02)
+- **History timeline** (About → Our history): a horizontal "Y" (`partials/history-timeline.mjs`, `ui/timeline.js`). Lifespring Chapel (older: its line starts further left) and Nairobi Chapel Imara curve into one line at the merger: Imara Springs Life Chapel. The middle event is crisp, others greyish/faint; it opens on the most recent event; tap a faint one to centre it, the middle one opens its story modal. `about.json` `history.milestones` is in story order with `lineage` (lifespring · imara · merger · merged). 10 labelled samples, years `[CONFIRM]`. Without JS: a plain story list.
+- **Profile modal** for every leader (`leaderCard`): "NAME – TITLE" + accent rule, word, bio, family on the left, a tall portrait on the right (photo band on top on phones). Cards say "View profile".
+- **Founding Pastors** (`people.json` `foundingPastors`, 2 samples) beside the Lead Pastors on one row on Our People.
+- **Branch teams:** no individual profiles at branch level. Lead pastors who serve there stay as cards; **Advisory** and **Pastorate** are wide team photos (`locations.json` `teams`, `partials/team-card.mjs`); tapping opens a wide modal (photo across the top, team name, a line, who's who with roles). Individual executive-pastor cards are gone from branch pages (still on Our People).
+- Also this round: events open in modals (no event pages); ministry panel beside the card; colour logos with white lettering in the hero and footer; long modals scroll with a pinned close button.
+
 
 ### Phase 1 changes (2026-12-01, the client's list via Dennis)
 - **Nav:** "Our Locations".
@@ -277,6 +285,9 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 49 | Wording for the metrics statement and line ("Numbers speak"; `[Draft]`) and a photo/video behind it | `home.json` metrics |
 | 50 | Real photos for announcements; real articles (the youth update is a sample) | `announcements.json`, `posts.json` |
 | 51 | Real sermon resources (the two CULTURAL SUNDAY files are samples) | `locations.json` `youtube.latest[].resources` |
+| 52 | **Our history**: the real milestones of Lifespring Chapel and Nairobi Chapel Imara, the merger (year), and since; each with a year, a photo and a few paragraphs | `about.json` `history.milestones` |
+| 53 | **Founding pastors** (the bishops and pastors who planted both churches): names, titles, photos, words, bios, approval | `people.json` `foundingPastors` |
+| 54 | Each branch's **Advisory** and **Pastorate**: a team photo and the list of names with roles | `locations.json` `teams` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
 
 ### Draft copy awaiting approval
