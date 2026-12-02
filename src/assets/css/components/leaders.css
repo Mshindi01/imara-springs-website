@@ -409,13 +409,11 @@
     grid-area: 1 / 1;
     z-index: 1;
     display: grid;
-    place-content: center;
+    align-content: end; /* the name sits low, so the photo stays clear */
     justify-items: center;
-    gap: var(--space-3);
-    padding: var(--space-6);
-    background:
-      radial-gradient(closest-side, color-mix(in srgb, var(--deep) 60%, transparent), transparent),
-      color-mix(in srgb, var(--deep) 30%, transparent);
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-6) var(--space-5);
+    background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--deep) 85%, transparent));
     text-align: center;
   }
 

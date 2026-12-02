@@ -37,7 +37,6 @@ export function teamCard(ctx, t, { idPrefix, headingTag = 'h3' }) {
   return html`<article class="team-card" data-dialog-trigger>
     <div class="team-card__media">${img(ctx, photo, { decorative: true, sizes: '(min-width: 1220px) 1180px, 100vw' })}</div>
     <div class="team-card__overlay">
-      ${t.sample ? html`<p><span class="chip chip--sample">Sample</span></p>` : ''}
       ${title}
       <button type="button" class="team-card__open" data-dialog-open="${id}" aria-haspopup="dialog" hidden>
         See the team${icon('arrow-right')}<span class="sr-only">: ${t.name}</span>
