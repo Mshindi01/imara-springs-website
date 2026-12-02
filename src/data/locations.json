@@ -56,7 +56,67 @@
         "writeup": "[CONFIRM]"
       },
       "dreamTeam": [],
-      "image": "images/placeholders/location-imara.svg"
+      "image": "images/placeholders/location-imara.svg",
+      "teams": [
+        {
+          "id": "advisory",
+          "name": "Advisory",
+          "text": "Sample: the advisory team walks alongside our pastors at ImaraLIFE, like elders, giving counsel, prayer and care.",
+          "photo": "church-family",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Chair of the advisory"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · prayer & care"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · finance"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · families"
+            }
+          ]
+        },
+        {
+          "id": "pastorate",
+          "name": "Pastorate",
+          "text": "Sample: the pastors who serve ImaraLIFE day to day, each caring for a part of our church family.",
+          "photo": "small-group",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Executive Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Youth Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Children's Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Worship Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Discipleship & small groups"
+            },
+            {
+              "name": "Sample name",
+              "role": "Outreach & missions"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "syokimau",
@@ -88,7 +148,67 @@
         "writeup": "[CONFIRM]"
       },
       "dreamTeam": [],
-      "image": "images/placeholders/location-syokimau.svg"
+      "image": "images/placeholders/location-syokimau.svg",
+      "teams": [
+        {
+          "id": "advisory",
+          "name": "Advisory",
+          "text": "Sample: the advisory team walks alongside our pastors at SyokimauLIFE, like elders, giving counsel, prayer and care.",
+          "photo": "church-family",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Chair of the advisory"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · prayer & care"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · finance"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · families"
+            }
+          ]
+        },
+        {
+          "id": "pastorate",
+          "name": "Pastorate",
+          "text": "Sample: the pastors who serve SyokimauLIFE day to day, each caring for a part of our church family.",
+          "photo": "small-group",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Executive Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Youth Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Children's Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Worship Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Discipleship & small groups"
+            },
+            {
+              "name": "Sample name",
+              "role": "Outreach & missions"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "embakasi",
@@ -120,7 +240,67 @@
         "writeup": "[CONFIRM]"
       },
       "dreamTeam": [],
-      "image": "images/placeholders/location-embakasi.svg"
+      "image": "images/placeholders/location-embakasi.svg",
+      "teams": [
+        {
+          "id": "advisory",
+          "name": "Advisory",
+          "text": "Sample: the advisory team walks alongside our pastors at EmbakasiLIFE, like elders, giving counsel, prayer and care.",
+          "photo": "church-family",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Chair of the advisory"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · prayer & care"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · finance"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · families"
+            }
+          ]
+        },
+        {
+          "id": "pastorate",
+          "name": "Pastorate",
+          "text": "Sample: the pastors who serve EmbakasiLIFE day to day, each caring for a part of our church family.",
+          "photo": "small-group",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Executive Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Youth Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Children's Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Worship Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Discipleship & small groups"
+            },
+            {
+              "name": "Sample name",
+              "role": "Outreach & missions"
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "narok",
@@ -152,7 +332,67 @@
         "writeup": "[CONFIRM]"
       },
       "dreamTeam": [],
-      "image": "images/placeholders/location-narok.svg"
+      "image": "images/placeholders/location-narok.svg",
+      "teams": [
+        {
+          "id": "advisory",
+          "name": "Advisory",
+          "text": "Sample: the advisory team walks alongside our pastors at NarokLIFE, like elders, giving counsel, prayer and care.",
+          "photo": "church-family",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Chair of the advisory"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · prayer & care"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · finance"
+            },
+            {
+              "name": "Sample name",
+              "role": "Advisor · families"
+            }
+          ]
+        },
+        {
+          "id": "pastorate",
+          "name": "Pastorate",
+          "text": "Sample: the pastors who serve NarokLIFE day to day, each caring for a part of our church family.",
+          "photo": "small-group",
+          "sample": true,
+          "members": [
+            {
+              "name": "Sample name",
+              "role": "Executive Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Youth Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Children's Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Worship Pastor"
+            },
+            {
+              "name": "Sample name",
+              "role": "Discipleship & small groups"
+            },
+            {
+              "name": "Sample name",
+              "role": "Outreach & missions"
+            }
+          ]
+        }
+      ]
     }
   ],
   "family": [
@@ -204,6 +444,8 @@
       "title": "Online giving is coming soon",
       "text": "You can give at any Sunday service."
     },
-    "mapTitle": "Find us"
+    "mapTitle": "Find us",
+    "teamsTitle": "Our teams",
+    "teamsText": "The people who serve {branch} together. Tap a team to see who's who."
   }
 }

@@ -27,6 +27,7 @@ import { modal } from '../partials/dialog.mjs';
 import { livePlayer } from '../partials/live-player.mjs';
 import { media } from '../partials/media.mjs';
 import { sermonResources } from '../partials/sermon-resources.mjs';
+import { teamCard } from '../partials/team-card.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -147,12 +148,14 @@ function findUs(b, copy) {
  * 4 · "Your pastors": the leaders of this branch, from people.json (the same records as
  *   Our People), in one section:
  *   4a "Lead Pastor at {branch}": rendered ONLY when a lead pastor also serves here;
- *   4b "Executive Pastors": always (or the "coming soon" line), on its own row underneath.
+ *   4b "Our teams": Advisory + Pastorate as WIDE TEAM PHOTOS (no individual profiles at
+ *       branch level, decided 2026-12-02); tapping one opens a wide modal with who's who.
  * Cards open the full story in a modal ("dialog" module).
  * @param {BuildContext} ctx @param {Branch} b @param {any} copy
  */
 function pastors(ctx, b, copy) {
-  const { leads, executives } = branchLeaders(ctx.data.people, b.slug);
+  const { leads } = branchLeaders(ctx.data.people, b.slug);
+  const teams = b.teams ?? [];
   const grid = (/** @type {import('../lib/types.mjs').Person[]} */ list) =>
     html`<ul class="leader-grid" role="list" data-reveal-stagger>${list.map((p) => html`<li>${leaderCard(ctx, p, { headingTag: 'h4' })}</li>`)}</ul>`;
   return html`<section class="section section--mist branch-pastors" aria-labelledby="pastors-title">
@@ -169,10 +172,12 @@ function pastors(ctx, b, copy) {
               ${grid(leads)}
             </section>`
           : ''}
-        <section class="leader-group" aria-labelledby="exec-title">
-          <h3 class="leader-group__title" id="exec-title">${copy.executiveTitle}</h3>
-          <p class="leader-group__text">${fill(copy.executiveText, b)}</p>
-          ${executives.length ? grid(executives) : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
+        <section class="leader-group" aria-labelledby="teams-title">
+          <h3 class="leader-group__title" id="teams-title">${copy.teamsTitle}</h3>
+          <p class="leader-group__text">${fill(copy.teamsText, b)}</p>
+          ${teams.length
+            ? html`<div class="team-grid" data-reveal-stagger>${teams.map((team) => teamCard(ctx, team, { idPrefix: `team-${b.slug}`, headingTag: 'h4' }))}</div>`
+            : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
         </section>
       </div>
     </div>
