@@ -116,6 +116,13 @@
             }
           ]
         }
+      ],
+      "social": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/@ImaraLIFEchapel",
+          "handle": "@ImaraLIFEchapel"
+        }
       ]
     },
     {
@@ -207,6 +214,20 @@
               "role": "Outreach & missions"
             }
           ]
+        }
+      ],
+      "social": [
+        {
+          "platform": "youtube",
+          "url": "",
+          "handle": "Sample",
+          "sample": true
+        },
+        {
+          "platform": "facebook",
+          "url": "",
+          "handle": "Sample",
+          "sample": true
         }
       ]
     },
@@ -300,7 +321,8 @@
             }
           ]
         }
-      ]
+      ],
+      "social": []
     },
     {
       "slug": "narok",
@@ -391,6 +413,26 @@
               "role": "Outreach & missions"
             }
           ]
+        }
+      ],
+      "social": [
+        {
+          "platform": "youtube",
+          "url": "",
+          "handle": "Sample",
+          "sample": true
+        },
+        {
+          "platform": "instagram",
+          "url": "",
+          "handle": "Sample",
+          "sample": true
+        },
+        {
+          "platform": "facebook",
+          "url": "",
+          "handle": "Sample",
+          "sample": true
         }
       ]
     }

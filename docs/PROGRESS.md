@@ -4,6 +4,11 @@
 
 ## Done
 
+### Stories & Socials (2026-12-02)
+- **Story pages** in the full-page reading layout (`templates/story.mjs` → `renderArticle` from `templates/article.mjs`): media hero, blocks (paragraph · **pull quote** · image · YouTube), gallery. Published when `approved` (shared with permission) or a labelled `sample`. One sample: /stories/sample-a-story-of-hope/.
+- **Socials per location:** `locations.json` `branches[].social` + `site.json` `social` (church-wide); chips (swap) switch between them; buttons share the row (1 = full width, 2 = halves, 3 = thirds); none = a note. Real: ImaraLIFE YouTube (@ImaraLIFEchapel); SyokimauLIFE (2) and NarokLIFE (3) are labelled samples without links; EmbakasiLIFE has none.
+
+
 ### Phase 2: history, people and teams (2026-12-02)
 - **History timeline** (About → Our history): a horizontal "Y" (`partials/history-timeline.mjs`, `ui/timeline.js`). Lifespring Chapel (older: its line starts further left) and Nairobi Chapel Imara curve into one line at the merger: Imara Springs Life Chapel. The middle event is crisp, others greyish/faint; it opens on the most recent event; tap a faint one to centre it, the middle one opens its story modal. `about.json` `history.milestones` is in story order with `lineage` (lifespring · imara · merger · merged). 10 labelled samples, years `[CONFIRM]`. Without JS: a plain story list.
 - **Profile modal** for every leader (`leaderCard`): "NAME – TITLE" + accent rule, word, bio, family on the left, a tall portrait on the right (photo band on top on phones). Cards say "View profile".
@@ -288,6 +293,8 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 52 | **Our history**: the real milestones of Lifespring Chapel and Nairobi Chapel Imara, the merger (year), and since; each with a year, a photo and a few paragraphs | `about.json` `history.milestones` |
 | 53 | **Founding pastors** (the bishops and pastors who planted both churches): names, titles, photos, words, bios, approval | `people.json` `foundingPastors` |
 | 54 | Each branch's **Advisory** and **Pastorate**: a team photo and the list of names with roles | `locations.json` `teams` |
+| 55 | Each location's **social accounts** (YouTube, Instagram, Facebook links) and the church-wide ones | `locations.json` `social`, `site.json` `social` |
+| 56 | Real **stories / testimonies**, each with the person's permission | `stories.json` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
 
 ### Draft copy awaiting approval

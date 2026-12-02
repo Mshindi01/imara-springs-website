@@ -3,7 +3,58 @@
     "title": "Stories of changed lives",
     "lead": "[Draft] God is at work in our church family. Here are some of their stories."
   },
-  "stories": [],
+  "stories": [
+    {
+      "slug": "sample-a-story-of-hope",
+      "sample": true,
+      "approved": false,
+      "kind": "Testimony",
+      "title": "Sample: a story of hope",
+      "summary": "A sample testimony showing how a story of a changed life will be told: in the person's own words, with photos and a video if they like.",
+      "date": "2027-01-17",
+      "branch": "imara",
+      "media": "church-family",
+      "photo": "story",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "A testimony usually starts with where someone was: a hard season, a question, a hope. Then what changed: a Sunday, a small group, a friend who invited them, a moment with God."
+        },
+        {
+          "type": "quote",
+          "text": "A short line in the person's own words stands out here, the heart of their story.",
+          "cite": "Sample name, ImaraLIFE"
+        },
+        {
+          "type": "image",
+          "image": "small-group",
+          "caption": "Sample photo: a picture from their story, with a caption."
+        },
+        {
+          "type": "p",
+          "text": "Stories can include a video, for example a baptism or a testimony shared on a Sunday. It only plays from YouTube when someone presses play."
+        },
+        {
+          "type": "youtube",
+          "url": "https://youtu.be/6Sx2WvWeSMI",
+          "title": "Sample video"
+        },
+        {
+          "type": "p",
+          "text": "And they end with where the person is now, and an invitation: if this story speaks to you, we would love to meet you."
+        }
+      ],
+      "photos": [
+        "story",
+        "welcome",
+        "kids"
+      ]
+    }
+  ],
   "meta": {
     "title": "Stories & Socials",
     "description": "Stories of changed lives from the Imara Springs Life Chapel family, and where to find us on Instagram, Facebook and YouTube."
@@ -12,8 +63,12 @@
     "eyebrow": "Stories & Socials",
     "pending": "Our first stories are on their way. Testimonies and baptism stories will appear here, always shared with permission.",
     "socialsTitle": "Follow along",
-    "socialsText": "See what God is doing across our branches, week by week.",
+    "socialsText": "Every location has its own accounts. Choose a location to follow along.",
     "feedTitle": "Latest posts",
-    "feedPending": "Our social feed will appear here once our accounts are linked."
+    "feedPending": "Our social feed will appear here once our accounts are linked.",
+    "socialsNone": "{branch} isn’t on social media yet. Follow the church-wide accounts for now.",
+    "socialsChurch": "Imara Springs Life Chapel",
+    "socialsSamplesNote": "Buttons marked \"Sample\" show the layout only; they will link to the real accounts once confirmed.",
+    "socialsChurchNone": "Our church-wide accounts are coming soon. In the meantime, choose a location to follow along."
   }
 }

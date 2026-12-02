@@ -57,9 +57,14 @@ function ministryName(ctx, ministry) {
   return m?.name ?? ministry.charAt(0).toUpperCase() + ministry.slice(1);
 }
 
-/** @param {BuildContext} ctx @param {Article} a */
-function renderArticle(ctx, a) {
-  const back = a.kind === 'update' ? { label: 'More from our ministries', href: '/ministries/' } : { label: "What's happening", href: '/events/' };
+/**
+ * The full-page reading layout, shared by ministry updates and stories (templates/story.mjs).
+ * @param {BuildContext} ctx @param {Article} a
+ * @param {{ kindLabel?: string, back?: { label: string, href: string } }} [opts]
+ */
+export function renderArticle(ctx, a, opts = {}) {
+  const back = opts.back ?? (a.kind === 'update' ? { label: 'More from our ministries', href: '/ministries/' } : { label: "What's happening", href: '/events/' });
+  const kindLabel = opts.kindLabel ?? (a.kind === 'update' ? 'Ministry update' : 'Announcement');
   const gallery = a.photos.filter((p) => p !== a.media);
   return html`<article class="article" aria-labelledby="article-title">
     <header class="article-hero">
@@ -68,7 +73,7 @@ function renderArticle(ctx, a) {
         ${breadcrumbs([{ label: 'Home', href: '/' }, { label: back.label, href: back.href }, { label: a.title }])}
         <p class="article-hero__chips">
           ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
-          <span class="chip chip--on-dark">${a.kind === 'update' ? 'Ministry update' : 'Announcement'}</span>
+          <span class="chip chip--on-dark">${kindLabel}</span>
           ${a.ministry ? html`<span class="chip chip--on-dark">${ministryName(ctx, a.ministry)}</span>` : ''}
           <span class="chip chip--on-dark">${icon('map-pin')}${branchName(ctx, a.branch)}</span>
         </p>
@@ -85,6 +90,10 @@ function renderArticle(ctx, a) {
             ${img(ctx, block.image, { decorative: !block.caption, alt: block.caption ?? '', sizes: '(min-width: 760px) 720px, 100vw' })}
             ${block.caption ? html`<figcaption>${block.caption}</figcaption>` : ''}
           </figure>`;
+          if (block.type === 'quote') {
+            const q = /** @type {any} */ (block);
+            return html`<blockquote class="article-quote"><p>${stripDraft(q.text)}</p>${q.cite ? html`<footer>${q.cite}</footer>` : ''}</blockquote>`;
+          }
           if (block.type === 'youtube') {
             const id = youtubeId(block.url);
             return id ? html`<div class="article-video">${videoFacade(ctx, { videoId: id, title: block.title ?? a.title })}</div>` : '';

@@ -92,6 +92,9 @@
  * @property {{ name: string, address: string, directionsUrl: string, mapQuery: string }} venue
  * @property {{ channelUrl: string, latest: { id: string, title: string, date?: string, resources?: import('../partials/sermon-resources.mjs').SermonResource[] }[] }} youtube
  * @property {import('../partials/team-card.mjs').Team[]} [teams]  Advisory + Pastorate: team photos, not individual profiles
+ * @property {{ platform: 'youtube' | 'instagram' | 'facebook', url: string, handle?: string, sample?: boolean }[]} [social]
+ *   This branch's own accounts (each branch has different ones, some none); the Stories &
+ *   Socials page shows them per location.
  * @property {string} [heroMedia]  Optional photo key or YouTube link behind the branch hero (partials/media.mjs)
  * @property {{ url: string, title: string, sample?: boolean }} live  A live service: set the YouTube link while the
  *   church is live (CMS in Part C) and the branch page shows a full-width live player; "" = nothing shows.
@@ -176,13 +179,19 @@
  */
 
 /**
- * @typedef {object} Story
+ * @typedef {object} Story  A testimony or story, shared with permission (approved), or a labelled sample.
  * @property {string} slug
  * @property {string} title
  * @property {string} summary
- * @property {string} body
- * @property {string} [photo]
+ * @property {string | import('./data.mjs').ArticleBlock[]} body  blocks: p · quote · image · youtube
+ * @property {string} [kind]    "Testimony", "Baptism", … (the chip on the page)
+ * @property {string} [date]
+ * @property {string} [branch]
+ * @property {string | null} [media]  hero: a photo key or a YouTube link
+ * @property {string} [photo]   the card image
+ * @property {string[]} [photos]
  * @property {boolean} approved
+ * @property {boolean} [sample]
  */
 
 /**

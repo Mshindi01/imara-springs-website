@@ -96,7 +96,7 @@ export function liveOf(b) {
 
 /**
  * @typedef {{ type: 'p', text: string } | { type: 'image', image: string, caption?: string }
- *   | { type: 'youtube', url: string, title?: string }} ArticleBlock
+ *   | { type: 'youtube', url: string, title?: string } | { type: 'quote', text: string, cite?: string }} ArticleBlock
  * @typedef {{ slug: string, kind: 'announcement' | 'update', id: string, title: string, date: string,
  *   branch: string, ministry?: string | null, summary: string, media?: string | null,
  *   photos: string[], body: ArticleBlock[], sample: boolean }} Article
