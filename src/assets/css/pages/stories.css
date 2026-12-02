@@ -7,6 +7,7 @@
 
   .stories__featured .card--story {
     grid-template-columns: 1fr;
+    block-size: 100%;
   }
 
   @media (min-width: 900px) {
@@ -14,6 +15,42 @@
       grid-template-columns: 1.3fr 1fr;
       align-items: center;
     }
+
+    .stories__featured .card--story .card__title {
+      font-size: var(--fs-h2);
+    }
+  }
+
+  .stories__more {
+    margin-block-start: var(--space-7);
+  }
+
+  .stories__more-title {
+    font-size: var(--fs-h2);
+  }
+
+  .stories__rest {
+    margin-block-start: var(--space-5);
+  }
+
+  .stories__rest > summary {
+    display: flex;
+    list-style: none;
+    margin-inline: auto;
+    inline-size: fit-content;
+    cursor: pointer;
+  }
+
+  .stories__rest > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .stories__rest > summary .icon {
+    transition: rotate var(--dur-2, 300ms) var(--ease-out);
+  }
+
+  .stories__rest[open] > summary {
+    display: none;
   }
 
   .stories__grid {
@@ -178,9 +215,9 @@
 }
 
 /*
- * Socials per location (Stories & Socials): chips switch between the church-wide
- * accounts and each branch's own. The buttons share the row: one account = full
- * width, two = halves, three = thirds.
+ * Socials per location (Stories & Socials, and the "Follow {branch}" section on branch
+ * pages): there are no church-wide accounts. The buttons share the row: one account =
+ * full width, two = halves, three = thirds.
  */
 @layer pages {
   .social-panels {

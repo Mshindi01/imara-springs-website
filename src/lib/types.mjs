@@ -126,6 +126,7 @@
  *                                Tagging is what shows it on /ministries/ AND on that branch's page.
  * @property {boolean} [featured]
  * @property {boolean} [sample]
+ * @property {boolean} [featured]  shown in the carousel at the top of /stories/
  */
 
 /**

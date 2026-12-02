@@ -28,6 +28,7 @@ import { livePlayer } from '../partials/live-player.mjs';
 import { media } from '../partials/media.mjs';
 import { sermonResources } from '../partials/sermon-resources.mjs';
 import { teamCard } from '../partials/team-card.mjs';
+import { socialAccounts, socialButtons } from '../partials/social-buttons.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -125,6 +126,7 @@ function renderBranch(ctx, b) {
     ${dreamTeam(ctx, b, copy)}
     ${ministries(ctx, b)}
     ${happening(ctx, b, copy)}
+    ${socials(b)}
     ${give(b, copy)}`;
 }
 
@@ -281,6 +283,27 @@ function happening(ctx, b, copy) {
             ${items.map((a) => html`<li>${announcementCard(ctx, a)}</li>`)}
           </ul>`
         : html`<p class="branch-pending">${icon('calendar')} Nothing is scheduled right now. Check back soon.</p>`}
+    </div>
+  </section>`;
+}
+
+/**
+ * 7b · Follow {branch}: this branch's own social accounts. Rendered ONLY when it has some
+ * (no section at all otherwise). Buttons share the row: 1 = full width, 2 = halves, 3 = thirds.
+ * @param {Branch} b
+ */
+function socials(b) {
+  const accounts = socialAccounts(b.social);
+  if (!accounts.length) return '';
+  const anySample = accounts.some((a) => a.sample);
+  return html`<section class="section section--mist branch-socials" aria-labelledby="socials-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Socials</p>
+        <h2 id="socials-title">Follow ${b.name}</h2>
+      </div>
+      <div data-reveal>${socialButtons(accounts)}</div>
+      ${anySample ? html`<p class="people-note">${icon('info')} Buttons marked "Sample" show the layout only; they will link to the real accounts once confirmed.</p>` : ''}
     </div>
   </section>`;
 }

@@ -52,7 +52,248 @@
         "story",
         "welcome",
         "kids"
-      ]
+      ],
+      "featured": true
+    },
+    {
+      "slug": "sample-baptism-sunday",
+      "sample": true,
+      "approved": false,
+      "featured": true,
+      "kind": "Baptism",
+      "title": "Sample: a baptism Sunday",
+      "summary": "A sample story about taking the step of baptism, and the family who cheered them on.",
+      "date": "2027-01-10",
+      "branch": "syokimau",
+      "media": "church-family",
+      "photo": "church-family",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-answered-prayer",
+      "sample": true,
+      "approved": false,
+      "featured": true,
+      "kind": "Answered prayer",
+      "title": "Sample: an answered prayer",
+      "summary": "A sample story of a long season of waiting and a prayer answered.",
+      "date": "2027-01-03",
+      "branch": "narok",
+      "media": "small-group",
+      "photo": "small-group",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-found-a-family",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: I found a family here",
+      "summary": "A sample story of someone new to the city who found a church family.",
+      "date": "2026-12-20",
+      "branch": "embakasi",
+      "media": "welcome",
+      "photo": "welcome",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-serving-changed-me",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Serving",
+      "title": "Sample: how serving changed me",
+      "summary": "A sample story from someone on the Dream Team.",
+      "date": "2026-12-13",
+      "branch": "imara",
+      "media": "ministry",
+      "photo": "ministry",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-a-small-group-story",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: the small group that carried us",
+      "summary": "A sample story of friends who walked with a family through a hard season.",
+      "date": "2026-12-06",
+      "branch": "syokimau",
+      "media": "pillar-belong",
+      "photo": "pillar-belong",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-a-new-beginning",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: a new beginning",
+      "summary": "A sample story of a life given to Christ.",
+      "date": "2026-11-29",
+      "branch": "imara",
+      "media": "pillar-follow",
+      "photo": "pillar-follow",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-growing-in-the-word",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: growing in the Word",
+      "summary": "A sample story of learning to read the Bible every day.",
+      "date": "2026-11-22",
+      "branch": "narok",
+      "media": "pillar-grow",
+      "photo": "pillar-grow",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-a-kids-church-moment",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Kids church",
+      "title": "Sample: a kids church moment",
+      "summary": "A sample story from kids church, told by a parent (children are never named).",
+      "date": "2026-11-15",
+      "branch": "embakasi",
+      "media": "kids",
+      "photo": "kids",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-healing-and-hope",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: healing and hope",
+      "summary": "A sample story of God’s faithfulness through an illness.",
+      "date": "2026-11-08",
+      "branch": "syokimau",
+      "media": "pillar-connect",
+      "photo": "pillar-connect",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "sample-first-sunday",
+      "sample": true,
+      "approved": false,
+      "featured": false,
+      "kind": "Testimony",
+      "title": "Sample: my first Sunday",
+      "summary": "A sample story of walking in for the first time, and being welcomed.",
+      "date": "2026-11-01",
+      "branch": "narok",
+      "media": "church-family",
+      "photo": "church-family",
+      "body": [
+        {
+          "type": "p",
+          "text": "This is a sample story to show the layout. Real stories are shared with the permission of the person telling them, and children are never named."
+        },
+        {
+          "type": "p",
+          "text": "Here the person tells what changed for them, in their own words."
+        }
+      ],
+      "photos": []
     }
   ],
   "meta": {
@@ -66,9 +307,10 @@
     "socialsText": "Every location has its own accounts. Choose a location to follow along.",
     "feedTitle": "Latest posts",
     "feedPending": "Our social feed will appear here once our accounts are linked.",
-    "socialsNone": "{branch} isn’t on social media yet. Follow the church-wide accounts for now.",
-    "socialsChurch": "Imara Springs Life Chapel",
+    "socialsNone": "{branch} isn’t on social media yet.",
     "socialsSamplesNote": "Buttons marked \"Sample\" show the layout only; they will link to the real accounts once confirmed.",
-    "socialsChurchNone": "Our church-wide accounts are coming soon. In the meantime, choose a location to follow along."
+    "featuredTitle": "Stories of hope",
+    "moreTitle": "More stories",
+    "seeMore": "See more stories"
   }
 }

@@ -178,23 +178,7 @@
       }
     ]
   },
-  "social": [
-    {
-      "platform": "youtube",
-      "label": "YouTube",
-      "url": "[CONFIRM: church-wide YouTube channel, if any]"
-    },
-    {
-      "platform": "instagram",
-      "label": "Instagram",
-      "url": "[CONFIRM: Instagram handle]"
-    },
-    {
-      "platform": "facebook",
-      "label": "Facebook",
-      "url": "[CONFIRM: Facebook page]"
-    }
-  ],
+  "social": [],
   "reviewBanner": {
     "enabled": false,
     "text": "Draft preview: share your feedback",
@@ -202,6 +186,10 @@
     "href": ""
   },
   "redirects": [
-    { "from": "/watch/", "to": "/sermons/", "note": "Round 2: 'Watch' was renamed 'Sermons'" }
+    {
+      "from": "/watch/",
+      "to": "/sermons/",
+      "note": "Round 2: 'Watch' was renamed 'Sermons'"
+    }
   ]
 }

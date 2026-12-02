@@ -5,8 +5,8 @@
 ## Done
 
 ### Stories & Socials (2026-12-02)
-- **Story pages** in the full-page reading layout (`templates/story.mjs` → `renderArticle` from `templates/article.mjs`): media hero, blocks (paragraph · **pull quote** · image · YouTube), gallery. Published when `approved` (shared with permission) or a labelled `sample`. One sample: /stories/sample-a-story-of-hope/.
-- **Socials per location:** `locations.json` `branches[].social` + `site.json` `social` (church-wide); chips (swap) switch between them; buttons share the row (1 = full width, 2 = halves, 3 = thirds); none = a note. Real: ImaraLIFE YouTube (@ImaraLIFEchapel); SyokimauLIFE (2) and NarokLIFE (3) are labelled samples without links; EmbakasiLIFE has none.
+- **Story pages** in the full-page reading layout (`templates/story.mjs` → `renderArticle` from `templates/article.mjs`): media hero, blocks (paragraph · **pull quote** · image · YouTube), gallery. Published when `approved` (shared with permission) or a labelled `sample`. Built for MANY stories: the featured ones (`featured: true`, newest first, max 5) sit in a **carousel**, the rest are cards underneath (first 6, then "See more stories" opens the others; works without JS). 11 labelled samples (one full sample: /stories/sample-a-story-of-hope/).
+- **Socials per location:** `locations.json` `branches[].social` only (**no church-wide accounts**, `site.json` `social` is empty); chips (swap) switch between the branches; each branch page has a **Follow {branch}** section, rendered only when it has accounts (`partials/social-buttons.mjs`); buttons share the row (1 = full width, 2 = halves, 3 = thirds); none = a note. Real: ImaraLIFE YouTube (@ImaraLIFEchapel); SyokimauLIFE (2) and NarokLIFE (3) are labelled samples without links; EmbakasiLIFE has none.
 
 
 ### Phase 2: history, people and teams (2026-12-02)
@@ -216,7 +216,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 1 | Theme of the year: name (and whether the colours change for 2027) | `theme.json` |
 | 2 | ~~Official logo files and exact brand colours~~ Received and applied (round 1). Please ask the designer to confirm the fonts (we identified Montserrat and Covered By Your Grace by eye) | `style/`, `fonts.css` |
 | 3 | Domain name | `site.json` |
-| 4 | Social media links: Instagram, Facebook, church-wide YouTube (if any) | `site.json` `social` |
+| 4 | ~~Social media links (church-wide)~~ No church-wide accounts (2026-12-02); see #55 | n/a |
 | 5 | Compassion Ministries website link | `locations.json` `family` |
 | 6 | One-line descriptions of Kisima Christian School and Compassion Ministries | `locations.json` `family` |
 
@@ -293,7 +293,7 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 52 | **Our history**: the real milestones of Lifespring Chapel and Nairobi Chapel Imara, the merger (year), and since; each with a year, a photo and a few paragraphs | `about.json` `history.milestones` |
 | 53 | **Founding pastors** (the bishops and pastors who planted both churches): names, titles, photos, words, bios, approval | `people.json` `foundingPastors` |
 | 54 | Each branch's **Advisory** and **Pastorate**: a team photo and the list of names with roles | `locations.json` `teams` |
-| 55 | Each location's **social accounts** (YouTube, Instagram, Facebook links) and the church-wide ones | `locations.json` `social`, `site.json` `social` |
+| 55 | Each location's **social accounts** (YouTube, Instagram, Facebook links) | `locations.json` `social` |
 | 56 | Real **stories / testimonies**, each with the person's permission | `stories.json` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
 

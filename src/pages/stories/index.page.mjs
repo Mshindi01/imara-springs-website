@@ -1,71 +1,58 @@
 // @ts-check
 /*
- * Stories & Socials (/stories/): CONTENT §3, Mariners-style. A featured story +
- * story cards (approved stories only, shared with permission, plus labelled samples), then
- * the socials PER LOCATION: chips switch between the church-wide accounts and each
- * branch's own (buttons share the row: 1 = full width, 2 = halves…; none = a note), and a
+ * Stories & Socials (/stories/): CONTENT §3, Mariners-style. There can be many stories:
+ * the FEATURED ones (featured: true, newest first, at most MAX_FEATURED; or the newest few)
+ * sit in a carousel; the rest are cards underneath (the first GRID, then "See more
+ * stories" opens the others). Approved stories only (shared with permission), plus
+ * labelled samples. Then
+ * the socials PER LOCATION (there are no church-wide accounts): chips switch between the
+ * branches (buttons share the row: 1 = full width, 2 = halves…; none = a note), and a
  * feed area. The feed will be a click-to-load embed (PRIVACY §2)
  * once the accounts are confirmed; until then it says so.
  */
 import { html } from '../../lib/html.mjs';
-import { isKnown, stripDraft } from '../../lib/format.mjs';
+import { stripDraft } from '../../lib/format.mjs';
 import { icon } from '../../partials/icon.mjs';
 import { img } from '../../partials/figure.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { storyCard } from '../../partials/cards.mjs';
 import { chips } from '../../partials/ui.mjs';
+import { carousel } from '../../partials/carousel.mjs';
+import { socialAccounts, socialButtons } from '../../partials/social-buttons.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
+
+const MAX_FEATURED = 5;
+const GRID = 6;
 
 const TILES = ['tile-blue', 'tile-accent', 'tile-teal', 'tile-deep', 'tile-sky', 'tile-blue'];
 
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = /** @type {any} */ (ctx.data.stories);
-  return { title: m.title, description: m.description, modules: ['read-out', 'chips'] };
-}
-
-const PLATFORM = /** @type {Record<string, string>} */ ({ youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' });
-
-/**
- * One account as a big button (they share the row: 1 = full width, 2 = halves, 3 = thirds).
- * Samples don't link anywhere.
- * @param {{ platform: string, url?: string, label?: string, handle?: string, sample?: boolean }} a
- */
-function socialButton(a) {
-  const name = a.label ?? PLATFORM[a.platform] ?? a.platform;
-  const inner = html`<span class="social-button__icon" aria-hidden="true">${icon(a.platform)}</span>
-    <span class="social-button__text">
-      <span class="social-button__name">${name}</span>
-      <span class="social-button__handle">${a.sample ? 'Sample' : a.handle ?? 'Follow us'}</span>
-    </span>`;
-  return html`<li>${
-    a.sample || !isKnown(a.url)
-      ? html`<span class="social-button social-button--${a.platform} is-sample">${inner}</span>`
-      : html`<a class="social-button social-button--${a.platform}" href="${a.url}" target="_blank" rel="noopener">${inner}${icon('arrow-up-right', { className: 'social-button__go' })}<span class="sr-only"> (opens in a new tab)</span></a>`
-  }</li>`;
+  return { title: m.title, description: m.description, modules: ['read-out', 'chips', 'carousel'] };
 }
 
 /** @param {BuildContext} ctx */
 export function render(ctx) {
   const data = /** @type {any} */ (ctx.data.stories);
-  const stories = ctx.data.stories.stories.filter((s) => s.approved || /** @type {any} */ (s).sample);
-  const [featured, ...others] = stories;
+  const stories = ctx.data.stories.stories
+    .filter((s) => s.approved || s.sample)
+    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
+  let featured = stories.filter((s) => s.featured).slice(0, MAX_FEATURED);
+  if (!featured.length) featured = stories.slice(0, 3);
+  const others = stories.filter((s) => !featured.includes(s));
+  const branchOf = (/** @type {string | undefined} */ slug) => ctx.data.locations.branches.find((b) => b.slug === slug)?.name;
   const toCard = (/** @type {import('../../lib/types.mjs').Story} */ s) => ({
     title: s.title,
     summary: s.summary,
     href: `/stories/${s.slug}/`,
     image: s.photo ?? 'story',
-    tag: `${s.sample ? 'Sample · ' : ''}${s.kind ?? 'Story'}`,
+    tag: [s.sample ? 'Sample' : '', s.kind ?? 'Story', branchOf(s.branch) ?? ''].filter(Boolean).join(' · '),
   });
 
-  // Socials: the church-wide accounts, then each branch's own (some have none).
-  const known = (/** @type {{ url?: string, sample?: boolean }} */ a) => isKnown(a.url) || a.sample;
-  const groups = [
-    { key: 'church', name: data.page.socialsChurch, accounts: ctx.site.social.filter(known) },
-    ...ctx.data.locations.branches.map((b) => ({ key: b.slug, name: b.name, accounts: (b.social ?? []).filter(known) })),
-  ];
-  const anySample = groups.some((g) => g.accounts.some((a) => /** @type {any} */ (a).sample));
+  // Socials: each branch's own accounts (no church-wide ones; some branches have none).
+  const groups = ctx.data.locations.branches.map((b) => ({ key: b.slug, name: b.name, accounts: socialAccounts(b.social) }));
 
   return html`${pageHero({
       eyebrow: data.page.eyebrow,
@@ -76,10 +63,25 @@ export function render(ctx) {
 
     <section class="section stories" aria-labelledby="stories-title">
       <div class="container">
-        <h2 class="sr-only" id="stories-title">Stories</h2>
-        ${featured
-          ? html`<div class="stories__featured" data-reveal>${storyCard(ctx, toCard(featured))}</div>
-              ${others.length ? html`<ul class="stories__grid" role="list" data-reveal-stagger>${others.map((s) => html`<li>${storyCard(ctx, toCard(s))}</li>`)}</ul>` : ''}`
+        <h2 class="sr-only" id="stories-title">${data.page.featuredTitle}</h2>
+        ${featured.length
+          ? html`<div class="stories__featured" data-reveal>
+              ${featured.length > 1
+                ? carousel({ id: 'stories-carousel', label: data.page.featuredTitle, slides: featured.map((s) => storyCard(ctx, toCard(s))), className: 'stories-carousel' })
+                : storyCard(ctx, toCard(featured[0]))}
+            </div>
+            ${others.length
+              ? html`<div class="stories__more">
+                  <h2 class="stories__more-title" data-reveal>${data.page.moreTitle}</h2>
+                  <ul class="stories__grid" role="list" data-reveal-stagger>${others.slice(0, GRID).map((s) => html`<li>${storyCard(ctx, toCard(s))}</li>`)}</ul>
+                  ${others.length > GRID
+                    ? html`<details class="stories__rest">
+                        <summary class="btn btn--outline">${data.page.seeMore} (${others.length - GRID})${icon('chevron-down')}</summary>
+                        <ul class="stories__grid" role="list">${others.slice(GRID).map((s) => html`<li>${storyCard(ctx, toCard(s))}</li>`)}</ul>
+                      </details>`
+                    : ''}
+                </div>`
+              : ''}`
           : html`<p class="branch-pending">${icon('heart')} ${data.page.pending}</p>`}
       </div>
     </section>
@@ -96,21 +98,19 @@ export function render(ctx) {
           key: 'loc',
           target: '#social-panels',
           mode: 'swap',
-          items: groups.map((g) => ({ value: g.key, label: g.key === 'church' ? 'Church-wide' : g.name })),
+          items: groups.map((g) => ({ value: g.key, label: g.name })),
         })}
         <div class="social-panels" id="social-panels" data-stack>
           ${groups.map(
             (g) => html`<section class="social-panel" data-filter-item data-loc="${g.key}" aria-labelledby="social-${g.key}">
               <h3 class="social-panel__title" id="social-${g.key}">${g.name}</h3>
               ${g.accounts.length
-                ? html`<ul class="social-buttons social-buttons--${Math.min(g.accounts.length, 4)}" role="list">
-                    ${g.accounts.map((a) => socialButton(/** @type {any} */ (a)))}
-                  </ul>`
-                : html`<p class="social-panel__none">${icon('info')} ${g.key === 'church' ? data.page.socialsChurchNone : data.page.socialsNone.replace('{branch}', g.name)}</p>`}
+                ? socialButtons(g.accounts)
+                : html`<p class="social-panel__none">${icon('info')} ${data.page.socialsNone.replace('{branch}', g.name)}</p>`}
+              ${g.accounts.some((a) => a.sample) ? html`<p class="people-note">${icon('info')} ${data.page.socialsSamplesNote}</p>` : ''}
             </section>`
           )}
         </div>
-        ${anySample ? html`<p class="people-note">${icon('info')} ${data.page.socialsSamplesNote}</p>` : ''}
         <div class="feed-facade" data-reveal>
           <ul class="feed-facade__tiles" role="list" aria-hidden="true">
             ${TILES.map((t) => html`<li>${img(ctx, t, { decorative: true })}</li>`)}
