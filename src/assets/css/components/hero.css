@@ -109,8 +109,9 @@
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -22% -18% -10%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--deep) 97%, transparent) 45%, color-mix(in srgb, var(--deep) 85%, transparent) 70%, transparent);
+    /* a soft, lighter wash behind the logo and text: no hard "splotch" edge */
+    inset: -12% -8% -6%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--deep) 84%, transparent) 0%, color-mix(in srgb, var(--deep) 62%, transparent) 55%, transparent 100%);
     pointer-events: none;
   }
 
