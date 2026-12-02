@@ -10,7 +10,7 @@ import { isKnown, stripDraft } from '../../lib/format.mjs';
 import { icon } from '../../partials/icon.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { tabs } from '../../partials/ui.mjs';
-import { carousel } from '../../partials/carousel.mjs';
+import { historyTimeline } from '../../partials/history-timeline.mjs';
 import { readOut } from '../../partials/word-reveal.mjs';
 import { resourceCard } from '../../partials/cards.mjs';
 
@@ -19,7 +19,7 @@ import { resourceCard } from '../../partials/cards.mjs';
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = ctx.data.about;
-  return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'tabs', 'carousel'] };
+  return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'tabs', 'timeline', 'dialog'] };
 }
 
 /** @param {string} text */
@@ -32,22 +32,11 @@ export function render(ctx) {
 
   const historyPanel = html`<div class="stack">
     ${isKnown(history.intro) ? html`<p class="about-lead">${history.intro}</p>` : ''}
-    ${history.milestones.length
-      ? carousel({
-          id: 'history-timeline',
-          label: 'Milestones',
-          perView: 3,
-          className: 'timeline',
-          slides: history.milestones.map(
-            (/** @type {{ year: string, title: string, text?: string }} */ m) => html`<div class="timeline__item">
-              <span class="timeline__dot" aria-hidden="true"></span>
-              <p class="timeline__year">${m.year}</p>
-              <h4 class="timeline__title">${m.title}</h4>
-              ${m.text ? html`<p class="timeline__text">${m.text}</p>` : ''}
-            </div>`
-          ),
-        })
-      : pending(history.pending)}
+    ${history.note ? html`<p class="tl-note">${history.note}</p>` : ''}
+    ${history.milestones.length ? historyTimeline(ctx, history) : pending(history.pending)}
+    ${history.milestones.some((/** @type {any} */ m) => m.sample)
+      ? html`<p class="people-note">${icon('info')} These are sample moments showing how our story will be told. The real history (years, photos and stories) will replace them.</p>`
+      : ''}
   </div>`;
 
   const visionPanel = html`<div class="vm-grid">

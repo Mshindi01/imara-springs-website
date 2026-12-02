@@ -1,0 +1,288 @@
+/*
+ * Our history: a horizontal "Y" (partials/history-timeline.mjs + ui/timeline.js).
+ * Lifespring Chapel (sky) and Nairobi Chapel Imara (blue) run as two lines that curve
+ * into one at the merger: Imara Springs Life Chapel (green). --d = an event's distance
+ * from the middle in columns: the middle one is crisp, the others greyish and faint.
+ */
+
+@layer components {
+  .tl {
+    --col: 230px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .tl-note {
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  .tl__scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(40rem 14rem at 50% 50%, color-mix(in srgb, var(--leaf-50) 70%, transparent), transparent 70%),
+      var(--mist);
+  }
+
+  .tl__scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tl__scroller:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* With JS the first and last events can reach the middle */
+  .tl.is-enhanced .tl__scroller {
+    padding-inline: calc(50% - var(--col) / 2);
+  }
+
+  .tl__track {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+  }
+
+  .tl__lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .tl-line {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .tl-line--lifespring {
+    stroke: var(--logo-sky);
+  }
+
+  .tl-line--imara {
+    stroke: var(--logo-blue);
+  }
+
+  .tl-line--merged {
+    stroke: var(--accent);
+    stroke-width: 6;
+  }
+
+  /* Lane names sit just before the start of each line (the merged one just after the join) */
+  .tl__tag {
+    position: absolute;
+    transform: translate(-100%, -50%);
+    padding: .2rem .6rem;
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--deep);
+    font-size: .6875rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--deep) 50%, transparent);
+  }
+
+  .tl__tag--merged {
+    transform: translate(0, calc(-100% - 12px));
+  }
+
+  .tl__events {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tl__event {
+    --d: 0;
+    --lane: var(--accent);
+    position: absolute;
+    width: var(--col);
+    height: 0;
+    transform: translateX(-50%);
+  }
+
+  .tl__event--lifespring {
+    --lane: var(--logo-sky);
+  }
+
+  .tl__event--imara {
+    --lane: var(--logo-blue);
+  }
+
+  .tl__dot {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 50%;
+    inset-block-start: 0;
+    width: 18px;
+    height: 18px;
+    border: 4px solid var(--lane);
+    border-radius: 50%;
+    background: var(--white);
+    transform: translate(-50%, -50%);
+  }
+
+  .tl__event--merger .tl__dot {
+    width: 26px;
+    height: 26px;
+    border-width: 6px;
+    border-color: var(--deep);
+    background: var(--accent);
+  }
+
+  .tl__card {
+    position: absolute;
+    inset-inline-start: 50%;
+    display: grid;
+    gap: .2rem;
+    width: calc(var(--col) - 24px);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--deep);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
+  }
+
+  /* the merger: its card starts at the join and runs right, below the line */
+  .tl__event--merger .tl__card {
+    inset-inline-start: calc(50% + 18px);
+    inset-block-start: 22px;
+    transform: none;
+    text-align: start;
+  }
+
+  .tl.is-enhanced .tl__event--merger .tl__card {
+    transform: scale(calc(1 - min(var(--d), 2) * .06));
+    transform-origin: 0 0;
+  }
+
+  .is-above .tl__card {
+    inset-block-end: 20px;
+  }
+
+  .is-below .tl__card {
+    inset-block-start: 20px;
+  }
+
+  .tl__year {
+    color: var(--green-700);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .tl__title {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .tl__card:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  /* Far from the middle: smaller, greyish and faint */
+  .tl.is-enhanced .tl__card {
+    opacity: calc(1 - min(var(--d), 3) * .22);
+    filter: grayscale(calc(min(var(--d), 1.5) * .66));
+    transform: translateX(-50%) scale(calc(1 - min(var(--d), 2) * .06));
+  }
+
+  .tl.is-enhanced .tl__event:not(.is-centre) .tl__dot {
+    opacity: calc(1 - min(var(--d), 3) * .2);
+  }
+
+  .tl.is-enhanced .is-centre .tl__card {
+    border-color: var(--lane);
+    box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--deep) 55%, transparent);
+  }
+
+  html.reduced-motion .tl.is-enhanced .tl__card {
+    transform: translateX(-50%);
+    transition: none;
+  }
+
+  .tl__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+  }
+
+  .tl__nav[hidden] {
+    display: none;
+  }
+
+  .tl__count {
+    min-width: 5ch;
+    color: var(--muted);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* No JS: the whole story as a list under the timeline */
+  .tl-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+  }
+
+  html.js .tl-list {
+    display: none;
+  }
+
+  .tl-list__meta {
+    color: var(--green-700);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .tl-list__title {
+    font-size: 1.125rem;
+  }
+
+  /* The story modal */
+  .tl-chip--lifespring {
+    background: color-mix(in srgb, var(--logo-sky) 18%, var(--white));
+    color: var(--deep);
+  }
+
+  .tl-chip--imara {
+    background: color-mix(in srgb, var(--logo-blue) 14%, var(--white));
+    color: var(--deep);
+  }
+
+  .modal .tl-chip--merger,
+  .modal .tl-chip--merged {
+    background: var(--leaf-50);
+    color: var(--green-700);
+  }
+
+  .tl-modal__year {
+    color: var(--green-700);
+    font-size: .8125rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+}

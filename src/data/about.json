@@ -11,7 +11,213 @@
   "history": {
     "title": "Our history",
     "intro": "[CONFIRM: a short introduction to the church's story]",
-    "milestones": [],
+    "note": "Two churches, one story: Lifespring Chapel and Nairobi Chapel Imara came together as Imara Springs Life Chapel.",
+    "lineages": {
+      "lifespring": {
+        "name": "Lifespring Chapel",
+        "short": "Lifespring"
+      },
+      "imara": {
+        "name": "Nairobi Chapel Imara",
+        "short": "Nairobi Chapel Imara"
+      },
+      "merged": {
+        "name": "Imara Springs Life Chapel",
+        "short": "Imara Springs"
+      }
+    },
+    "milestones": [
+      {
+        "id": "ls-begins",
+        "lineage": "lifespring",
+        "year": "[CONFIRM]",
+        "title": "Sample: Lifespring Chapel begins",
+        "summary": "The first gathering of what became Lifespring Chapel.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "church-family",
+        "sample": true
+      },
+      {
+        "id": "ls-home",
+        "lineage": "lifespring",
+        "year": "[CONFIRM]",
+        "title": "Sample: a home of our own",
+        "summary": "Lifespring settles into its first home.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "welcome",
+        "sample": true
+      },
+      {
+        "id": "im-planted",
+        "lineage": "imara",
+        "year": "[CONFIRM]",
+        "title": "Sample: Nairobi Chapel plants Imara",
+        "summary": "Nairobi Chapel Imara holds its first service.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "small-group",
+        "sample": true
+      },
+      {
+        "id": "ls-grows",
+        "lineage": "lifespring",
+        "year": "[CONFIRM]",
+        "title": "Sample: Lifespring grows",
+        "summary": "A season of growth and new ministries.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "kids",
+        "sample": true
+      },
+      {
+        "id": "im-grows",
+        "lineage": "imara",
+        "year": "[CONFIRM]",
+        "title": "Sample: Imara takes root",
+        "summary": "Nairobi Chapel Imara grows in its community.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "church-family",
+        "sample": true
+      },
+      {
+        "id": "merger",
+        "lineage": "merger",
+        "year": "[CONFIRM]",
+        "title": "Sample: two churches become one",
+        "summary": "Lifespring Chapel and Nairobi Chapel Imara merge to become Imara Springs Life Chapel.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "church-family",
+        "sample": true
+      },
+      {
+        "id": "m-imaralife",
+        "lineage": "merged",
+        "year": "[CONFIRM]",
+        "title": "Sample: ImaraLIFE",
+        "summary": "The first home of the united church.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "location-imara",
+        "sample": true
+      },
+      {
+        "id": "m-syokimau",
+        "lineage": "merged",
+        "year": "[CONFIRM]",
+        "title": "Sample: SyokimauLIFE opens",
+        "summary": "A new location for a growing family.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "location-syokimau",
+        "sample": true
+      },
+      {
+        "id": "m-embakasi",
+        "lineage": "merged",
+        "year": "[CONFIRM]",
+        "title": "Sample: EmbakasiLIFE opens",
+        "summary": "Another home in the family.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "location-embakasi",
+        "sample": true
+      },
+      {
+        "id": "m-narok",
+        "lineage": "merged",
+        "year": "[CONFIRM]",
+        "title": "Sample: NarokLIFE opens",
+        "summary": "The family reaches Narok.",
+        "body": [
+          {
+            "type": "p",
+            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+          },
+          {
+            "type": "p",
+            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+          }
+        ],
+        "image": "location-narok",
+        "sample": true
+      }
+    ],
     "pending": "Our story is being written up. The milestones of our journey will appear here soon."
   },
   "vision": {

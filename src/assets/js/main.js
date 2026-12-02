@@ -58,6 +58,7 @@ const MODULES = {
   'bg-video': './ui/bg-video.js',
   'calendar-reel': './ui/calendar-reel.js',
   'ministry-grid': './ui/ministry-grid.js',
+  timeline: './ui/timeline.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
 };
