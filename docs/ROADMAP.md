@@ -66,10 +66,7 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - **People:** lead pastors, founding pastors, elders and executive pastors each with a profile (title, word, bio, family, photo with crop preview, approval).
 - **Branch teams:** per branch, Advisory and Pastorate as a team photo (wide crop) plus a list of names and roles; teams can be added or renamed.
 
-**Latest social posts ("feed"), planned for C3:**
-- **YouTube:** each channel's public RSS feed (no API key). The server fetches it on a schedule, stores titles and dates, downloads thumbnails to our server, and shows them as click-to-load cards: **no cookies, no consent needed**.
-- **Instagram / Facebook:** Meta's **Graph API** (Business/Creator accounts linked to a Facebook Page, an app with a long-lived access token that must be refreshed about every 60 days). The server fetches recent posts, **stores the images on our server**, and shows them as cards linking to the post: no Meta scripts on our pages, so **no Meta cookies for visitors**. The alternative, Meta's own embed widgets, loads Meta scripts and cookies, so it would need the "Videos & maps" (or a new "Social media") consent category.
-- **Privacy:** server-side fetching means visitors never contact Meta until they click through. The privacy policy then names Meta and Google/YouTube as sources of the content shown, and keeps saying no social cookies are set by our pages. Tokens are stored as server secrets.
+**Latest social posts ("feed"): dropped (2026-12-02).** The Meta Graph API work (business accounts, app review, tokens to renew) is too much for what it adds. The site links to each location's accounts instead (Stories & Socials, and "Follow {branch}" on branch pages).
 
 **Live services, planned for C2** (requested in round 2; Part A shows the layout with a sample on ImaraLIFE):
 - Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.

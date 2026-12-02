@@ -6,14 +6,11 @@
  * stories" opens the others). Approved stories only (shared with permission), plus
  * labelled samples. Then
  * the socials PER LOCATION (there are no church-wide accounts): chips switch between the
- * branches (buttons share the row: 1 = full width, 2 = halves…; none = a note), and a
- * feed area. The feed will be a click-to-load embed (PRIVACY §2)
- * once the accounts are confirmed; until then it says so.
+ * branches (buttons share the row: 1 = full width, 2 = halves…; none = a note).
+ * No "latest posts" feed (dropped 2026-12-02: the Meta API work isn't worth it).
  */
 import { html } from '../../lib/html.mjs';
-import { stripDraft } from '../../lib/format.mjs';
 import { icon } from '../../partials/icon.mjs';
-import { img } from '../../partials/figure.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { storyCard } from '../../partials/cards.mjs';
 import { chips } from '../../partials/ui.mjs';
@@ -23,9 +20,7 @@ import { socialAccounts, socialButtons } from '../../partials/social-buttons.mjs
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 
 const MAX_FEATURED = 5;
-const GRID = 6;
-
-const TILES = ['tile-blue', 'tile-accent', 'tile-teal', 'tile-deep', 'tile-sky', 'tile-blue'];
+const GRID = 3;
 
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
@@ -110,15 +105,6 @@ export function render(ctx) {
               ${g.accounts.some((a) => a.sample) ? html`<p class="people-note">${icon('info')} ${data.page.socialsSamplesNote}</p>` : ''}
             </section>`
           )}
-        </div>
-        <div class="feed-facade" data-reveal>
-          <ul class="feed-facade__tiles" role="list" aria-hidden="true">
-            ${TILES.map((t) => html`<li>${img(ctx, t, { decorative: true })}</li>`)}
-          </ul>
-          <div class="feed-facade__note">
-            <h3 class="feed-facade__title">${data.page.feedTitle}</h3>
-            <p>${stripDraft(data.page.feedPending)}</p>
-          </div>
         </div>
       </div>
     </section>`;

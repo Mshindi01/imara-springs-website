@@ -76,7 +76,7 @@ The **circle is the page's vibe**: a large circle at the top (left), with the ti
 - `/about/`: **History** `[CONFIRM]` (a timeline), **Vision & Mission** `[CONFIRM]`, **Statement of Faith** summary `[CONFIRM]`.
 - `/about/our-people/`: **Lead Pastors** (Pst Aluma & Pst Muthengi, with spouses, a featured detailed bio), **the Pastorate** (a gallery: detailed bios for some, short for others, spouses included, an "Executive Pastor" tag where applicable), **Elders**.
 - `/about/resources/`: Our Constitution · Our Finance Policy · Data Protection Policy · Statement of Faith (+ vision). PDF cards (`[CONFIRM files]`).
-- `/stories/`: **Stories & Socials** (Mariners-style): story cards (testimonies, baptisms) + social feeds as click-to-load embeds + links to each platform `[CONFIRM handles]`.
+- `/stories/`: **Stories & Socials** (Mariners-style): featured stories in a carousel, then 3 story cards with a "See more stories" toggle for the rest; then each location's social accounts (chips per location; no church-wide accounts). No social feed (dropped 2026-12-02).
 
 ### Ministries `/ministries/`
 Carousel + grid of ministries (each with a short description, who it's for, when it meets `[CONFIRM]`) + **Ministry calendar** (from `events.json`, filter "ministry").
