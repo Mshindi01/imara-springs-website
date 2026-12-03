@@ -71,7 +71,7 @@ Self-hosted WOFF2 (Latin subset, `tools/subset-fonts.py`) with `font-display: sw
 ## 3. Layout & components
 
 - **Container** 1180px, side padding 32px (20px mobile). Section padding `clamp(64px, 8vw, 96px)`. Short sections: never more than one idea per section.
-- **Header:** white, sticky. Logo left; nav: **Locations ▾ · Our Pillars ▾ · Ministries · Watch · Events · About ▾**; right: **Give** (outline pill) + **Get Connected** (accent pill with shadow). Dropdowns are mega-panels: Locations lists the 4 branches + Kisima + Compassion as cards; Our Pillars shows the 4 pillars with their dot colours; About lists History · Vision & Mission · Our People · Resources · Stories. Mobile: a full-screen menu (deep blue) with accordions, and Get Connected pinned at the bottom.
+- **Header:** white, sticky. Logo left; nav: **Locations ▾ · Our Pillars ▾ · Ministries · Watch · Events · About ▾**; right: **Give** (outline pill) + **Get Connected** (accent pill with shadow). Dropdowns are mega-panels: Locations lists the 4 branches + Kisima + Compassion as cards; Our Pillars lists the pillars like the pamphlet (blue uppercase words + subtitles, no dots); About lists History · Vision & Mission · Our People · Resources · Stories. Mobile: a full-screen menu (deep blue) with accordions, and Get Connected pinned at the bottom.
 - **Buttons:** `primary` = accent pill, deep text, `0 12px 24px -12px` shadow, min-height 52px. `secondary` = deep pill, white text. `outline` = 2px deep border. `on-dark` variants. Hover: lift 2px + a stronger shadow (`--ease-out`, 250ms). Press: scale .98.
 - **Hero (Home):** a deep-blue gradient over the photo, centred eyebrow + headline + script tagline + 2 buttons. The **4 "ways in" cards** overlap the bottom of the hero (Mariners): I'm new · Find a location · Watch a sermon · Give (the Give card is deep).
 - **Split section (Willow):** a big serif headline on the left, text + one button on the right.
@@ -92,7 +92,8 @@ Self-hosted WOFF2 (Latin subset, `tools/subset-fonts.py`) with `font-display: sw
 
 ### The pillars circle (signature component)
 Built from `src/partials/pillar-circle.mjs` + `assets/js/ui/pillar-circle.js` + CSS. Reference: `docs/reference/mariners-pillar-circle.png`.
-- An outer **photo ring** (a circle with a crossfading photo per pillar; two stacked layers so photos dissolve rather than cut), a white inner circle, and a **dashed orbit** with **4 dots at N/E/S/W** that are real `<button>`s labelled Connect (accent), Follow (blue), Belong (sky), Grow (teal). The centre shows an icon, the pillar name (serif) and a one-line tagline.
+- An outer **photo ring** (a circle with a crossfading photo per pillar; two stacked layers so photos dissolve rather than cut), a white inner circle, and a **dashed orbit** with **one small blue node per pillar** (five today: Connect, Follow, Belong, Grow, Go), spread evenly (positions computed in `pillar-circle.mjs`), each a real `<button>` with its **uppercase word** label (white pill; the active one blue). The centre shows the active pillar as the **pamphlet wordmark** (big uppercase blue Montserrat ExtraBold) with its grey subtitle. **No per-pillar colours, no icons** (decided 2026-12-02, from the church's pamphlet).
+- **The pamphlet list** (`pillarWords()`): each pillar as a strong blue uppercase word with its grey subtitle under it. Used in the nav menu, on Home and as the no-JS list.
 - A faint decorative dashed circle partly off-canvas behind the section (as in the Mariners reference), with two small coloured dots on it.
 - Pillar data comes from `src/data/pillars.json`.
 

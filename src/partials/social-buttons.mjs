@@ -8,13 +8,14 @@
 import { html } from '../lib/html.mjs';
 import { isKnown } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {{ platform: string, url?: string, label?: string, handle?: string, sample?: boolean }} Account */
 
 const PLATFORM = /** @type {Record<string, string>} */ ({ youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook' });
 
 /** The accounts worth showing: real links, or labelled samples. @param {Account[] | undefined} list */
-export const socialAccounts = (list) => (list ?? []).filter((a) => isKnown(a.url) || a.sample);
+export const socialAccounts = (list) => (list ?? []).filter((a) => isKnown(a.url) || (a.sample && sampleLabels()));
 
 /** @param {Account} a */
 function socialButton(a) {
@@ -22,7 +23,7 @@ function socialButton(a) {
   const inner = html`<span class="social-button__icon" aria-hidden="true">${icon(a.platform)}</span>
     <span class="social-button__text">
       <span class="social-button__name">${name}</span>
-      <span class="social-button__handle">${a.sample ? 'Sample' : a.handle ?? 'Follow us'}</span>
+      <span class="social-button__handle">${a.sample && sampleLabels() ? 'Sample' : a.handle ?? 'Follow us'}</span>
     </span>`;
   return html`<li>${
     a.sample || !isKnown(a.url)

@@ -8,7 +8,7 @@
     "Faithful",
     "Fearless"
   ],
-  "description": "Imara Springs Life Chapel is one church family with many homes: ImaraLIFE, SyokimauLIFE, EmbakasiLIFE and NarokLIFE.",
+  "description": "Imara Springs LIFE Chapel is one church family with many homes: a community of believers who are intensely passionate about God, committed to living faithfully and fearlessly impacting society to the glory of God.",
   "lang": "en-KE",
   "url": "",
   "basePath": "",
@@ -119,7 +119,7 @@
             "href": "/about/#history"
           },
           {
-            "label": "Vision & Mission",
+            "label": "Who we are",
             "href": "/about/#vision"
           },
           {
@@ -191,5 +191,6 @@
       "to": "/sermons/",
       "note": "Round 2: 'Watch' was renamed 'Sermons'"
     }
-  ]
+  ],
+  "showSampleLabels": false
 }

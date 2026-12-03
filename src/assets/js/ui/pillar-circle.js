@@ -2,7 +2,7 @@
 /**
  * pillar-circle.js: the signature component (DESIGN_SYSTEM §3 + §5.5).
  *
- *  - The four dots become real buttons (aria-pressed, roving tabindex: arrow keys
+ *  - The pillar nodes (any number, placed by pillar-circle.mjs) become real buttons (aria-pressed, roving tabindex: arrow keys
  *    move between them, Home/End, Enter/Space selects).
  *  - Auto-advance every 8s (data-interval). A thin progress arc fills around the
  *    active dot; the arc's own animation is the timer, so pausing it pauses everything.
@@ -42,7 +42,7 @@ function setup(root, ctx) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = span.className;
-    b.setAttribute('style', span.getAttribute('style') ?? '');
+    b.setAttribute('style', span.getAttribute('style') ?? ''); // --x / --y
     b.dataset.index = String(i);
     b.innerHTML = span.innerHTML; // progress arc + the label (the accessible name)
     b.setAttribute('aria-pressed', String(i === 0));
@@ -109,7 +109,6 @@ function setup(root, ctx) {
         .finished.catch(() => {});
       if (mine !== token) return;
     }
-    content.style.setProperty('--dot', `var(--${tpl.dataset.color})`);
     content.replaceChildren(tpl.content.cloneNode(true));
     content.getAnimations().forEach((a) => a.cancel());
     const tagline = /** @type {HTMLElement | null} */ (content.querySelector('[data-write-on]'));

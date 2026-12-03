@@ -50,19 +50,22 @@
  */
 
 /**
- * @typedef {object} Pillar
+ * @typedef {object} Pillar  One of the five ministry pillars (Connect · Follow · Belong · Grow · Go),
+ *   in the order they sit around the circle (positions are computed from the count).
  * @property {string} slug
- * @property {string} name
- * @property {'accent' | 'blue' | 'sky' | 'teal'} color
- * @property {'n' | 'e' | 's' | 'w'} position
- * @property {string} icon
- * @property {string} tagline
+ * @property {string} name         shown as the pamphlet wordmark (uppercase, blue)
+ * @property {string} subtitle     the pamphlet's line under it ("Worship and Prayer Services")
+ * @property {{ tag: string, text: string }} commitment  "#I'm CONNECTED" + what it means
  * @property {string} summary
- * @property {string | null} [media]  a photo key or a YouTube link (cards + the event page hero)
- * @property {string} body
+ * @property {string[]} body       paragraphs
+ * @property {{ title: string, text: string }[]} [steps]  e.g. Follow's four steps, Belong's communities
+ * @property {boolean} [stepsNumbered]  true when the steps are a sequence (Follow)
  * @property {{ reference: string, text: string }} scripture
- * @property {{ title: string, body: string, href?: string }[]} ways
- * @property {string[]} photos  ids from photos.json
+ * @property {{ label: string, href: string, note?: string }[]} actions
+ *   The action buttons (ChurchTrac / YouVersion links); the CMS adds, removes, edits and
+ *   reorders them. An empty href renders a blank button (no link) until the link is added.
+ * @property {{ title: string, body: string, href?: string }[]} ways  "Ways to take a next step"
+ * @property {string[]} photos  ids from photos.json (the circle's photo ring)
  */
 
 /**
@@ -87,6 +90,7 @@
  * @property {string} slug
  * @property {string} name
  * @property {string} area
+ * @property {string} [phone]  the location's phone line (from the church's pamphlet)
  * @property {string} welcome
  * @property {{ day: string, time: string, name: string }[]} services
  * @property {{ name: string, address: string, directionsUrl: string, mapQuery: string }} venue
@@ -98,7 +102,7 @@
  * @property {string} [heroMedia]  Optional photo key or YouTube link behind the branch hero (partials/media.mjs)
  * @property {{ url: string, title: string, sample?: boolean }} live  A live service: set the YouTube link while the
  *   church is live (CMS in Part C) and the branch page shows a full-width live player; "" = nothing shows.
- * @property {{ writeup: string }} give
+ * @property {{ writeup: string, paybill?: string }} give  paybill: the M-Pesa business number
  * @property {Person[]} dreamTeam  The section hides when this is empty.
  * @property {string} image
  */
@@ -225,7 +229,7 @@
  * @property {Theme} theme
  * @property {any} home
  * @property {{ intro: any, page: any, orderConfirmed: boolean, pillars: Pillar[] }} pillars
- * @property {{ intro: any, page: any, branchPage: any, branches: Branch[], family: FamilyEntry[] }} locations
+ * @property {{ intro: any, page: any, branchPage: any, branches: Branch[], family: FamilyEntry[], contacts: any }} locations
  * @property {any} sermons
  * @property {any} about
  * @property {any} imnew

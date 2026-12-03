@@ -3,6 +3,7 @@ import { html } from '../lib/html.mjs';
 import { asset } from '../lib/url.mjs';
 import { stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /**
  * @typedef {{ title: string, description?: string, file?: string, url?: string,
@@ -21,7 +22,7 @@ function item(r) {
       <span class="res-item__icon" aria-hidden="true">${icon(TYPE_ICON[r.type ?? ''] ?? 'file-text')}</span>
       <span class="res-item__name">
         <span class="res-item__title">${r.title}</span>
-        <span class="res-item__type">${r.type ?? 'File'}${r.sample ? ' · Sample' : ''}</span>
+        <span class="res-item__type">${r.type ?? 'File'}${r.sample && sampleLabels() ? ' · Sample' : ''}</span>
       </span>
       ${icon('chevron-down', { className: 'res-item__chevron' })}
     </summary>

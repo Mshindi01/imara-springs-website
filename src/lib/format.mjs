@@ -112,3 +112,17 @@ export function monthOf(value) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit' }).format(date);
   return { key: parts.slice(0, 7), label: formatDate(date, { month: 'long', year: 'numeric' }) };
 }
+
+/**
+ * Kenyan phone numbers: "0724270769" → display "0724 270 769" and a tel: link
+ * "tel:+254724270769". A number that isn't 10 digits (e.g. a misprint) gets no link.
+ * @param {string} value
+ * @returns {{ display: string, tel: string | null }}
+ */
+export function phone(value) {
+  const digits = String(value ?? '').replace(/\D/g, '');
+  if (/^0\d{9}$/.test(digits)) {
+    return { display: `${digits.slice(0, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`, tel: `tel:+254${digits.slice(1)}` };
+  }
+  return { display: String(value ?? ''), tel: null };
+}

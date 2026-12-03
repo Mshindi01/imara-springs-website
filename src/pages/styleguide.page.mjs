@@ -156,7 +156,7 @@ export function render(ctx) {
         <div><dt>Covered By Your Grace · accents only · 26px (minimum)</dt><dd class="script sg-script-26">${site.tagline}</dd></div>
         <div><dt>Covered By Your Grace · 32px</dt><dd class="script sg-script-32">— Your Imara Springs family</dd></div>
         <div><dt>Covered By Your Grace · 40px</dt><dd class="script sg-script-40">welcome home</dd></div>
-        <div><dt>Covered By Your Grace · 56px</dt><dd class="script sg-script-56">${stripDraft(pillars[0].tagline)}</dd></div>
+        <div><dt>Covered By Your Grace · 56px</dt><dd class="script sg-script-56">${pillars[0].commitment.tag}</dd></div>
       </dl>`,
     { tone: 'mist', lead: "Montserrat, the logo's typeface: ExtraBold for headlines, Light for quiet labels, regular for everything you read and tap. Covered By Your Grace (the logo's hand lettering) for small handwritten accents." }
   )}
@@ -389,7 +389,7 @@ export function render(ctx) {
       <div class="sg-lab__item">
         <div class="sg-lab__head"><h3>Reveal</h3><button type="button" class="btn btn--ghost btn--sm" data-replay="reveal" data-target="#sg-reveal">${icon('rotate-ccw')}Replay</button></div>
         <ul id="sg-reveal" class="sg-boxes" role="list" data-reveal-stagger>
-          ${pillars.map((p) => html`<li style="--dot: var(--${p.color})">${p.name}</li>`)}
+          ${pillars.map((p) => html`<li>${p.name}</li>`)}
         </ul>
       </div>
       <div class="sg-lab__item">

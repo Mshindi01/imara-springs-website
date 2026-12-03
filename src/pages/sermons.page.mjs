@@ -12,6 +12,7 @@ import { liveOf } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { locationCard } from '../partials/cards.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
@@ -46,7 +47,7 @@ export function render(ctx) {
                   <a class="live-card" href="${url(`/locations/${b.slug}/#live`)}">
                     <span class="live-card__top">
                       <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>Live</span>
-                      ${l?.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+                      ${l?.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}
                     </span>
                     <span class="live-card__branch">${b.name}</span>
                     <span class="live-card__title">${l?.title}</span>

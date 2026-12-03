@@ -65,8 +65,9 @@ function setup(group) {
   };
 
   buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? 'all')));
+  // data-initial: a value no chip has (e.g. "choose") shows a prompt until someone picks.
   const pressed = buttons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? buttons[0];
-  apply(pressed.dataset.value ?? 'all', false);
+  apply(group.dataset.initial ?? pressed.dataset.value ?? 'all', false);
 }
 
 export function init() {

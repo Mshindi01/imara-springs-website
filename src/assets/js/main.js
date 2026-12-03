@@ -61,6 +61,7 @@ const MODULES = {
   timeline: './ui/timeline.js',
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
+  copy: './ui/copy.js',
 };
 
 /** @typedef {{ reducedMotion: boolean, onReducedMotionChange: (cb: (reduced: boolean) => void) => void }} ModuleContext */
@@ -94,6 +95,7 @@ const LAZY = {
   // an inline fallback, or a card that opens a dialog (leader cards)
   dialog: '[data-dialog-fallback], [data-dialog-trigger]',
   'bg-video': '[data-bg-video]',
+  copy: '[data-copy-value]',
 };
 
 /** @param {string} name @param {string} path */

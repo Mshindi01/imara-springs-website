@@ -354,10 +354,47 @@
     font-size: .875rem;
   }
 
-  .mega__pillars {
+  .pillar-words--menu {
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-5) var(--space-5);
+    padding-block-start: var(--space-2);
+  }
+
+  .pillar-words--menu .pillar-words__item {
+    padding-inline-start: var(--space-4);
+    border-inline-start: 2px solid var(--line);
+    transition: border-color 200ms var(--ease-soft);
+  }
+
+  .pillar-words--menu .pillar-words__item:hover {
+    border-color: var(--blue);
+  }
+
+  .pillar-words--menu .pillar-words__sub {
+    font-size: .875rem;
+  }
+
+  .mm-pillars {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-2) 0 var(--space-4);
+  }
+
+  .mm-pillars__title a {
+    color: var(--deep);
+    font-weight: 700;
+  }
+
+  .pillar-words--compact {
     gap: var(--space-3);
+  }
+
+  .pillar-words--compact .pillar-words__name {
+    font-size: 1.0625rem;
+  }
+
+  .pillar-words--compact .pillar-words__sub {
+    font-size: .875rem;
   }
 
   .mega-pillar {
@@ -591,5 +628,28 @@
     .menu-toggle {
       padding-inline: .7rem;
     }
+  }
+}
+
+@layer components {
+  /* Mobile menu (deep background): the pillar words in light tones */
+  .mobile-menu .mm-pillars__title a {
+    color: var(--on-deep-accent);
+  }
+
+  .mobile-menu .pillar-words__name {
+    color: var(--white);
+  }
+
+  .mobile-menu .pillar-words__sub {
+    color: var(--on-deep);
+  }
+
+  .mobile-menu a.pillar-words__item:hover .pillar-words__name {
+    color: var(--on-deep-accent);
+  }
+
+  .mobile-menu a.pillar-words__item:hover .pillar-words__sub {
+    color: var(--white);
   }
 }

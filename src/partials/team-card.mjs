@@ -3,6 +3,7 @@ import { html } from '../lib/html.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /**
@@ -52,7 +53,7 @@ export function teamCard(ctx, t, { idPrefix, headingTag = 'h3' }) {
         <div class="team-modal__photo">${img(ctx, photo, { decorative: true, sizes: '(min-width: 900px) 1000px, 100vw' })}</div>
         <div class="team-modal__body">
           <div class="team-modal__head">
-            ${t.sample ? html`<p><span class="chip chip--sample">Sample</span></p>` : ''}
+            ${t.sample && sampleLabels() ? html`<p><span class="chip chip--sample">Sample</span></p>` : ''}
             <h2 class="modal__title team-modal__title" id="${id}-title">${t.name}</h2>
             ${isKnown(t.text) ? html`<p class="team-modal__text">${stripDraft(t.text ?? '')}</p>` : ''}
           </div>

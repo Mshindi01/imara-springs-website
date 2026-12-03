@@ -1,7 +1,6 @@
 // @ts-check
 import { html, attrs } from '../lib/html.mjs';
 import { url, asset } from '../lib/url.mjs';
-import { stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img, resolveImage } from './figure.mjs';
 
@@ -12,22 +11,35 @@ import { img, resolveImage } from './figure.mjs';
 const photoKey = (p) => p.photos[0] ?? `pillar-${p.slug}`;
 
 /**
- * The centre content of one pillar (icon, serif name, script tagline).
+ * The centre of the circle: the active pillar as the pamphlet wordmark (big uppercase
+ * blue name) with its grey subtitle. No icon.
  * @param {Pillar} p
- * @param {{ manual?: boolean }} [opts]
  */
-function centre(p, { manual = true } = {}) {
-  return html`<span class="pc__icon" style="--dot: var(--${p.color})" aria-hidden="true">${icon(p.icon)}</span>
-    <span class="pc__name">${p.name}</span>
-    <span class="pc__tagline script" data-write-on="${manual ? 'manual' : ''}">${stripDraft(p.tagline)}</span>`;
+function centre(p) {
+  return html`<span class="pc__name">${p.name}</span>
+    <span class="pc__subtitle">${p.subtitle}</span>`;
+}
+
+/**
+ * Where node i of n sits on the orbit (0 = top, clockwise), in % of the dots box, and
+ * which side its word label goes (pointing outward).
+ * @param {number} i @param {number} n
+ */
+export function nodePosition(i, n) {
+  const a = (i / n) * 2 * Math.PI;
+  const x = 50 + 50 * Math.sin(a);
+  const y = 50 - 50 * Math.cos(a);
+  const side = y < 25 ? 'top' : y > 75 ? 'bottom' : x > 50 ? 'right' : 'left';
+  return { x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, side };
 }
 
 /**
  * The pillars circle (DESIGN_SYSTEM §3 + §5.5): a crossfading photo ring, a white
- * centre with a slowly turning dashed orbit and four pillar dots (N/E/S/W).
- * ui/pillar-circle.js turns the dots into buttons, auto-advances every 8s (pausable),
- * and writes the tagline on. Without JS: a static circle showing the first pillar
- * plus a list of the four pillars as links. Needs the "pillar-circle" module.
+ * centre with a slowly turning dashed orbit and one small blue node per pillar, spread
+ * evenly around it (any number; computed here), each with its uppercase word.
+ * ui/pillar-circle.js turns the nodes into buttons and auto-advances every 8s
+ * (pausable). Without JS: a static circle showing the first pillar plus a list of the
+ * pillars as links. Needs the "pillar-circle" module.
  *
  * @param {BuildContext} ctx
  * @param {{ variant?: 'home' | 'page', id?: string, interval?: number, deco?: boolean }} [opts]
@@ -50,14 +62,15 @@ export function pillarCircle(ctx, { variant = 'home', id = `pillars-${variant}`,
       </div>
       <div class="pc__centre">
         <svg class="pc__orbit" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49.5" pathLength="100"/></svg>
-        <div class="pc__content" style="--dot: var(--${first.color})">${centre(first, { manual: true })}</div>
+        <div class="pc__content">${centre(first)}</div>
         <div class="pc__dots" role="group" aria-label="Our pillars">
-          ${pillars.map(
-            (p, i) => html`<span class="pc__dot pc__dot--${p.position}${i === 0 ? ' is-active' : ''}" style="--dot: var(--${p.color})" data-index="${i}" data-name="${p.name}" aria-hidden="true">
+          ${pillars.map((p, i) => {
+            const pos = nodePosition(i, pillars.length);
+            return html`<span class="pc__dot pc__dot--${pos.side}${i === 0 ? ' is-active' : ''}" style="--x: ${pos.x}%; --y: ${pos.y}%" data-index="${i}" data-name="${p.name}" aria-hidden="true">
               <svg class="pc__progress" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" pathLength="1"/></svg>
-              <span class="pc__dot-label">${p.name}</span>
-            </span>`
-          )}
+              <span class="pc__dot-label sr-only">${p.name}</span>
+            </span>`;
+          })}
         </div>
       </div>
     </div>
@@ -70,17 +83,33 @@ export function pillarCircle(ctx, { variant = 'home', id = `pillars-${variant}`,
     </div>
     <ul class="pc__list" role="list">
       ${pillars.map(
-        (p) => html`<li><a href="${url(`/pillars/#${p.slug}`)}" style="--dot: var(--${p.color})"><span class="dot" aria-hidden="true"></span><strong>${p.name}</strong> ${stripDraft(p.tagline)}</a></li>`
+        (p) => html`<li><a href="${url(`/pillars/#${p.slug}`)}"><strong>${p.name}</strong> <span>${p.subtitle}</span></a></li>`
       )}
     </ul>
     ${pillars.map(
-      (p) => html`<template data-pillar="${p.slug}" data-color="${p.color}" data-photo="${asset(resolveImage(ctx, photoKey(p)).src)}">${centre(p)}</template>`
+      (p) => html`<template data-pillar="${p.slug}" data-photo="${asset(resolveImage(ctx, photoKey(p)).src)}">${centre(p)}</template>`
     )}
     <p class="sr-only" data-pc-live aria-live="polite"></p>
   </div>`;
 }
 
-/** The faint dashed circle partly off-canvas, with two small coloured dots (Mariners). */
+/**
+ * The pillars as the pamphlet lists them: each name a strong blue uppercase word with its
+ * grey subtitle underneath. No dots, no colours (nav menu, home, /pillars/).
+ * @param {BuildContext} ctx
+ * @param {{ links?: boolean, className?: string }} [opts]
+ */
+export function pillarWords(ctx, { links = true, className = '' } = {}) {
+  const { pillars } = ctx.data.pillars;
+  return html`<ul class="pillar-words ${className}" role="list">
+    ${pillars.map((p) => {
+      const inner = html`<span class="pillar-words__name">${p.name}</span><span class="pillar-words__sub">${p.subtitle}</span>`;
+      return html`<li>${links ? html`<a class="pillar-words__item" href="${url(`/pillars/#${p.slug}`)}">${inner}</a>` : html`<span class="pillar-words__item">${inner}</span>`}</li>`;
+    })}
+  </ul>`;
+}
+
+/** The faint dashed circle partly off-canvas, with two small dots (Mariners). */
 export function pillarDeco() {
   return html`<div class="pc-deco" aria-hidden="true">
     <svg viewBox="0 0 200 200" focusable="false"><circle cx="100" cy="100" r="99" pathLength="100"/></svg>

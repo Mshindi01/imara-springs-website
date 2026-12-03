@@ -1,83 +1,88 @@
 // @ts-check
 import { html, attrs } from '../lib/html.mjs';
-import { url, asset } from '../lib/url.mjs';
+import { url } from '../lib/url.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { button } from './button.mjs';
-import { resolveImage } from './figure.mjs';
-import { media } from './media.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Pillar} Pillar */
 
-/** Placeholder tiles for the round gallery until real photos arrive. */
-const TILES = ['tile-blue', 'tile-accent', 'tile-teal', 'tile-sky'];
 
 /**
- * The /pillars/ detail area: one <article id="<slug>"> per pillar.
+ * The /pillars/ panel beside the circle: one <article id="<slug>"> per pillar, the
+ * active one expanded: the pamphlet wordmark + subtitle, the member's commitment, what
+ * the pillar means (summary, paragraphs, steps), the verse, the ACTION buttons
+ * (ChurchTrac / YouVersion links; editable in the CMS) and "Ways to take a next step".
  * Without JS they stack (deep links are plain anchors). With JS (html.js) they share
- * one grid cell, so the area is as tall as the tallest pillar and never jumps;
- * ui/pillar-details.js crossfades between them on `pillarchange`.
- * Needs the "pillar-details", "write-on" and "lightbox" modules.
+ * one grid cell; ui/pillar-details.js crossfades between them on `pillarchange`.
+ * Needs the "pillar-details" module.
  * @param {BuildContext} ctx
  */
 export function pillarDetails(ctx) {
   const { pillars, page } = ctx.data.pillars;
-  return html`<section class="section pillar-details" aria-label="The four pillars" data-pillar-details>
-    <div class="container pillar-details__stack">
-      ${pillars.map((p, i) => pillarDetail(ctx, p, page, i))}
+  return html`<div class="pillar-details" aria-label="Our ${pillars.length} pillars" role="region" data-pillar-details>
+    <div class="pillar-details__stack">
+      ${pillars.map((p, i) => pillarDetail(p, page, i))}
     </div>
-  </section>`;
+  </div>`;
 }
 
 /**
- * @param {BuildContext} ctx
  * @param {Pillar} p
  * @param {any} page  pillars.json "page"
  * @param {number} index
  */
-function pillarDetail(ctx, p, page, index) {
-  const active = index === 0;
-  // Placeholder tiles in a different order per pillar, so each gallery looks its own.
-  const photos = p.photos.length ? p.photos.slice(0, 4) : [...TILES.slice(index), ...TILES.slice(0, index)];
-  const placeholder = !p.photos.length;
+function pillarDetail(p, page, index) {
   const verse = isKnown(p.scripture.text) && isKnown(p.scripture.reference);
+  const reference = isKnown(p.scripture.reference) ? p.scripture.reference : '';
   return html`<article${attrs({
-    class: ['pillar-detail', active && 'is-active'],
+    class: ['pillar-detail', index === 0 && 'is-active'],
     id: p.slug,
     'data-pillar': p.slug,
-    style: `--dot: var(--${p.color})`,
     'aria-labelledby': `${p.slug}-title`,
   })}>
-    <div class="pillar-detail__grid">
-      <div class="pillar-detail__text">
-        <span class="pillar-detail__icon" aria-hidden="true">${icon(p.icon)}</span>
-        <h2 class="pillar-detail__title" id="${p.slug}-title">
-          <span class="pillar-detail__name">${p.name}:</span>
-          <span class="pillar-detail__tagline script" data-write-on="manual">${stripDraft(p.tagline)}</span>
-        </h2>
-        <p class="pillar-detail__lead">${stripDraft(p.summary)}</p>
-        ${isKnown(p.body) ? html`<p>${stripDraft(p.body)}</p>` : ''}
-        ${verse
-          ? html`<figure class="pillar-detail__verse">
-              <blockquote><p>${p.scripture.text}</p></blockquote>
-              <figcaption>${p.scripture.reference}</figcaption>
-            </figure>`
-          : html`<p class="pillar-detail__verse pillar-detail__verse--pending">${icon('book-open')} ${page.scripturePending}</p>`}
-      </div>
-      <ul class="pillar-gallery" role="list" aria-label="${p.name}: ${page.galleryLabel}">
-        ${photos.map((key, n) => {
-          const image = resolveImage(ctx, key);
-          const alt = placeholder ? `${p.name}: photo coming soon` : image.alt;
-          return html`<li class="pillar-gallery__item pillar-gallery__item--${n + 1}">
-            <a class="pillar-gallery__link" href="${asset(image.src)}" data-lightbox="${p.slug}" data-caption="${alt}">
-              ${media(ctx, key, { alt })}
-              <span class="sr-only"> (view larger)</span>
-            </a>
-          </li>`;
-        })}
-      </ul>
-    </div>
+    <header class="pillar-detail__head">
+      <h2 class="pillar-detail__name" id="${p.slug}-title">${p.name}</h2>
+      <p class="pillar-detail__subtitle">${p.subtitle}</p>
+    </header>
+
+    <p class="pillar-detail__commitment"><span class="script">${p.commitment.tag}</span> ${p.commitment.text}</p>
+    <p class="pillar-detail__lead">${stripDraft(p.summary)}</p>
+    ${p.body.map((text) => html`<p>${stripDraft(text)}</p>`)}
+
+    ${p.steps?.length
+      ? html`<ol class="pillar-steps${p.steps.length > 5 ? ' pillar-steps--many' : ''}${p.stepsNumbered ? ' pillar-steps--numbered' : ''}" role="list">
+          ${p.steps.map(
+            (s, n) => html`<li class="pillar-step">
+              <span class="pillar-step__n" aria-hidden="true">${p.stepsNumbered ? n + 1 : ''}</span>
+              <span class="pillar-step__title">${s.title}</span>
+              <span class="pillar-step__text">${s.text}</span>
+            </li>`
+          )}
+        </ol>`
+      : ''}
+
+    ${verse
+      ? html`<figure class="pillar-detail__verse">
+          <blockquote><p>${p.scripture.text}</p></blockquote>
+          <figcaption>${p.scripture.reference}</figcaption>
+        </figure>`
+      : reference
+        ? html`<p class="pillar-detail__verse pillar-detail__verse--ref">${icon('book-open')} ${reference}</p>`
+        : ''}
+
+    ${p.actions.length
+      ? html`<ul class="pillar-actions" role="list">
+          ${p.actions.map((a, n) => {
+            const variant = n === 0 ? 'primary' : 'outline';
+            // No link yet (ChurchTrac links come later): a blank button that goes nowhere.
+            if (!isKnown(a.href)) return html`<li><span class="btn btn--${variant} btn--blank">${a.label}</span></li>`;
+            const external = /^https?:/.test(a.href);
+            return html`<li>${button({ label: a.label, href: a.href, variant, external, iconName: external ? 'arrow-up-right' : 'arrow-right' })}</li>`;
+          })}
+        </ul>`
+      : ''}
 
     ${p.ways.length
       ? html`<div class="pillar-ways">
@@ -85,7 +90,6 @@ function pillarDetail(ctx, p, page, index) {
           <ul class="pillar-ways__list" role="list">
             ${p.ways.slice(0, 3).map(
               (w) => html`<li class="way-step">
-                <span class="way-step__bullet" aria-hidden="true"></span>
                 <h4 class="way-step__title">${w.href ? html`<a class="card__link" href="${url(w.href)}">${stripDraft(w.title)}</a>` : stripDraft(w.title)}</h4>
                 <p class="way-step__text">${stripDraft(w.body)}</p>
                 ${w.href ? icon('arrow-right', { className: 'way-step__arrow' }) : ''}
@@ -94,13 +98,16 @@ function pillarDetail(ctx, p, page, index) {
           </ul>
         </div>`
       : ''}
-
-    <div class="pill-cta">
-      <div class="pill-cta__text">
-        <p class="pill-cta__title">${page.cta.title}</p>
-        <p>${stripDraft(page.cta.text)}</p>
-      </div>
-      ${button({ label: page.cta.label, href: page.cta.href, variant: 'primary' })}
-    </div>
   </article>`;
+}
+
+/** The shared "Ready for your next step?" band under the circle section. @param {any} page */
+export function pillarCta(page) {
+  return html`<div class="pill-cta">
+    <div class="pill-cta__text">
+      <p class="pill-cta__title">${page.cta.title}</p>
+      <p>${stripDraft(page.cta.text)}</p>
+    </div>
+    ${button({ label: page.cta.label, href: page.cta.href, variant: 'primary' })}
+  </div>`;
 }

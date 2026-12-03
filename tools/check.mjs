@@ -377,6 +377,14 @@ async function checkPrivacy(data, pages) {
     if (/\[Draft\]/.test(visible)) warnings.push(`${page.rel}: shows a raw "[Draft]" marker. Use stripDraft()`);
   }
   notes.push(`${confirm} visible [CONFIRM] placeholder${confirm === 1 ? '' : 's'} on built pages`);
+
+  // Sample entries still live (their labels are off since going live; replace them with real content).
+  const samples = [];
+  for (const [name, file] of Object.entries(await loadData())) {
+    const count = (JSON.stringify(file).match(/"sample":true/g) ?? []).length;
+    if (count) samples.push(`${name} ${count}`);
+  }
+  if (samples.length) notes.push(`sample entries still live (to replace with real content): ${samples.join(', ')}`);
 }
 
 /**

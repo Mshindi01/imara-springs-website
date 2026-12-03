@@ -31,20 +31,20 @@
   "foundingPastors": [
     {
       "id": "sample-founding-1",
-      "name": "Sample Founding Pastor",
+      "name": "Founding Pastor",
       "title": "Founding Pastor",
       "word": "Every season God has been faithful. Keep building on the Rock.",
-      "bio": "This is a sample profile showing how a founding pastor will be introduced: the bishops and pastors who started Lifespring Chapel and Nairobi Chapel Imara, the two churches that became Imara Springs Life Chapel.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-founding-2",
-      "name": "Sample Founding Pastor",
+      "name": "Founding Pastor",
       "title": "Founding Pastor",
       "word": "What God started in a small room, He is still growing in every one of you.",
-      "bio": "This is a sample profile showing how a founding pastor will be introduced: the bishops and pastors who started Lifespring Chapel and Nairobi Chapel Imara, the two churches that became Imara Springs Life Chapel.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "",
       "photo": null,
       "approved": false,
       "sample": true
@@ -53,30 +53,30 @@
   "elders": [
     {
       "id": "sample-elder-1",
-      "name": "Sample Elder",
+      "name": "Elder",
       "title": "Elder",
       "word": "Whatever season you're walking through, you don't have to walk it alone. There's a family here for you.",
-      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here: how they came to faith, how long they have been part of the church family, and where they love to serve.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "bio": "Each elder shares a short word of encouragement on the card, and a fuller story here: how they came to faith, how long they have been part of the church family, and where they love to serve.",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-elder-2",
-      "name": "Sample Elder",
+      "name": "Elder",
       "title": "Elder",
       "word": "Come as you are. God isn't finished with any of us yet, and that's good news.",
-      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "bio": "Each elder shares a short word of encouragement on the card, and a fuller story here.",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-elder-3",
-      "name": "Sample Elder",
+      "name": "Elder",
       "title": "Elder",
       "word": "Faith grows best around a table with friends. Pull up a chair, there's room for you.",
-      "bio": "This is a sample card showing how an elder will be introduced. Each elder shares a short word of encouragement on the card, and a fuller story here.\n\nReal names, photos and stories will replace these samples once each elder has approved them.",
+      "bio": "Each elder shares a short word of encouragement on the card, and a fuller story here.",
       "photo": null,
       "approved": false,
       "sample": true
@@ -85,44 +85,44 @@
   "executivePastors": [
     {
       "id": "sample-exec-imara",
-      "name": "Sample Executive Pastor",
+      "name": "Executive Pastor",
       "title": "Executive Pastor",
       "branch": "imara",
       "word": "Every Sunday is a chance to start again. We'd love to see you this week.",
-      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-exec-syokimau",
-      "name": "Sample Executive Pastor",
+      "name": "Executive Pastor",
       "title": "Executive Pastor",
       "branch": "syokimau",
       "word": "You were made for more than getting by. Let's discover it together.",
-      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-exec-embakasi",
-      "name": "Sample Executive Pastor",
+      "name": "Executive Pastor",
       "title": "Executive Pastor",
       "branch": "embakasi",
       "word": "Bring your questions and your doubts. They're welcome here, and so are you.",
-      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.",
       "photo": null,
       "approved": false,
       "sample": true
     },
     {
       "id": "sample-exec-narok",
-      "name": "Sample Executive Pastor",
+      "name": "Executive Pastor",
       "title": "Executive Pastor",
       "branch": "narok",
       "word": "Hope is never out of reach. Come and see what God is doing in Narok.",
-      "bio": "This is a sample card showing how an executive pastor will be introduced. Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.\n\nTheir real name, photo and story will replace this sample once approved.",
+      "bio": "Executive pastors lead each of our locations day to day, so they appear here and on their own location's page.",
       "photo": null,
       "approved": false,
       "sample": true

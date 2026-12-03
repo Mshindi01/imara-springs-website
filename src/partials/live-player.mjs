@@ -2,6 +2,7 @@
 import { html, attrs } from '../lib/html.mjs';
 import { icon } from './icon.mjs';
 import { logo } from './logo.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Branch} Branch */
@@ -29,7 +30,7 @@ export function livePlayer(_ctx, b, live) {
         <div class="live-band__text">
           <p class="live-band__meta">
             <span class="live-badge"><span class="live-badge__dot" aria-hidden="true"></span>Live</span>
-            ${live.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+            ${live.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}
             <span class="live-band__where">${b.name} is live now</span>
           </p>
           <h2 class="live-band__title" id="live-title">${live.title}</h2>

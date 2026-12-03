@@ -6,11 +6,11 @@
   "hero": {
     "eyebrow": "About us",
     "title": "One church. Many homes. One story.",
-    "lead": "[Draft] Get to know where we've come from, where we're going and what we believe."
+    "lead": "A community of believers who are intensely passionate about God, committed to living faithfully and fearlessly impacting society to the glory of God."
   },
   "history": {
     "title": "Our history",
-    "intro": "[CONFIRM: a short introduction to the church's story]",
+    "intro": "Imara Springs LIFE Chapel is the outcome of a God-inspired merger of two churches, launched and commissioned to the glory of God on 16 November 2025.",
     "note": "Two churches, one story: Lifespring Chapel and Nairobi Chapel Imara came together as Imara Springs Life Chapel.",
     "lineages": {
       "lifespring": {
@@ -31,18 +31,9 @@
         "id": "ls-begins",
         "lineage": "lifespring",
         "year": "[CONFIRM]",
-        "title": "Sample: Lifespring Chapel begins",
+        "title": "Lifespring Chapel begins",
         "summary": "The first gathering of what became Lifespring Chapel.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "church-family",
         "sample": true
       },
@@ -50,18 +41,9 @@
         "id": "ls-home",
         "lineage": "lifespring",
         "year": "[CONFIRM]",
-        "title": "Sample: a home of our own",
+        "title": "A home of our own",
         "summary": "Lifespring settles into its first home.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "welcome",
         "sample": true
       },
@@ -69,18 +51,9 @@
         "id": "im-planted",
         "lineage": "imara",
         "year": "[CONFIRM]",
-        "title": "Sample: Nairobi Chapel plants Imara",
+        "title": "Nairobi Chapel plants Imara",
         "summary": "Nairobi Chapel Imara holds its first service.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "small-group",
         "sample": true
       },
@@ -88,18 +61,9 @@
         "id": "ls-grows",
         "lineage": "lifespring",
         "year": "[CONFIRM]",
-        "title": "Sample: Lifespring grows",
+        "title": "Lifespring grows",
         "summary": "A season of growth and new ministries.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": null,
         "sample": true
       },
@@ -107,56 +71,38 @@
         "id": "im-grows",
         "lineage": "imara",
         "year": "[CONFIRM]",
-        "title": "Sample: Imara takes root",
+        "title": "Imara takes root",
         "summary": "Nairobi Chapel Imara grows in its community.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "church-family",
         "sample": true
       },
       {
         "id": "merger",
         "lineage": "merger",
-        "year": "[CONFIRM]",
-        "title": "Sample: two churches become one",
-        "summary": "Lifespring Chapel and Nairobi Chapel Imara merge to become Imara Springs Life Chapel.",
+        "year": "2025",
+        "title": "Two churches become one",
+        "summary": "Lifespring Chapel and Nairobi Chapel Imara come together as Imara Springs LIFE Chapel, launched and commissioned on 16 November 2025.",
         "body": [
           {
             "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
+            "text": "Imara Springs LIFE Chapel is the outcome of a God-inspired merger of two churches. It was launched and commissioned to the glory of God on 16 November 2025."
           },
           {
             "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
+            "text": "We are a people who are intensely passionate about God, committed to living faithfully and fearlessly impacting society to the glory of God. We are Fervent, Faithful and Fearless."
           }
         ],
         "image": "church-family",
-        "sample": true
+        "sample": false
       },
       {
         "id": "m-imaralife",
         "lineage": "merged",
         "year": "[CONFIRM]",
-        "title": "Sample: ImaraLIFE",
+        "title": "ImaraLIFE",
         "summary": "The first home of the united church.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "location-imara",
         "sample": true
       },
@@ -164,18 +110,9 @@
         "id": "m-syokimau",
         "lineage": "merged",
         "year": "[CONFIRM]",
-        "title": "Sample: SyokimauLIFE opens",
+        "title": "SyokimauLIFE opens",
         "summary": "A new location for a growing family.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "location-syokimau",
         "sample": true
       },
@@ -183,18 +120,9 @@
         "id": "m-embakasi",
         "lineage": "merged",
         "year": "[CONFIRM]",
-        "title": "Sample: EmbakasiLIFE opens",
+        "title": "EmbakasiLIFE opens",
         "summary": "Another home in the family.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "location-embakasi",
         "sample": true
       },
@@ -202,18 +130,9 @@
         "id": "m-narok",
         "lineage": "merged",
         "year": "[CONFIRM]",
-        "title": "Sample: NarokLIFE opens",
+        "title": "NarokLIFE opens",
         "summary": "The family reaches Narok.",
-        "body": [
-          {
-            "type": "p",
-            "text": "This is a sample event showing how a moment in our story opens: the year, which church it belongs to, a photo and a few paragraphs telling what happened and why it mattered."
-          },
-          {
-            "type": "p",
-            "text": "The real story of Lifespring Chapel, Nairobi Chapel Imara and Imara Springs Life Chapel will replace these samples."
-          }
-        ],
+        "body": [],
         "image": "location-narok",
         "sample": true
       }
@@ -221,9 +140,28 @@
     "pending": "Our story is being written up. The milestones of our journey will appear here soon."
   },
   "vision": {
-    "title": "Vision & Mission",
-    "vision": "[CONFIRM: vision statement]",
-    "mission": "[CONFIRM: mission statement]",
+    "title": "Who we are",
+    "whoLabel": "Who we are",
+    "who": "We are a community of believers who are intensely passionate about God, committed to living faithfully and fearlessly impacting society to the glory of God. In short, we are Fervent, Faithful and Fearless.",
+    "callLabel": "Our rallying call",
+    "call": "No matter where you have come from, God wants to use you to do something big and amazing to change the whole world.",
+    "valuesTitle": "Our values",
+    "values": [
+      {
+        "title": "Christ Centered",
+        "text": "In everything we seek to honour God."
+      },
+      {
+        "title": "People Focused",
+        "text": "People come first. Everyone counts."
+      },
+      {
+        "title": "Mission Driven",
+        "text": "We are all in. We give our all for the mission."
+      }
+    ],
+    "goalLabel": "Vision 2030",
+    "goal": "Raising 1,000 disciple-making disciples by 2030.",
     "pending": "Coming soon"
   },
   "faith": {

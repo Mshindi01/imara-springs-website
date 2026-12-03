@@ -1,92 +1,318 @@
 {
   "intro": {
-    "title": "Four steps. One journey.",
-    "lead": "[Draft] Connect. Follow. Belong. Grow. Wherever you are on the journey, there's a next step for you."
+    "title": "Our Pillars and what they mean to us",
+    "lead": "Five pillars shape everything we do. We Connect with God, His people and His mission; we Follow Jesus; we Belong to one another; we Grow in influence and service; and we Go on mission together."
   },
   "page": {
     "meta": {
       "title": "Our Pillars",
-      "description": "Connect, Follow, Belong, Grow: the four steps of the journey at Imara Springs Life Chapel, and a next step for wherever you are."
+      "description": "Connect, Follow, Belong, Grow and Go: the five ministry pillars of Imara Springs Life Chapel, what they mean to us, and a next step for wherever you are."
     },
-    "eyebrow": "Our Pillars",
+    "eyebrow": "The circle of pillars",
+    "menuTitle": "Our Ministry Pillars",
+    "menuLink": "Explore our pillars",
     "note": "The circle turns slowly on its own until you choose a pillar.",
-    "waysTitle": "Ways to take this step",
-    "galleryLabel": "Photos",
-    "scripturePending": "A verse for this step is coming soon.",
+    "waysTitle": "Ways to take a next step",
+    "scripturePending": "A verse for this pillar is coming soon.",
     "cta": {
       "title": "Ready for your next step?",
-      "text": "[Draft] We'd love to walk with you. Tell us a little about yourself and someone will be in touch.",
+      "text": "We would love to walk with you. Tell us a little about yourself and someone will be in touch.",
       "label": "Get Connected",
       "href": "/im-new/"
     }
   },
-  "orderConfirmed": false,
+  "orderConfirmed": true,
   "pillars": [
     {
       "slug": "connect",
       "name": "Connect",
-      "color": "accent",
-      "position": "n",
-      "icon": "users",
-      "tagline": "[Draft] Find your people.",
-      "summary": "[Draft] It starts with hello. Come on a Sunday, meet the people around you and let us get to know you.",
-      "body": "[CONFIRM: the pastors' write-up for Connect]",
-      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "subtitle": "Worship and Prayer Services",
+      "commitment": {
+        "tag": "#I'm CONNECTED",
+        "text": "I am consistent in my presence and participation in the gathering of believers, for worship, service and the ordinances."
+      },
+      "summary": "We gather every week to connect with God in worship and prayer, with one another through fellowship and service, and with God’s mission through His Word and the Great Commission.",
+      "body": [
+        "Our Connect services are designed for both seekers and members, and they take shape at every gathering: on Sundays, in the week and at our prayer services, with services for every age, from Children’s Church and Youth Church to the Family service.",
+        "We want everyone who walks in to feel inspired, to sense the care that went into the service, to find a place to belong, to respond to God, and to want to invite someone next time."
+      ],
+      "scripture": {
+        "reference": "Hebrews 10:25",
+        "text": "And let us not neglect our meeting together, as some people do, but encourage one another, especially now that the day of his return is drawing near."
+      },
+      "actions": [
+        {
+          "label": "Recharge",
+          "href": "",
+          "note": "A Bible plan on YouVersion"
+        },
+        {
+          "label": "Find a service near you",
+          "href": ""
+        }
+      ],
       "ways": [
-        { "title": "[Draft] Visit on a Sunday", "body": "[Draft] Find the branch nearest you and come as you are.", "href": "/locations/" },
-        { "title": "[Draft] Fill in our connect card", "body": "[Draft] Tell us a little about yourself so we can say hello.", "href": "/im-new/" },
-        { "title": "[Draft] Watch a message", "body": "[Draft] Get a feel for us with a recent Sunday message.", "href": "/sermons/" }
+        {
+          "title": "Visit on a Sunday",
+          "body": "Find the location nearest you and come as you are.",
+          "href": "/locations/"
+        },
+        {
+          "title": "Fill in our connect card",
+          "body": "Tell us a little about yourself so we can say hello.",
+          "href": "/im-new/"
+        },
+        {
+          "title": "Watch a message",
+          "body": "Get a feel for us with a recent Sunday message.",
+          "href": "/sermons/"
+        }
       ],
       "photos": []
     },
     {
       "slug": "follow",
       "name": "Follow",
-      "color": "blue",
-      "position": "e",
-      "icon": "compass",
-      "tagline": "[Draft] Walk with Jesus every day.",
-      "summary": "[Draft] Following Jesus is a daily walk. Take your next step of faith, whether that's your first prayer or baptism.",
-      "body": "[CONFIRM: the pastors' write-up for Follow]",
-      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
-      "ways": [
-        { "title": "[Draft] Talk to us about faith", "body": "[Draft] Questions about Jesus or baptism? We'd love to talk.", "href": "/im-new/" },
-        { "title": "[Draft] Keep up with Sunday messages", "body": "[Draft] Catch up on what your branch is learning together.", "href": "/sermons/" },
-        { "title": "[Draft] Read what we believe", "body": "[Draft] Our Statement of Faith, in plain words.", "href": "/about/resources/" }
+      "subtitle": "Discipleship & Membership",
+      "commitment": {
+        "tag": "#I'm BECOMING",
+        "text": "I am intentional about my spiritual growth: growing in God’s Word and prayer, walking in the Spirit and becoming more like Jesus Christ."
+      },
+      "summary": "We want to raise strong believers anchored in their love for God: a devotional life of spiritual disciplines, a faith lived out in everyday relationships, and an obedience that reproduces itself in others.",
+      "body": [
+        "Following Jesus at Imara Springs takes four steps."
       ],
-      "photos": []
+      "steps": [
+        {
+          "title": "New Believers Class",
+          "text": "A 2–3 week class at your location for everyone who has just come to faith: assurance of salvation and your next steps."
+        },
+        {
+          "title": "Foundations Class",
+          "text": "A termly class with a retreat and a graduation into church membership: the basics of the faith, Christian disciplines and your place in the body of Christ."
+        },
+        {
+          "title": "LIFE in life Discipleship",
+          "text": "Going deeper in small groups and one-on-one, so that faith shows up in everyday relationships and every season of life."
+        },
+        {
+          "title": "Bible Study & Spiritual Formation",
+          "text": "Weekly Bible study for growing believers, with topical studies and content that goes with the sermon series."
+        }
+      ],
+      "scripture": {
+        "reference": "Colossians 1:28–29",
+        "text": "We proclaim Him, admonishing every person and teaching every person with all wisdom, so that we may present every person complete in Christ. For this purpose, I also labor, striving according to His power which works mightily within me."
+      },
+      "actions": [
+        {
+          "label": "Join a New Believers Class",
+          "href": ""
+        },
+        {
+          "label": "Join a Foundations Class",
+          "href": ""
+        }
+      ],
+      "ways": [
+        {
+          "title": "Talk to us about faith",
+          "body": "Questions about Jesus or baptism? We would love to talk.",
+          "href": "/im-new/"
+        },
+        {
+          "title": "Keep up with Sunday messages",
+          "body": "Catch up on what your location is learning together.",
+          "href": "/sermons/"
+        },
+        {
+          "title": "Read what we believe",
+          "body": "Our Statement of Faith.",
+          "href": "/about/resources/"
+        }
+      ],
+      "photos": [],
+      "stepsNumbered": true
     },
     {
       "slug": "belong",
       "name": "Belong",
-      "color": "sky",
-      "position": "s",
-      "icon": "heart",
-      "tagline": "[Draft] There's a place for you here.",
-      "summary": "[Draft] Church is a family, not an event. Find a group where people know your name and walk with you.",
-      "body": "[CONFIRM: the pastors' write-up for Belong]",
-      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "subtitle": "Care and Community",
+      "commitment": {
+        "tag": "#I BELONG",
+        "text": "I belong to the fellowship of believers through active membership, caring for others and accountable living in the church."
+      },
+      "summary": "Our care communities meet at least once a month for care, accountability and friendship, meeting the needs of every season of life, age and gender.",
+      "body": [],
+      "steps": [
+        {
+          "title": "Boma Community",
+          "text": "Marriage, family and parenting."
+        },
+        {
+          "title": "The Move Community",
+          "text": "Young adults: campus, dating and career."
+        },
+        {
+          "title": "LIFE Kids",
+          "text": "Children aged 4–12: Baraka (4–6), Neema (7–9) and Ushindi (10–12)."
+        },
+        {
+          "title": "Club LIFE",
+          "text": "Teens: high schoolers and ex-high schoolers."
+        },
+        {
+          "title": "Soul Fire Community",
+          "text": "Senior singles, single parents and divorce care."
+        },
+        {
+          "title": "WASH / GEMS Community",
+          "text": "Our all-ladies fellowship."
+        },
+        {
+          "title": "MAST / FIXED Community",
+          "text": "Our all-men’s fellowship."
+        },
+        {
+          "title": "Wazee",
+          "text": "Our senior citizens’ fellowship."
+        }
+      ],
+      "scripture": {
+        "reference": "[CONFIRM: the Belong verse (the document says Heb 4:24)]",
+        "text": "[CONFIRM: verse text]"
+      },
+      "actions": [
+        {
+          "label": "Join a care group",
+          "href": ""
+        }
+      ],
       "ways": [
-        { "title": "[Draft] Join a ministry", "body": "[Draft] Find people at your stage of life.", "href": "/ministries/" },
-        { "title": "[Draft] Come to an event", "body": "[Draft] See what's coming up across our branches.", "href": "/events/" },
-        { "title": "[Draft] Make one branch your home", "body": "[Draft] Get to know the people and pastors near you.", "href": "/locations/" }
+        {
+          "title": "Join a ministry",
+          "body": "Find people at your stage of life.",
+          "href": "/ministries/"
+        },
+        {
+          "title": "Come to an event",
+          "body": "See what’s coming up across our locations.",
+          "href": "/events/"
+        },
+        {
+          "title": "Make one location your home",
+          "body": "Get to know the people and pastors near you.",
+          "href": "/locations/"
+        }
       ],
       "photos": []
     },
     {
       "slug": "grow",
       "name": "Grow",
-      "color": "teal",
-      "position": "w",
-      "icon": "sprout",
-      "tagline": "[Draft] Become who God made you to be.",
-      "summary": "[Draft] Grow in your faith and use your gifts to serve others, at church and beyond.",
-      "body": "[CONFIRM: the pastors' write-up for Grow]",
-      "scripture": { "reference": "[CONFIRM]", "text": "[CONFIRM]" },
+      "subtitle": "Resource and Leadership Development",
+      "commitment": {
+        "tag": "#I'm GROWING",
+        "text": "I am committed to growing my influence in the mission of Jesus through active service, faithful giving, generous living and developing my gifts and skills."
+      },
+      "summary": "Grow builds what our ministry needs to keep growing: servant leaders who are raised, equipped and released, and resources and facilities stewarded well for generations to come.",
+      "body": [
+        "Our vision is to raise 1,000 disciple-making disciples by 2030."
+      ],
+      "steps": [
+        {
+          "title": "Emerge DiscoverLIFE",
+          "text": "A 12-week leadership and discipleship programme for young people moving from high school into the career world."
+        },
+        {
+          "title": "Emerge Leadership Bootcamp",
+          "text": "A 10-month course that equips believers to serve the mission of Jesus in the church, the community and the marketplace."
+        },
+        {
+          "title": "Emerge School of Ministry & Business",
+          "text": "Short masterclasses in business and money, and seminars in ministry skills: worship, sound and media, hospitality and children’s ministry."
+        },
+        {
+          "title": "The Nehemiah Project",
+          "text": "Our church-wide campaign (previously BYC) to acquire, develop and equip facilities for every location, through a yearly pledge over and above the tithe."
+        },
+        {
+          "title": "Imara Springs Business Community",
+          "text": "Members in business networking, learning and growing together, with the Emerge Business Podcast and the yearly Emerge Business Exhibition."
+        }
+      ],
+      "scripture": {
+        "reference": "1 Peter 4:10",
+        "text": "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace in its various forms."
+      },
+      "actions": [
+        {
+          "label": "Join the Emerge Leadership Bootcamp",
+          "href": ""
+        },
+        {
+          "label": "Serve on a team",
+          "href": ""
+        }
+      ],
       "ways": [
-        { "title": "[Draft] Serve on the Dream Team", "body": "[Draft] Use your gifts to welcome people on a Sunday.", "href": "/im-new/" },
-        { "title": "[Draft] Explore our ministries", "body": "[Draft] There's a place for your gifts to grow.", "href": "/ministries/" },
-        { "title": "[Draft] Learn about giving", "body": "[Draft] Why generosity is part of growing in faith.", "href": "/give/" }
+        {
+          "title": "Serve on the Dream Team",
+          "body": "Use your gifts to welcome people on a Sunday.",
+          "href": "/im-new/"
+        },
+        {
+          "title": "Explore our ministries",
+          "body": "There’s a place for your gifts to grow.",
+          "href": "/ministries/"
+        },
+        {
+          "title": "Learn about giving",
+          "body": "Why generosity is part of growing in faith.",
+          "href": "/give/"
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "go",
+      "name": "Go",
+      "subtitle": "Mission & Multiplication",
+      "commitment": {
+        "tag": "#I'm SENT",
+        "text": "I am on mission with others: a disciple-making disciple, available and sendable to share the Gospel and bring Kingdom transformation to my community."
+      },
+      "summary": "Impact Communities are the basic unit of our sent church: groups of 5 to 20 friends on mission, who do discipleship together and reach out where they live.",
+      "body": [
+        "Each one has clear leadership and meets weekly in a common area. At least once a month they reach out to a community near them, through evangelism and social justice, and invite people to church.",
+        "Impact Communities seek to multiply at least once every six months, and 10 to 12 of them can become a new church plant."
+      ],
+      "scripture": {
+        "reference": "Matthew 28:19–20",
+        "text": "[CONFIRM: verse text]"
+      },
+      "actions": [
+        {
+          "label": "Join an Impact Community",
+          "href": ""
+        }
+      ],
+      "ways": [
+        {
+          "title": "Invite a friend this Sunday",
+          "body": "Bring someone with you to a location near them.",
+          "href": "/locations/"
+        },
+        {
+          "title": "Read stories of changed lives",
+          "body": "See what God is doing in our church family.",
+          "href": "/stories/"
+        },
+        {
+          "title": "Give to the mission",
+          "body": "Every gift helps us reach more people.",
+          "href": "/give/"
+        }
       ],
       "photos": []
     }

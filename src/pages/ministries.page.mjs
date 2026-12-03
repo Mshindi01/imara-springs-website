@@ -22,6 +22,7 @@ import { ministryGrid } from '../partials/ministry-grid.mjs';
 import { chips } from '../partials/ui.mjs';
 import { serveCta } from '../partials/serve-cta.mjs';
 import { calendarReel } from '../partials/calendar-reel.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
@@ -62,7 +63,7 @@ export function render(ctx) {
               <div class="ministry-slide__media">${img(ctx, m.image ?? 'ministry', { decorative: true })}</div>
               <div class="ministry-slide__text stack">
                 <p class="ministry-slide__chips">
-                  ${m.sample ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
+                  ${m.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
                   ${m.branch ? html`<span class="chip chip--place">${icon('map-pin')}${branchName(m.branch)}</span>` : ''}
                 </p>
                 <h3 class="ministry-slide__title">${m.name}</h3>
@@ -99,7 +100,7 @@ export function render(ctx) {
         </div>
         <div id="ministries-filtered" class="ministries-filtered">
           ${ministryGrid(ctx, items, { filter: confirmed })}
-          ${items.some((m) => m.sample) ? html`<p class="people-note">${icon('info')} ${data.page.samplesNote}</p>` : ''}
+          ${sampleLabels() && items.some((m) => m.sample) ? html`<p class="people-note">${icon('info')} ${data.page.samplesNote}</p>` : ''}
           ${posts.length
             ? html`<div class="ministry-updates">
                 <div class="stack">

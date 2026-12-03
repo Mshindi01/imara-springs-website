@@ -241,3 +241,25 @@
     scroll-margin-block-start: 72px;
   }
 }
+
+@layer pages {
+  .give-card__account {
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+  }
+
+  .give-card__steps .mpesa-steps {
+    color: var(--on-deep);
+  }
+
+  .locations-talk__hq {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-footer__talk a {
+    color: var(--white);
+    font-weight: 700;
+  }
+}

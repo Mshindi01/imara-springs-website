@@ -11,7 +11,7 @@
 | Branches | **ImaraLIFE · SyokimauLIFE · EmbakasiLIFE · NarokLIFE** |
 | Family institutions | **Kisima Christian School**: https://www.kisimalife.co.ke/ · **Compassion Ministries**: website `[CONFIRM link]` |
 | Connect card (ChurchTrac) | https://imarasprings.churchtrac.com/card/45 (used **only** on `/im-new/`) |
-| Pillars | **Connect · Follow · Belong · Grow** (`[CONFIRM]` order + one-line meaning of each from the pastors) |
+| Pillars | **Connect · Follow · Belong · Grow · Go** (`[CONFIRM]` order + one-line meaning of each from the pastors) |
 
 ## 2. Navigation
 - **Header:** Locations ▾ · Our Pillars ▾ · Ministries · Watch · Events · About ▾ · **Give** · **Get Connected** (→ `/im-new/`)

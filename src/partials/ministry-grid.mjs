@@ -4,6 +4,7 @@ import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
 import { serveCta } from './serve-cta.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
@@ -14,8 +15,8 @@ const branchName = (ctx, slug) => (slug === 'all' ? 'All locations' : ctx.data.l
  * "All ministries" as image cards with just the title (e.g. "Youth Ministry").
  * Tapping a card opens a BLUE panel beside it, in the same row (right of the card, or
  * left when the card ends its row; underneath on phones): ui/ministry-grid.js. The
- * other cards flow around it. The panel holds the ministry's description, location, who it's for, when
- * it meets, and "I'd like to serve". Tapping the same card (or the ×) closes it.
+ * other cards flow around it. The panel holds the ministry's description, location, who it's for
+ * and "I'd like to serve". Tapping the same card (or the ×) closes it.
  * Each card carries data-branch, so the location chips filter the grid.
  * Without JS every card shows its details right underneath it.
  * Needs the "ministry-grid", "chips" and "dialog" modules.
@@ -35,14 +36,13 @@ export function ministryGrid(ctx, items, { filter = false } = {}) {
         <div class="min-info" data-min-info>
           <div class="min-info__text">
             <p class="min-info__chips">
-              ${m.sample ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
+              ${m.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
               <span class="chip chip--on-dark">${icon('map-pin')}${branchName(ctx, branch)}</span>
             </p>
             <h3 class="min-info__title">${m.name}</h3>
             ${isKnown(m.summary) && m.summary !== 'Details coming soon.' ? html`<p class="min-info__summary">${stripDraft(m.summary)}</p>` : ''}
             <dl class="min-info__facts">
               <div><dt>${icon('users')}<span class="sr-only">Who it's for</span></dt><dd>${isKnown(m.forWho) ? m.forWho : 'Who it’s for: coming soon'}</dd></div>
-              <div><dt>${icon('clock')}<span class="sr-only">When it meets</span></dt><dd>${isKnown(m.meets) ? m.meets : 'Meeting times coming soon'}</dd></div>
             </dl>
           </div>
           <div class="min-info__actions">${serveCta(ctx, { id: `min-${m.slug}` })}</div>

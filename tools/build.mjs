@@ -49,6 +49,8 @@ if (process.argv.includes('--watch')) {
 async function build() {
   const started = performance.now();
   const data = await loadData();
+  const { setSampleLabels } = await import('../src/lib/samples.mjs');
+  setSampleLabels(data.site.showSampleLabels !== false);
   const { site, theme } = data;
 
   const basePath = normaliseBasePath(process.env.BASE_PATH ?? site.basePath);

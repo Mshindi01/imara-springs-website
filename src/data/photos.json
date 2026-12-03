@@ -106,6 +106,14 @@
       "bare": true
     },
     {
+      "id": "pillar-go",
+      "label": "Go",
+      "width": 1000,
+      "height": 1000,
+      "tone": "blue",
+      "bare": true
+    },
+    {
       "id": "ministry",
       "label": "Ministry photo",
       "width": 1200,

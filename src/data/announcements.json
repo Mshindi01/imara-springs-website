@@ -1,23 +1,19 @@
 {
   "source": "sample",
-  "sourceNote": "Sample announcements for the Part A preview. Real announcements will come from ChurchTrac in Part C.",
+  "sourceNote": "Announcements for the Part A preview. Real announcements will come from ChurchTrac in Part C.",
   "announcements": [
     {
       "id": "sample-featured",
       "sample": true,
       "featured": true,
-      "title": "Sample announcement: a church-wide highlight",
-      "summary": "This is sample text showing where a featured announcement will appear. Real announcements will come from ChurchTrac.",
+      "title": "A church-wide highlight",
+      "summary": "This is text showing where a featured announcement will appear. Real announcements will come from ChurchTrac.",
       "date": "2027-01-10",
       "branch": "all",
       "ministry": null,
       "media": "church-family",
       "link": null,
       "body": [
-        {
-          "type": "p",
-          "text": "This is sample text showing how an announcement opens: a larger picture, the date and place, and the full details, without leaving the page."
-        },
         {
           "type": "p",
           "text": "Real announcements will come from ChurchTrac or the website editor, with their own photos or a YouTube video."
@@ -28,8 +24,8 @@
       "id": "sample-branch",
       "sample": true,
       "featured": false,
-      "title": "Sample announcement: a branch notice",
-      "summary": "This is sample text for an announcement that belongs to one branch.",
+      "title": "A branch notice",
+      "summary": "This is text for an announcement that belongs to one branch.",
       "date": "2027-01-17",
       "branch": "syokimau",
       "ministry": null,
@@ -38,7 +34,7 @@
       "body": [
         {
           "type": "p",
-          "text": "A sample announcement that belongs to one branch. It appears on that branch's page and on the home page."
+          "text": "An announcement that belongs to one branch. It appears on that branch's page and on the home page."
         },
         {
           "type": "p",
@@ -50,8 +46,8 @@
       "id": "sample-ministry",
       "sample": true,
       "featured": false,
-      "title": "Sample announcement: a ministry notice",
-      "summary": "This is sample text for an announcement from one of our ministries.",
+      "title": "A ministry notice",
+      "summary": "This is text for an announcement from one of our ministries.",
       "date": "2027-01-24",
       "branch": "all",
       "ministry": "youth",
@@ -60,7 +56,7 @@
       "body": [
         {
           "type": "p",
-          "text": "A sample announcement with a video. The video only loads from YouTube when you press play."
+          "text": "An announcement with a video. The video only loads from YouTube when you press play."
         }
       ]
     }

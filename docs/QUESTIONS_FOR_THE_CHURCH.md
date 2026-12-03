@@ -67,3 +67,8 @@ Please answer these for **each** branch:
 34. / 41. We need photos of **Sunday worship**, **welcome teams**, **small groups**, **kids' church**, **each branch**, and one of **the church family together on a Sunday** (for the I'm New page).
 - **Children** can only appear in photos where a parent has given permission, and they are **never named**.
 - Please send photos as originals (not screenshots or WhatsApp-compressed copies) so they look sharp.
+
+## Going live (December 2026)
+1. The M-Pesa account wording: the pamphlet says "Purpose/Tithe/Offering/Support/BYC". Should BYC now say Nehemiah Project?
+2. Service times for each location (the documents mention both 9am and 10am).
+3. The verse for the Belong pillar, and your preferred Bible translation for verses on the site.

@@ -1,0 +1,223 @@
+/*
+ * Contact + giving details (partials/giving.mjs): the paybill block with a Copy button,
+ * the M-Pesa steps, phone links and the "Talk to us" contact list.
+ */
+
+@layer components {
+  .paybill {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .paybill__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--muted);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .paybill__label .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .paybill__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .paybill__number {
+    color: var(--deep);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+    line-height: 1.1;
+  }
+
+  .paybill__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--deep);
+    font: 700 var(--fs-small) / 1 var(--font-body);
+    cursor: pointer;
+    transition: background-color .2s var(--ease-soft), border-color .2s var(--ease-soft);
+  }
+
+  .paybill__copy .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .paybill__copy:hover {
+    border-color: var(--blue);
+  }
+
+  .paybill__copy.is-copied {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 22%, var(--white));
+  }
+
+  .paybill__copy:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+  }
+
+  /* On deep backgrounds (branch give card, /give/ ways) */
+  .paybill--on-dark .paybill__label {
+    color: var(--on-deep-accent);
+  }
+
+  .paybill--on-dark .paybill__number {
+    color: var(--white);
+  }
+
+  .paybill--on-dark .paybill__copy {
+    border-color: color-mix(in srgb, var(--white) 35%, transparent);
+    background: transparent;
+    color: var(--white);
+  }
+
+  .paybill--on-dark .paybill__copy:hover {
+    border-color: var(--white);
+  }
+
+  .paybill--on-dark .paybill__copy.is-copied {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  /* M-Pesa steps */
+  .mpesa-steps {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .mpesa-steps li {
+    position: relative;
+    padding-inline-start: 2.25rem;
+    counter-increment: step;
+  }
+
+  .mpesa-steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: -.05em;
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--deep);
+    font-size: .8rem;
+    font-weight: 800;
+  }
+
+  .modal .paybill {
+    margin-block-end: var(--space-4);
+  }
+
+  .modal .mpesa-steps {
+    margin-block-end: var(--space-4);
+  }
+
+  /* Phone links */
+  .phone-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--blue);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  a.phone-link {
+    text-decoration: none;
+  }
+
+  a.phone-link:hover {
+    text-decoration: underline;
+  }
+
+  .phone-link .icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .page-hero__phone {
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .page-hero__phone .icon {
+    display: none;
+  }
+
+  a.page-hero__phone:hover {
+    text-decoration: underline;
+  }
+
+  /* Talk to us */
+  .contact-lists {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-3) 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .contact-row__name {
+    color: var(--deep);
+    font-weight: 800;
+  }
+
+  .contact-row__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .contact-row__name a:hover {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .contact-list--family .contact-row__name {
+    font-weight: 600;
+  }
+}

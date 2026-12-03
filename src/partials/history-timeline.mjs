@@ -3,6 +3,7 @@ import { html, attrs, raw } from '../lib/html.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /**
@@ -100,7 +101,7 @@ export function historyTimeline(ctx, history) {
                 ${e.image ? html`<div class="ann-modal__media">${img(ctx, e.image, { decorative: true, sizes: '(min-width: 760px) 720px, 100vw' })}</div>` : ''}
                 <div class="ann-modal__body">
                   <p class="card__chips">
-                    ${e.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+                    ${e.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}
                     <span class="chip tl-chip tl-chip--${e.lineage}">${lineageName(e)}</span>
                   </p>
                   <p class="tl-modal__year">${year(e.year)}</p>
@@ -123,7 +124,7 @@ export function historyTimeline(ctx, history) {
     <ol class="tl-list" role="list">
       ${items.map(
         (e) => html`<li class="tl-list__item">
-          <p class="tl-list__meta">${year(e.year)} · ${lineageName(e)}${e.sample ? ' · Sample' : ''}</p>
+          <p class="tl-list__meta">${year(e.year)} · ${lineageName(e)}${e.sample && sampleLabels() ? ' · Sample' : ''}</p>
           <h4 class="tl-list__title">${stripDraft(e.title)}</h4>
           ${e.summary ? html`<p>${stripDraft(e.summary)}</p>` : ''}
         </li>`

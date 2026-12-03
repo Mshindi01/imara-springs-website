@@ -5,8 +5,8 @@
   },
   "hero": {
     "eyebrow": "I'm new",
-    "title": "You're welcome here.",
-    "welcome": "[Draft] Whoever you are and wherever you're coming from, there's a seat saved for you. We're one church family across many homes, and we'd love to get to know you.",
+    "title": "Karibu! You’re welcome here.",
+    "welcome": "We’re so glad you’re here. If you are looking for a community of faith to belong to, we would happily welcome you into our family. Whether you are exploring faith or have followed Christ for a long time, we would love to connect with you and help you take your first steps. We believe God wants to use you to do something big and amazing to change the world.",
     "signature": "— Your Imara Springs family",
     "image": "church-family-circle"
   },
@@ -25,14 +25,14 @@
         "id": "worship",
         "eyebrow": "2 · Worship",
         "title": "Come as you are.",
-        "text": "[Draft] We sing, pray and open the Bible together. You don't need to know anything beforehand.",
+        "text": "In our Connect services we connect with God in worship and prayer, with one another, and with God’s mission through His Word. You don’t need to know anything beforehand.",
         "image": "church-family"
       },
       {
         "id": "kids",
         "eyebrow": "3 · Kids",
-        "title": "Your kids will love it too.",
-        "text": "[Draft] Kids have their own time to learn about Jesus in a safe, fun space. Our team will show you where to go.",
+        "title": "There’s a service for every age.",
+        "text": "Children (4–12) have Quest Church and teens (13–19) have Move Church, alongside our Family service. Our team will show you where to go.",
         "image": "kids"
       },
       {

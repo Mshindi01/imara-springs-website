@@ -2,10 +2,11 @@
 import { html } from '../../lib/html.mjs';
 import { stripDraft } from '../../lib/format.mjs';
 import { button } from '../button.mjs';
-import { pillarCircle } from '../pillar-circle.mjs';
+import { pillarCircle, pillarWords } from '../pillar-circle.mjs';
 
 /**
- * 4 · Pillars: the home-size circle + text + Take your next step → /pillars/.
+ * 4 · Pillars: the home-size circle + the pillars as the pamphlet lists them (strong
+ * blue words with their subtitles) + Take your next step → /pillars/.
  * @param {import('../../lib/types.mjs').BuildContext} ctx
  * @param {any} s  home.json section "pillars"
  */
@@ -17,6 +18,7 @@ export function homePillars(ctx, s) {
         <p class="eyebrow">${s.eyebrow}</p>
         <h2 id="home-pillars-title">${s.title}</h2>
         <p class="home-pillars__lead">${stripDraft(s.text)}</p>
+        ${pillarWords(ctx, { className: 'pillar-words--home' })}
         <p class="home-pillars__action">${button({ label: s.button.label, href: s.button.href, variant: 'secondary' })}</p>
       </div>
     </div>

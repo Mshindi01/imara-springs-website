@@ -16,6 +16,7 @@ import { storyCard } from '../../partials/cards.mjs';
 import { chips } from '../../partials/ui.mjs';
 import { carousel } from '../../partials/carousel.mjs';
 import { socialAccounts, socialButtons } from '../../partials/social-buttons.mjs';
+import { sampleLabels } from '../../lib/samples.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 
@@ -43,7 +44,7 @@ export function render(ctx) {
     summary: s.summary,
     href: `/stories/${s.slug}/`,
     image: s.photo ?? 'story',
-    tag: [s.sample ? 'Sample' : '', s.kind ?? 'Story', branchOf(s.branch) ?? ''].filter(Boolean).join(' · '),
+    tag: [s.sample && sampleLabels() ? 'Sample' : '', s.kind ?? 'Story', branchOf(s.branch) ?? ''].filter(Boolean).join(' · '),
   });
 
   // Socials: each branch's own accounts (no church-wide ones; some branches have none).
@@ -102,7 +103,7 @@ export function render(ctx) {
               ${g.accounts.length
                 ? socialButtons(g.accounts)
                 : html`<p class="social-panel__none">${icon('info')} ${data.page.socialsNone.replace('{branch}', g.name)}</p>`}
-              ${g.accounts.some((a) => a.sample) ? html`<p class="people-note">${icon('info')} ${data.page.socialsSamplesNote}</p>` : ''}
+              ${sampleLabels() && g.accounts.some((a) => a.sample) ? html`<p class="people-note">${icon('info')} ${data.page.socialsSamplesNote}</p>` : ''}
             </section>`
           )}
         </div>

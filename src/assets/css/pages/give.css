@@ -76,3 +76,247 @@
     margin-block-start: var(--space-5);
   }
 }
+
+@layer pages {
+  /* Ways to give: every paybill, then how-to + bank details */
+  .give-ways .section-head {
+    max-width: 44rem;
+  }
+
+  .paybill-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  }
+
+  .paybill-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--white) 6%, transparent);
+  }
+
+  .paybill-card--hq {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
+  .paybill-card__name {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.125rem;
+  }
+
+  .paybill-card__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .paybill-card__name a:hover {
+    text-decoration: underline;
+  }
+
+  .give-ways__how {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-start: var(--space-6);
+  }
+
+  @media (min-width: 900px) {
+    .give-ways__how {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+
+  .give-how {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    color: var(--ink, var(--deep));
+  }
+
+  .give-how__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    color: var(--deep);
+    font-size: 1.25rem;
+  }
+
+  .give-how__title .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--blue);
+  }
+
+  .give-how__account {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .give-how__account strong {
+    color: var(--deep);
+  }
+
+  .give-bank {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+
+  .give-bank div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .give-bank dt {
+    color: var(--muted);
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .give-bank dd {
+    margin: 0;
+    color: var(--deep);
+    font-size: 1.125rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer pages {
+  .give-ways .give-ways__text {
+    color: var(--on-deep);
+  }
+}
+
+@layer pages {
+  /* Ways to give: choose a location, then its paybill + steps */
+  .give-ways .chips {
+    margin-block-start: var(--space-5);
+  }
+
+  .give-ways .chip-button {
+    border-color: color-mix(in srgb, var(--white) 35%, transparent);
+    background: transparent;
+    color: var(--white);
+  }
+
+  .give-ways .chip-button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--deep);
+  }
+
+  .give-panels {
+    margin-block-start: var(--space-5);
+  }
+
+  .give-panels.is-stacked {
+    display: grid;
+  }
+
+  .give-panels.is-stacked > * {
+    grid-area: 1 / 1;
+  }
+
+  html:not(.js) .give-panel + .give-panel {
+    margin-block-start: var(--space-5);
+  }
+
+  .give-choose {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px dashed color-mix(in srgb, var(--white) 30%, transparent);
+    border-radius: var(--radius-lg);
+    color: var(--on-deep);
+  }
+
+  .give-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: 1px solid color-mix(in srgb, var(--white) 14%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--white) 6%, transparent);
+  }
+
+  .give-panel__name {
+    margin: 0;
+    color: var(--white);
+    font-size: 1.5rem;
+  }
+
+  .give-panel__name a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .give-panel__name a:hover {
+    text-decoration: underline;
+  }
+
+  .give-panel__grid {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  @media (min-width: 860px) {
+    .give-panel__grid {
+      grid-template-columns: auto 1fr;
+      align-items: start;
+    }
+  }
+
+  .give-panel__account {
+    margin-block-start: var(--space-3);
+    color: var(--on-deep);
+    font-size: var(--fs-small);
+  }
+
+  .give-panel__account strong {
+    color: var(--white);
+  }
+
+  .give-panel__how {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+    color: var(--on-deep-accent);
+    font-weight: 700;
+  }
+
+  .give-panel .mpesa-steps {
+    color: var(--on-deep);
+  }
+
+  .give-panel .mpesa-steps strong {
+    color: var(--white);
+  }
+
+  /* Cheque / bank: full width, the details side by side */
+  .give-ways__how {
+    grid-template-columns: 1fr !important;
+  }
+
+  @media (min-width: 760px) {
+    .give-ways__how .give-bank {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+  }
+}

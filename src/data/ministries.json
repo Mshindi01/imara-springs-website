@@ -1,77 +1,107 @@
 {
   "intro": {
     "title": "Our ministries",
-    "lead": "[Draft] There's a place for everyone to belong and grow."
+    "lead": "Our care communities meet at least once a month for care, accountability and friendship, so there’s a place for every season of life."
   },
   "suggestedList": [
-    "Children",
-    "Youth",
-    "Women",
-    "Men",
-    "Worship",
-    "Couples & Family"
+    "Boma",
+    "The Move",
+    "LIFE Kids",
+    "Club LIFE",
+    "Soul Fire",
+    "WASH / GEMS",
+    "MAST / FIXED",
+    "Wazee"
   ],
-  "listConfirmed": false,
+  "listConfirmed": true,
   "ministries": [
     {
-      "slug": "youth-syokimau",
-      "name": "Youth Ministry",
-      "kind": "youth",
-      "branch": "syokimau",
-      "summary": "Sample: how a location ministry appears. Youth at SyokimauLIFE shows here, on the SyokimauLIFE page, and under the SyokimauLIFE filter.",
-      "forWho": "[CONFIRM]",
-      "meets": "[CONFIRM]",
-      "image": "small-group",
-      "featured": true,
-      "sample": true
-    },
-    {
-      "slug": "children-embakasi",
-      "name": "Children's Ministry",
-      "kind": "children",
-      "branch": "embakasi",
-      "summary": "Sample: Sunday kids church at EmbakasiLIFE, tagged to its location so families find it on the EmbakasiLIFE page too.",
-      "forWho": "[CONFIRM]",
-      "meets": "[CONFIRM]",
-      "image": "kids",
-      "featured": true,
-      "sample": true
-    },
-    {
-      "slug": "women-narok",
-      "name": "Women's Ministry",
-      "kind": "women",
-      "branch": "narok",
-      "summary": "Sample: a NarokLIFE ministry. Tag a ministry with its location and it appears in both places.",
-      "forWho": "[CONFIRM]",
-      "meets": "[CONFIRM]",
-      "image": "welcome",
-      "featured": true,
-      "sample": true
-    },
-    {
-      "slug": "family-all",
-      "name": "Family Ministry",
-      "kind": "family",
+      "slug": "boma",
+      "name": "Boma Community",
+      "kind": "couples-and-family",
       "branch": "all",
-      "summary": "Sample: a church-wide family ministry, for parents, couples and households growing in faith together.",
-      "forWho": "[CONFIRM]",
-      "meets": "[CONFIRM]",
+      "summary": "For the marriage, family and parenting needs of our church family.",
+      "forWho": "Couples, families and parents",
+      "meets": "At least once a month",
       "image": "church-family",
-      "featured": true,
-      "sample": true
+      "featured": true
     },
     {
-      "slug": "adults-all",
-      "name": "Adult Ministry",
-      "kind": "adults",
+      "slug": "the-move",
+      "name": "The Move Community",
+      "kind": "young-adults",
       "branch": "all",
-      "summary": "Sample: a church-wide ministry for adults: Bible study, fellowship and serving together in every season of life.",
-      "forWho": "[CONFIRM]",
-      "meets": "[CONFIRM]",
+      "summary": "Our young adults’ community: campus, dating and career.",
+      "forWho": "Young adults",
+      "meets": "At least once a month",
+      "image": "small-group",
+      "featured": true
+    },
+    {
+      "slug": "life-kids",
+      "name": "LIFE Kids",
+      "kind": "children",
+      "branch": "all",
+      "summary": "Our children’s community, in three groups: Baraka (4–6), Neema (7–9) and Ushindi (10–12).",
+      "forWho": "Children aged 4–12",
+      "meets": "At least once a month",
+      "image": "kids",
+      "featured": true
+    },
+    {
+      "slug": "club-life",
+      "name": "Club LIFE",
+      "kind": "youth",
+      "branch": "all",
+      "summary": "Our teens’ community, for high schoolers and ex-high schoolers.",
+      "forWho": "Teens",
+      "meets": "At least once a month",
+      "image": "welcome",
+      "featured": true
+    },
+    {
+      "slug": "soul-fire",
+      "name": "Soul Fire Community",
+      "kind": "singles",
+      "branch": "all",
+      "summary": "For senior singles and single parents, with divorce care.",
+      "forWho": "Senior singles and single parents",
+      "meets": "At least once a month",
+      "image": "pillar-belong",
+      "featured": false
+    },
+    {
+      "slug": "wash-gems",
+      "name": "WASH / GEMS Community",
+      "kind": "women",
+      "branch": "all",
+      "summary": "Our all-ladies fellowship.",
+      "forWho": "Women",
+      "meets": "At least once a month",
       "image": "ministry",
-      "featured": false,
-      "sample": true
+      "featured": false
+    },
+    {
+      "slug": "mast-fixed",
+      "name": "MAST / FIXED Community",
+      "kind": "men",
+      "branch": "all",
+      "summary": "Our all-men’s fellowship.",
+      "forWho": "Men",
+      "meets": "At least once a month",
+      "image": "pillar-grow",
+      "featured": false
+    },
+    {
+      "slug": "wazee",
+      "name": "Wazee",
+      "kind": "seniors",
+      "branch": "all",
+      "summary": "Our senior citizens’ fellowship.",
+      "forWho": "Senior citizens",
+      "meets": "At least once a month",
+      "image": "church-family-circle",
+      "featured": false
     }
   ],
   "meta": {
@@ -85,7 +115,7 @@
     "calendarEmpty": "No ministry events are scheduled right now.",
     "filterLabel": "Show ministries at",
     "branchTitle": "Ministries at {branch}",
-    "branchText": "Every location has its own ministries for children, youth, women, men and more.",
+    "branchText": "Our care communities meet for every season of life, age and gender.",
     "branchEmpty": "Ministries at {branch} will be listed here soon.",
     "samplesNote": "Cards marked \"Sample\" show the layout only. The real ministry list for each location is coming soon."
   }

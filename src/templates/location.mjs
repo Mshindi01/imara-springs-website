@@ -29,6 +29,8 @@ import { media } from '../partials/media.mjs';
 import { sermonResources } from '../partials/sermon-resources.mjs';
 import { teamCard } from '../partials/team-card.mjs';
 import { socialAccounts, socialButtons } from '../partials/social-buttons.mjs';
+import { paybill, mpesaSteps, phoneLink } from '../partials/giving.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -61,7 +63,7 @@ function pageMeta(ctx, b) {
     title: b.name,
     description: `${b.name} is one of the homes of ${site.name}${where}. Service times, directions, sermons and giving.`,
     bodyClass: 'page-anchored', // #sermons, #give: see layout.css
-    modules: ['read-out', 'facade', 'dialog', ...(liveOf(b) ? ['live'] : [])],
+    modules: ['read-out', 'facade', 'dialog', 'copy', ...(liveOf(b) ? ['live'] : [])],
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -111,6 +113,7 @@ function renderBranch(ctx, b) {
           label: 'Venue',
           value: isKnown(b.venue.name) ? b.venue.name : 'Venue coming soon',
         },
+        ...(b.phone ? [{ icon: 'phone', label: copy.phoneLabel, value: phoneLink(b.phone, { className: 'page-hero__phone' }) }] : []),
       ],
       buttons: [
         ...(isKnown(b.venue.directionsUrl) ? [{ label: 'Get directions', href: b.venue.directionsUrl, external: true, variant: /** @type {const} */ ('primary') }] : []),
@@ -127,7 +130,7 @@ function renderBranch(ctx, b) {
     ${ministries(ctx, b)}
     ${happening(ctx, b, copy)}
     ${socials(b)}
-    ${give(b, copy)}`;
+    ${give(ctx, b, copy)}`;
 }
 
 /** 3 · Map (click-to-load) + the address. @param {Branch} b @param {any} copy */
@@ -295,7 +298,7 @@ function happening(ctx, b, copy) {
 function socials(b) {
   const accounts = socialAccounts(b.social);
   if (!accounts.length) return '';
-  const anySample = accounts.some((a) => a.sample);
+  const anySample = sampleLabels() && accounts.some((a) => a.sample);
   return html`<section class="section section--mist branch-socials" aria-labelledby="socials-title">
     <div class="container">
       <div class="section-head" data-reveal>
@@ -308,9 +311,15 @@ function socials(b) {
   </section>`;
 }
 
-/** 8 · #give: deep gradient card. "Give now" opens a "coming soon" dialog. @param {Branch} b @param {any} copy */
-function give(b, copy) {
-  const dialogId = `give-soon-${b.slug}`;
+/**
+ * 8 · #give: deep gradient card with the branch's M-Pesa paybill (copyable). "How to give"
+ * opens the step-by-step M-Pesa modal (without JS the steps show in the card).
+ * @param {BuildContext} ctx @param {Branch} b @param {any} copy
+ */
+function give(ctx, b, copy) {
+  const dialogId = `give-mpesa-${b.slug}`;
+  const number = b.give.paybill;
+  const m = ctx.data.give.mpesa;
   return html`<section class="section branch-give" id="give" aria-labelledby="give-title">
     <div class="container">
       <div class="give-card" data-reveal>
@@ -320,19 +329,27 @@ function give(b, copy) {
           <p class="eyebrow eyebrow--on-dark">Generosity</p>
           <h2 id="give-title">${fill(copy.giveTitle, b)}</h2>
           <p>${isKnown(b.give.writeup) ? b.give.writeup : fill(copy.giveFallback, b)}</p>
-          <p class="give-card__note" data-dialog-fallback="${dialogId}">${icon('info')} ${copy.giveSoon.title}. ${copy.giveSoon.text}</p>
+          ${number
+            ? html`${paybill(number, { name: b.name, onDark: true })}
+                <p class="give-card__account">Account: ${m.account}</p>
+                <div class="give-card__steps" data-dialog-fallback="${dialogId}">${mpesaSteps(ctx, number)}</div>`
+            : html`<p class="give-card__note">${icon('info')} ${copy.giveSoon.text}</p>`}
         </div>
         <div class="give-card__buttons">
-          ${button({ label: 'Give now', variant: 'primary', iconName: 'hand-heart', extra: { 'data-dialog-open': dialogId, hidden: true } })}
+          ${number ? button({ label: 'How to give', variant: 'primary', iconName: 'smartphone', extra: { 'data-dialog-open': dialogId, 'aria-haspopup': 'dialog', hidden: true } }) : ''}
           ${button({ label: 'Why we give', href: '/give/', variant: 'outline-on-dark' })}
         </div>
       </div>
     </div>
-    ${modal({
-      id: dialogId,
-      title: copy.giveSoon.title,
-      body: html`<p>${copy.giveSoon.text}</p>`,
-      actions: button({ label: 'Why we give', href: '/give/', variant: 'secondary' }),
-    })}
+    ${number
+      ? modal({
+          id: dialogId,
+          title: `Give to ${b.name} by M-Pesa`,
+          body: html`${paybill(number, { name: b.name })}
+            ${mpesaSteps(ctx, number)}
+            <p class="muted">${copy.giveSoon.text}</p>`,
+          actions: button({ label: 'All ways to give', href: '/give/#ways', variant: 'secondary' }),
+        })
+      : ''}
   </section>`;
 }

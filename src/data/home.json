@@ -14,18 +14,47 @@
       "image": "https://youtu.be/6Sx2WvWeSMI",
       "imageNote": "Sample: a YouTube link here plays silently behind the hero after visitors accept cookies; a photo key shows a photo. Swap for the real hero media.",
       "buttons": [
-        { "label": "Get Connected", "href": "/im-new/", "variant": "primary" },
-        { "label": "Find a location", "href": "/locations/", "variant": "outline" }
+        {
+          "label": "Get Connected",
+          "href": "/im-new/",
+          "variant": "primary"
+        },
+        {
+          "label": "Find a location",
+          "href": "/locations/",
+          "variant": "outline"
+        }
       ]
     },
     {
       "id": "ways-in",
       "visible": false,
       "items": [
-        { "title": "I'm new here", "text": "Start here", "href": "/im-new/", "icon": "sparkles" },
-        { "title": "Find a location", "text": "Four homes, one family", "href": "/locations/", "icon": "map-pin" },
-        { "title": "Watch a sermon", "text": "Catch up on Sunday", "href": "/sermons/", "icon": "play" },
-        { "title": "Give", "text": "Generosity changes everything", "href": "/give/", "icon": "hand-heart", "style": "deep" }
+        {
+          "title": "I'm new here",
+          "text": "Start here",
+          "href": "/im-new/",
+          "icon": "sparkles"
+        },
+        {
+          "title": "Find a location",
+          "text": "Many homes, one family",
+          "href": "/locations/",
+          "icon": "map-pin"
+        },
+        {
+          "title": "Watch a sermon",
+          "text": "Catch up on Sunday",
+          "href": "/sermons/",
+          "icon": "play"
+        },
+        {
+          "title": "Give",
+          "text": "Generosity changes everything",
+          "href": "/give/",
+          "icon": "hand-heart",
+          "style": "deep"
+        }
       ]
     },
     {
@@ -39,16 +68,19 @@
     {
       "id": "pillars",
       "visible": true,
-      "eyebrow": "Our Pillars",
-      "title": "Connect. Follow. Belong. Grow.",
-      "text": "[Draft] Wherever you are on the journey, there's a next step for you. Four simple steps help us grow together as a church family.",
-      "button": { "label": "Take your next step", "href": "/pillars/" }
+      "eyebrow": "Our Ministry Pillars",
+      "title": "Connect. Follow. Belong. Grow. Go.",
+      "text": "Five pillars shape everything we do, and wherever you are on the journey, there's a next step for you.",
+      "button": {
+        "label": "Take your next step",
+        "href": "/pillars/"
+      }
     },
     {
       "id": "metrics",
       "visible": true,
       "eyebrow": "Numbers speak",
-      "statement": "[Draft] Every number is a name: a life changed, a family made new, a church family growing across our four homes.",
+      "statement": "[Draft] Every number is a name: a life changed, a family made new, a church family growing across our many homes.",
       "media": "church-family",
       "items": [
         {
@@ -69,7 +101,10 @@
       "eyebrow": "Announcements",
       "title": "What's happening",
       "count": 3,
-      "link": { "label": "Full calendar", "href": "/events/" }
+      "link": {
+        "label": "Full calendar",
+        "href": "/events/"
+      }
     },
     {
       "id": "missed-sunday",
@@ -83,16 +118,22 @@
       "visible": true,
       "eyebrow": "Get involved",
       "title": "Our ministries",
-      "text": "[Draft] There's a place for everyone to belong and grow.",
-      "link": { "label": "All ministries", "href": "/ministries/" }
+      "text": "Our care communities meet for every season of life, so there's a place for everyone to belong and grow.",
+      "link": {
+        "label": "All ministries",
+        "href": "/ministries/"
+      }
     },
     {
       "id": "locations",
       "visible": true,
       "eyebrow": "Locations",
       "title": "One church. Many homes.",
-      "text": "[Draft] Four branches, one family, with Kisima Christian School and Compassion Ministries alongside us.",
-      "link": { "label": "All locations", "href": "/locations/" }
+      "text": "One family with many homes, with Kisima Christian School and Compassion Ministries alongside us.",
+      "link": {
+        "label": "All locations",
+        "href": "/locations/"
+      }
     },
     {
       "id": "stories",
@@ -100,15 +141,28 @@
       "eyebrow": "Stories & socials",
       "title": "Stories of changed lives",
       "text": "[Draft] God is at work in our church family. Soon you'll find testimonies, baptisms and moments from every branch here.",
-      "tiles": ["tile-blue", "tile-accent", "tile-teal", "tile-deep", "tile-sky", "tile-blue"],
-      "link": { "label": "Stories & socials", "href": "/stories/" }
+      "tiles": [
+        "tile-blue",
+        "tile-accent",
+        "tile-teal",
+        "tile-deep",
+        "tile-sky",
+        "tile-blue"
+      ],
+      "link": {
+        "label": "Stories & socials",
+        "href": "/stories/"
+      }
     },
     {
       "id": "cta",
       "visible": true,
       "script": "welcome home",
       "title": "Your next step starts with hello.",
-      "button": { "label": "Get Connected", "href": "/im-new/" }
+      "button": {
+        "label": "Get Connected",
+        "href": "/im-new/"
+      }
     }
   ]
 }

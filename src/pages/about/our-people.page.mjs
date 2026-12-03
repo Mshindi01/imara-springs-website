@@ -14,6 +14,7 @@ import { visiblePeople } from '../../lib/data.mjs';
 import { icon } from '../../partials/icon.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { leaderCard } from '../../partials/cards.mjs';
+import { sampleLabels } from '../../lib/samples.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../../lib/types.mjs').Person} Person */
@@ -71,7 +72,7 @@ export function render(ctx) {
               </section>`
             : ''}
         </div>
-        ${hasSamples ? html`<p class="people-note">${icon('info')} ${page.samplesNote}</p>` : ''}
+        ${hasSamples && sampleLabels() ? html`<p class="people-note">${icon('info')} ${page.samplesNote}</p>` : ''}
       </div>
     </section>
 

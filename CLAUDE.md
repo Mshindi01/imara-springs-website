@@ -25,7 +25,7 @@ Hard rules for Part A:
 3. **Git:** commit locally with clear messages, **never push, never create GitHub repos, and never touch GitHub or Netlify settings**. Dennis pushes.
 4. **Paths:** every internal link and asset goes through `url()` / `asset()` using `site.basePath` (`""` on Netlify; a sub-path is possible later, e.g. on cPanel). Never hand-write `/assets/...`.
 5. **Content lives in data files** (`src/data/*.json`) + small templates. That keeps client edits fast (Part B) and makes the Part C database migration trivial.
-6. **Out of scope until Part C:** payment providers (PesaPal/Flutterwave/Stripe), paybills, the poster maker, the ChurchTrac announcements feed (Part A uses clearly-labelled sample announcements), and the newsletter backend (Part A has a styled form, not connected). **No WhatsApp group links, ever** (privacy).
+6. **Out of scope until Part C:** payment providers and online payment processing (PesaPal/Flutterwave/Stripe), the poster maker, the ChurchTrac announcements feed (Part A uses clearly-labelled sample announcements), and the newsletter backend (Part A has a styled form, not connected). **No WhatsApp group links, ever** (privacy). **M-Pesa paybills and bank/cheque details from the church's pamphlet ARE shown, as text only** (`partials/giving.mjs`, decided 2026-12-02).
 7. **Never invent facts:** names, times, venues, history, bios, numbers. Unknowns are `[CONFIRM]` placeholders, listed in `docs/PROGRESS.md`.
 8. **Accessibility:** WCAG 2.2 AA. Everything works without JS (motion is enhancement only). Auto-rotating content has a visible pause control.
 9. **Privacy:** our own site sets no cookies and has no trackers. **Nothing third-party loads before consent or a click:** a cookie prompt (`partials/consent.mjs`, choice in `localStorage`) gates background videos; sermon players, the live player and maps stay **click-to-load** facades; YouTube thumbnails are our own copies (`npm run thumbs`). `/cookies/` and `/privacy/` describe exactly this. Children only in consented photos, never named.
@@ -66,7 +66,7 @@ imara-springs-plan/   the prompt pack (A1–A6, Part B, Part C) + its README
 
 - **Willow's clarity:** heavy headlines (Montserrat ExtraBold, as in the logo), short sections (headline on one side, text + **one** strong button on the other), plenty of white, generous buttons with soft shadows.
 - **Imara colours:** deep blue, a touch of green, white (from the logo), plus the yearly theme accent.
-- **The pillars circle** (Connect · Follow · Belong · Grow) is the signature element: on Home, and as the whole vibe of `/pillars/`.
+- **The pillars circle** (Connect · Follow · Belong · Grow · Go, in the pamphlet style: blue uppercase words, no colour dots) is the signature element: on Home, and as the whole vibe of `/pillars/`.
 - **Handwriting accents** write themselves on; key headlines and verses "read out" word by word; transitions ease gently and nothing jumps.
 - **No long scrolls:** break information into tabs, carousels, cards and separate pages. Navigation does the heavy lifting.
 

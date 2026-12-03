@@ -4,11 +4,11 @@
     {
       "id": "sample-youth-update",
       "sample": true,
-      "title": "Sample update: a weekend with the youth",
+      "title": "A weekend with the youth",
       "date": "2027-01-18",
       "branch": "syokimau",
-      "ministry": "youth-syokimau",
-      "text": "This is a sample of a ministry update. A leader writes a few words about what happened, adds one or two photos and, if they like, a YouTube link. It appears on the Ministries page and on SyokimauLIFE's page.",
+      "ministry": "club-life",
+      "text": "A leader writes a few words about what happened, adds one or two photos and, if they like, a YouTube link. It appears on the Ministries page and on SyokimauLIFE's page.",
       "photos": [
         "small-group",
         "church-family",
@@ -17,15 +17,15 @@
       "youtube": [
         {
           "videoId": "",
-          "title": "Sample video from the weekend"
+          "title": "Video from the weekend"
         }
       ],
-      "slug": "sample-a-weekend-with-the-youth",
+      "slug": "a-weekend-with-the-youth",
       "media": "small-group",
       "body": [
         {
           "type": "p",
-          "text": "This is a sample article, showing how a ministry update or an announcement opens as its own full page. A leader writes a few paragraphs, adds photos where they belong in the story, and can drop in a YouTube video."
+          "text": "A leader writes a few paragraphs, adds photos where they belong in the story, and can drop in a YouTube video."
         },
         {
           "type": "p",
@@ -34,7 +34,7 @@
         {
           "type": "image",
           "image": "church-family",
-          "caption": "Sample photo: a picture placed inside the story, with a caption."
+          "caption": "A picture placed inside the story, with a caption."
         },
         {
           "type": "p",
@@ -43,7 +43,7 @@
         {
           "type": "youtube",
           "url": "https://youtu.be/6Sx2WvWeSMI",
-          "title": "Sample video: CULTURAL SUNDAY"
+          "title": "CULTURAL SUNDAY"
         },
         {
           "type": "p",
@@ -54,11 +54,11 @@
     {
       "id": "sample-kids-update",
       "sample": true,
-      "title": "Sample update: kids church this month",
+      "title": "Kids church this month",
       "date": "2027-01-11",
       "branch": "embakasi",
-      "ministry": "children-embakasi",
-      "text": "Another sample update, this time with a single photo. Updates are tagged with their location and ministry, so each one shows up in the right places automatically.",
+      "ministry": "life-kids",
+      "text": "Another update, this time with a single photo. Updates are tagged with their location and ministry, so each one shows up in the right places automatically.",
       "photos": [
         "kids"
       ],

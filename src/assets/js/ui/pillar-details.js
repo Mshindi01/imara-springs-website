@@ -2,8 +2,8 @@
 /**
  * pillar-details.js: the /pillars/ detail area follows the pillars circle.
  *
- *  - The four <article>s share one grid cell (CSS, under html.js), so the area keeps the
- *    height of the tallest one: swapping never makes the page jump.
+ *  - Only the active <article> shows (CSS, under html.js); the panel takes its height
+ *    and the circle beside it is sticky, so only the content below moves.
  *  - On `pillarchange` the old pillar fades out while the new one fades in and rises
  *    8px (700ms, --ease-in-out); then its script tagline writes itself on.
  *  - Inactive pillars are visibility:hidden + inert (out of the tab order and the
@@ -58,12 +58,9 @@ function setup(area) {
       return;
     }
     const easing = ease('in-out');
-    // The outgoing pillar stays painted while it fades (CSS hides .pillar-detail:not(.is-active)).
-    prev.classList.add('is-leaving');
-    prev
-      .animate([{ opacity: 1 }, { opacity: 0 }], { duration: DURATION, easing })
-      .finished.catch(() => {})
-      .finally(() => prev.classList.remove('is-leaving'));
+    // Keep the panel's top in view when it changes (it may be shorter now).
+    const top = next.getBoundingClientRect().top;
+    if (top < 0) next.scrollIntoView({ block: 'start', behavior: 'smooth' });
     next.animate(
       [
         { opacity: 0, transform: 'translateY(8px)' },

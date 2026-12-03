@@ -197,3 +197,58 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   }
 }
+
+@layer pages {
+  /* Who we are: values + Vision 2030 */
+  .values__title {
+    margin-block-start: var(--space-5);
+    font-size: var(--fs-h3);
+  }
+
+  .values {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .value {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    border-block-start: 3px solid var(--blue);
+    border-radius: 0 0 var(--radius) var(--radius);
+    background: var(--mist);
+  }
+
+  .value__name {
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+
+  .value__text {
+    color: var(--ink);
+  }
+
+  .vm-goal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-block-start: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border: 1px dashed var(--sky);
+    border-radius: var(--radius-lg);
+  }
+
+  .vm-goal strong {
+    color: var(--deep);
+    font-size: 1.125rem;
+  }
+}

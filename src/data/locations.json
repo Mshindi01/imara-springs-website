@@ -1,13 +1,14 @@
 {
   "intro": {
     "title": "One church. Many homes.",
-    "lead": "[Draft] Four branches, one family. Find the home nearest you."
+    "lead": "One family with many homes. Find the one nearest you."
   },
   "branches": [
     {
       "slug": "imara",
       "name": "ImaraLIFE",
       "area": "[CONFIRM: area / neighbourhood]",
+      "phone": "0724270769",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
       "services": [
         {
@@ -30,16 +31,16 @@
             "title": "CULTURAL SUNDAY",
             "resources": [
               {
-                "title": "Sample: sermon notes",
+                "title": "Sermon notes",
                 "type": "PDF",
-                "description": "A sample of how a sermon resource appears: a short line about what's inside, for example the main points and Bible passages from Sunday's message, to read again during the week.",
+                "description": "An of how a sermon resource appears: a short line about what's inside, for example the main points and Bible passages from Sunday's message, to read again during the week.",
                 "file": "docs/samples/sample-sermon-notes.pdf",
                 "sample": true
               },
               {
-                "title": "Sample: small group questions",
+                "title": "Small group questions",
                 "type": "PDF",
-                "description": "Another sample: questions for small groups or families to talk through together after the service.",
+                "description": "Questions for small groups or families to talk through together after the service.",
                 "file": "docs/samples/sample-sermon-notes.pdf",
                 "sample": true
               }
@@ -49,11 +50,12 @@
       },
       "live": {
         "url": "https://youtu.be/6Sx2WvWeSMI",
-        "title": "Sample: the live service title from YouTube",
+        "title": "The live service title from YouTube",
         "sample": true
       },
       "give": {
-        "writeup": "[CONFIRM]"
+        "writeup": "[CONFIRM]",
+        "paybill": "4119079"
       },
       "dreamTeam": [],
       "image": "images/placeholders/location-imara.svg",
@@ -61,24 +63,24 @@
         {
           "id": "advisory",
           "name": "Advisory",
-          "text": "Sample: the advisory team walks alongside our pastors at ImaraLIFE, like elders, giving counsel, prayer and care.",
+          "text": "The advisory team walks alongside our pastors at ImaraLIFE, like elders, giving counsel, prayer and care.",
           "photo": "church-family",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Chair of the advisory"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · prayer & care"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · finance"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · families"
             }
           ]
@@ -86,32 +88,32 @@
         {
           "id": "pastorate",
           "name": "Pastorate",
-          "text": "Sample: the pastors who serve ImaraLIFE day to day, each caring for a part of our church family.",
+          "text": "The pastors who serve ImaraLIFE day to day, each caring for a part of our church family.",
           "photo": "small-group",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Executive Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Youth Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Children's Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Worship Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Discipleship & small groups"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Outreach & missions"
             }
           ]
@@ -129,6 +131,7 @@
       "slug": "syokimau",
       "name": "SyokimauLIFE",
       "area": "Syokimau",
+      "phone": "0721518169",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
       "services": [
         {
@@ -152,7 +155,8 @@
         "title": ""
       },
       "give": {
-        "writeup": "[CONFIRM]"
+        "writeup": "[CONFIRM]",
+        "paybill": "865609"
       },
       "dreamTeam": [],
       "image": "images/placeholders/location-syokimau.svg",
@@ -160,24 +164,24 @@
         {
           "id": "advisory",
           "name": "Advisory",
-          "text": "Sample: the advisory team walks alongside our pastors at SyokimauLIFE, like elders, giving counsel, prayer and care.",
+          "text": "The advisory team walks alongside our pastors at SyokimauLIFE, like elders, giving counsel, prayer and care.",
           "photo": "church-family",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Chair of the advisory"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · prayer & care"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · finance"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · families"
             }
           ]
@@ -185,32 +189,32 @@
         {
           "id": "pastorate",
           "name": "Pastorate",
-          "text": "Sample: the pastors who serve SyokimauLIFE day to day, each caring for a part of our church family.",
+          "text": "The pastors who serve SyokimauLIFE day to day, each caring for a part of our church family.",
           "photo": "small-group",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Executive Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Youth Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Children's Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Worship Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Discipleship & small groups"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Outreach & missions"
             }
           ]
@@ -235,6 +239,7 @@
       "slug": "embakasi",
       "name": "EmbakasiLIFE",
       "area": "Embakasi",
+      "phone": "0788546400",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
       "services": [
         {
@@ -258,7 +263,8 @@
         "title": ""
       },
       "give": {
-        "writeup": "[CONFIRM]"
+        "writeup": "[CONFIRM]",
+        "paybill": "805100"
       },
       "dreamTeam": [],
       "image": "images/placeholders/location-embakasi.svg",
@@ -266,24 +272,24 @@
         {
           "id": "advisory",
           "name": "Advisory",
-          "text": "Sample: the advisory team walks alongside our pastors at EmbakasiLIFE, like elders, giving counsel, prayer and care.",
+          "text": "The advisory team walks alongside our pastors at EmbakasiLIFE, like elders, giving counsel, prayer and care.",
           "photo": "church-family",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Chair of the advisory"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · prayer & care"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · finance"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · families"
             }
           ]
@@ -291,32 +297,32 @@
         {
           "id": "pastorate",
           "name": "Pastorate",
-          "text": "Sample: the pastors who serve EmbakasiLIFE day to day, each caring for a part of our church family.",
+          "text": "The pastors who serve EmbakasiLIFE day to day, each caring for a part of our church family.",
           "photo": "small-group",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Executive Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Youth Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Children's Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Worship Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Discipleship & small groups"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Outreach & missions"
             }
           ]
@@ -328,6 +334,7 @@
       "slug": "narok",
       "name": "NarokLIFE",
       "area": "Narok",
+      "phone": "072224101",
       "welcome": "[CONFIRM: short welcome from the location pastors]",
       "services": [
         {
@@ -351,7 +358,8 @@
         "title": ""
       },
       "give": {
-        "writeup": "[CONFIRM]"
+        "writeup": "[CONFIRM]",
+        "paybill": "4103623"
       },
       "dreamTeam": [],
       "image": "images/placeholders/location-narok.svg",
@@ -359,24 +367,24 @@
         {
           "id": "advisory",
           "name": "Advisory",
-          "text": "Sample: the advisory team walks alongside our pastors at NarokLIFE, like elders, giving counsel, prayer and care.",
+          "text": "The advisory team walks alongside our pastors at NarokLIFE, like elders, giving counsel, prayer and care.",
           "photo": "church-family",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Chair of the advisory"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · prayer & care"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · finance"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Advisor · families"
             }
           ]
@@ -384,32 +392,32 @@
         {
           "id": "pastorate",
           "name": "Pastorate",
-          "text": "Sample: the pastors who serve NarokLIFE day to day, each caring for a part of our church family.",
+          "text": "The pastors who serve NarokLIFE day to day, each caring for a part of our church family.",
           "photo": "small-group",
           "sample": true,
           "members": [
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Executive Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Youth Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Children's Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Worship Pastor"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Discipleship & small groups"
             },
             {
-              "name": "Sample name",
+              "name": "",
               "role": "Outreach & missions"
             }
           ]
@@ -483,11 +491,27 @@
     "giveTitle": "Give to {branch}",
     "giveFallback": "[Draft] Every gift helps {branch} welcome new people, care for families and share the good news.",
     "giveSoon": {
-      "title": "Online giving is coming soon",
-      "text": "You can give at any Sunday service."
+      "title": "How to give by M-Pesa",
+      "text": "You can also give at any Sunday service."
     },
     "mapTitle": "Find us",
     "teamsTitle": "Our teams",
-    "teamsText": "The people who serve {branch} together. Tap a team to see who's who."
+    "teamsText": "The people who serve {branch} together. Tap a team to see who's who.",
+    "phoneLabel": "Talk to us"
+  },
+  "contacts": {
+    "eyebrow": "Our locations",
+    "title": "Talk to us",
+    "text": "Call any of our locations. We would love to hear from you.",
+    "family": [
+      {
+        "name": "Kisima Christian School",
+        "phone": "0729504763"
+      },
+      {
+        "name": "Children Youth Development Centre",
+        "phone": "0725821791"
+      }
+    ]
   }
 }

@@ -13,6 +13,7 @@ import { tabs } from '../../partials/ui.mjs';
 import { historyTimeline } from '../../partials/history-timeline.mjs';
 import { readOut } from '../../partials/word-reveal.mjs';
 import { resourceCard } from '../../partials/cards.mjs';
+import { sampleLabels } from '../../lib/samples.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 
@@ -34,20 +35,32 @@ export function render(ctx) {
     ${isKnown(history.intro) ? html`<p class="about-lead">${history.intro}</p>` : ''}
     ${history.note ? html`<p class="tl-note">${history.note}</p>` : ''}
     ${history.milestones.length ? historyTimeline(ctx, history) : pending(history.pending)}
-    ${history.milestones.some((/** @type {any} */ m) => m.sample)
+    ${sampleLabels() && history.milestones.some((/** @type {any} */ m) => m.sample)
       ? html`<p class="people-note">${icon('info')} These are sample moments showing how our story will be told. The real history (years, photos and stories) will replace them.</p>`
       : ''}
   </div>`;
 
-  const visionPanel = html`<div class="vm-grid">
-    <article class="vm-card vm-card--vision">
-      <p class="eyebrow eyebrow--on-dark">Our vision</p>
-      ${isKnown(vision.vision) ? readOut('p', vision.vision, { className: 'vm-card__statement' }) : html`<p class="vm-card__statement vm-card__statement--pending">${vision.pending}</p>`}
-    </article>
-    <article class="vm-card vm-card--mission">
-      <p class="eyebrow">Our mission</p>
-      ${isKnown(vision.mission) ? html`<p class="vm-card__statement">${vision.mission}</p>` : html`<p class="vm-card__statement vm-card__statement--pending">${vision.pending}</p>`}
-    </article>
+  // Who we are (from the Ministry Philosophy): the statement, the rallying call, the
+  // three values and Vision 2030.
+  const visionPanel = html`<div class="stack">
+    <div class="vm-grid">
+      <article class="vm-card vm-card--vision">
+        <p class="eyebrow eyebrow--on-dark">${vision.whoLabel}</p>
+        ${readOut('p', vision.who, { className: 'vm-card__statement' })}
+      </article>
+      <article class="vm-card vm-card--mission">
+        <p class="eyebrow">${vision.callLabel}</p>
+        <p class="vm-card__statement">${vision.call}</p>
+      </article>
+    </div>
+    <h3 class="values__title">${vision.valuesTitle}</h3>
+    <ul class="values" role="list">
+      ${vision.values.map((/** @type {{ title: string, text: string }} */ v) => html`<li class="value">
+        <span class="value__name">${v.title}</span>
+        <span class="value__text">${v.text}</span>
+      </li>`)}
+    </ul>
+    <p class="vm-goal"><span class="eyebrow">${vision.goalLabel}</span> <strong>${vision.goal}</strong></p>
   </div>`;
 
   const faithPanel = html`<div class="faith">

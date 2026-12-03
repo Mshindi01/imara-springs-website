@@ -10,6 +10,7 @@ import { videoThumb } from './media.mjs';
 import { articleHref } from '../lib/data.mjs';
 import { youtubeId } from '../lib/youtube.mjs';
 import { arrowLink } from './button.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').Announcement} Announcement */
@@ -52,7 +53,7 @@ export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
   const date = html`<time datetime="${isoDate(a.date)}">${formatDate(a.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time>`;
   const chips = html`${a.featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
     <span class="chip">${branchName(ctx, a.branch)}</span>
-    ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
+    ${a.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
 
   return html`<article${attrs({ class: ['card', 'card--announcement', still && 'card--with-media', a.featured && 'card--featured'], 'data-branch': a.branch, 'data-dialog-trigger': '' })}>
     ${still
@@ -104,10 +105,9 @@ export function ministryCard(ctx, m, { headingTag = 'h3' } = {}) {
       ${m.note ? html`<p class="card__chips"><span class="chip chip--sample">${m.note}</span></p>` : ''}
       ${heading(headingTag, 'card__title', title)}
       <p class="card__text">${stripDraft(m.summary)}</p>
-      ${isKnown(m.forWho) || isKnown(m.meets)
+      ${isKnown(m.forWho)
         ? html`<dl class="card__facts">
             ${isKnown(m.forWho) ? html`<div><dt>${icon('users')}<span class="sr-only">For</span></dt><dd>${m.forWho}</dd></div>` : ''}
-            ${isKnown(m.meets) ? html`<div><dt>${icon('clock')}<span class="sr-only">Meets</span></dt><dd>${m.meets}</dd></div>` : ''}
           </dl>`
         : ''}
     </div>
@@ -238,7 +238,7 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
   const chips = html`${featured ? html`<span class="chip chip--accent">Featured</span>` : ''}
     <span class="chip">${branchName(ctx, e.branch)}</span>
     ${e.ministry ? html`<span class="chip">${titleCase(e.ministry)}</span>` : ''}
-    ${e.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
+    ${e.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}`;
 
   return html`<article${attrs({
     class: ['card', 'card--event', still && 'card--event-media', featured && 'card--featured'],
@@ -275,7 +275,7 @@ export function eventCard(ctx, e, { headingTag = 'h3', featured = false, filter 
           <p class="ann-modal__meta">${icon('calendar')}<time datetime="${isoDate(e.start)}">${formatDate(e.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time><span aria-hidden="true">·</span>${icon('clock')}${time}</p>
           <p class="ann-modal__meta">${icon('map-pin')}${place}</p>
           <p class="ann-modal__lead">${e.summary}</p>
-          ${e.sample ? html`<p class="muted">This is a sample event. Real events will come from ChurchTrac or the website editor.</p>` : ''}
+          ${e.sample && sampleLabels() ? html`<p class="muted">This is a sample event. Real events will come from ChurchTrac or the website editor.</p>` : ''}
         </div>
       </div>
     </dialog>
@@ -307,7 +307,7 @@ export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', sho
   const bio = isKnown(p.bio) ? stripDraft(p.bio ?? '') : '';
   const paragraphs = bio.split(/\n\s*\n/).filter(Boolean);
   const spouse = isKnown(p.spouse) ? p.spouse : '';
-  const chips = html`${p.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}${isKnown(p.title) ? html`<span class="chip chip--role">${p.title}</span>` : ''}${
+  const chips = html`${p.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}${isKnown(p.title) ? html`<span class="chip chip--role">${p.title}</span>` : ''}${
     branch ? html`<span class="chip chip--place">${icon('map-pin')}${branch.name}</span>` : ''
   }`;
   const signature = [p.title, branch?.name].filter((x) => isKnown(x)).join(' · ');
@@ -331,7 +331,7 @@ export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', sho
           <div class="profile">
             <button type="button" class="modal__close profile__close" data-dialog-close autofocus>${icon('x')}<span class="sr-only">Close</span></button>
             <div class="profile__text">
-              ${p.sample ? html`<p class="leader-card__chips"><span class="chip chip--sample">Sample</span></p>` : ''}
+              ${p.sample && sampleLabels() ? html`<p class="leader-card__chips"><span class="chip chip--sample">Sample</span></p>` : ''}
               <h2 class="profile__name" id="${id}-title">${p.name}${signature ? html`<span class="profile__dash" aria-hidden="true"> – </span><span class="profile__role">${signature}</span>` : ''}</h2>
               <span class="profile__rule" aria-hidden="true"></span>
               ${word ? html`<p class="profile__word">${word}</p>` : ''}
@@ -346,7 +346,7 @@ export function leaderCard(ctx, p, { headingTag = 'h3', idPrefix = 'leader', sho
 }
 
 /**
- * Ministry tile: name, location tag, who it's for and when it meets.
+ * Ministry tile: name, location tag and who it's for.
  * The location tag is what puts one ministry on /ministries/ AND on its branch page.
  * @param {BuildContext} ctx
  * @param {any} m  ministries.json entry
@@ -358,14 +358,13 @@ export function ministryTile(ctx, m, { headingTag = 'h3', filter = false, link =
   const name = link ? html`<a class="ministry-tile__link" href="${url(`/ministries/#${m.slug}`)}">${m.name}</a>` : m.name;
   return html`<li${attrs({ class: 'ministry-tile', id: link ? null : m.slug, 'data-filter-item': filter ? '' : null, 'data-branch': filter ? branch : null })}>
     <p class="ministry-tile__chips">
-      ${m.sample ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
+      ${m.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
       <span class="chip chip--place${branch === 'all' ? ' chip--place-all' : ''}">${icon('map-pin')}${branchName(ctx, branch)}</span>
     </p>
     ${heading(headingTag, 'ministry-tile__name', name)}
     ${isKnown(m.summary) && m.summary !== 'Details coming soon.' ? html`<p class="ministry-tile__summary">${stripDraft(m.summary)}</p>` : ''}
     <dl class="ministry-tile__facts">
       <div><dt>${icon('users')}<span class="sr-only">Who it's for</span></dt><dd>${isKnown(m.forWho) ? m.forWho : 'Who it’s for: coming soon'}</dd></div>
-      <div><dt>${icon('clock')}<span class="sr-only">When it meets</span></dt><dd>${isKnown(m.meets) ? m.meets : 'Meeting times coming soon'}</dd></div>
     </dl>
   </li>`;
 }
@@ -388,7 +387,7 @@ export function postCard(ctx, p, { headingTag = 'h3', filter = false } = {}) {
         : ''}
       <div class="post-card__body">
         <p class="post-card__chips">
-          ${p.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+          ${p.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}
           ${ministry ? html`<span class="chip chip--role">${ministry.name}</span>` : ''}
           <span class="chip chip--place">${icon('map-pin')}${branchName(ctx, p.branch ?? 'all')}</span>
         </p>

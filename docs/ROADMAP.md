@@ -68,6 +68,8 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 
 **Latest social posts ("feed"): dropped (2026-12-02).** The Meta Graph API work (business accounts, app review, tokens to renew) is too much for what it adds. The site links to each location's accounts instead (Stories & Socials, and "Follow {branch}" on branch pages).
 
+**Pillars (CMS, from the going-live phase):** each pillar's subtitle, commitment, summary, paragraphs, steps, verse, and an **action buttons list** (label + link + optional note; add, remove, edit, reorder). **Contacts & giving:** phone and M-Pesa paybill per location, account wording and bank details, all editable.
+
 **Live services, planned for C2** (requested in round 2; Part A shows the layout with a sample on ImaraLIFE):
 - Each branch's Studio page has a **"We're live" field**: paste the YouTube live link, press **Go live**. The title fills in automatically from YouTube (oEmbed, no API key) and can be edited.
 - While set: the full-width live player on the branch page, a "Join live" button in its hero, and a "Join us live" card on `/sermons/`. **End live** clears it; it also clears itself after a set time (e.g. 4 hours) so a finished stream never stays up as "live".

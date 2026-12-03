@@ -22,6 +22,7 @@ import { videoFacade } from '../partials/video-facade.mjs';
 import { lightbox } from '../partials/dialog.mjs';
 import { breadcrumbs } from '../partials/ui.mjs';
 import { readOut } from '../partials/word-reveal.mjs';
+import { sampleLabels } from '../lib/samples.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').GeneratedPage} GeneratedPage */
@@ -72,7 +73,7 @@ export function renderArticle(ctx, a, opts = {}) {
       <div class="container article-hero__inner">
         ${breadcrumbs([{ label: 'Home', href: '/' }, { label: back.label, href: back.href }, { label: a.title }])}
         <p class="article-hero__chips">
-          ${a.sample ? html`<span class="chip chip--sample">Sample</span>` : ''}
+          ${a.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : ''}
           <span class="chip chip--on-dark">${kindLabel}</span>
           ${a.ministry ? html`<span class="chip chip--on-dark">${ministryName(ctx, a.ministry)}</span>` : ''}
           <span class="chip chip--on-dark">${icon('map-pin')}${branchName(ctx, a.branch)}</span>

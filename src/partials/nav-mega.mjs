@@ -4,6 +4,7 @@ import { url } from '../lib/url.mjs';
 import { stripDraft, isKnown } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { arrowLink } from './button.mjs';
+import { pillarWords } from './pillar-circle.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').NavItem} NavItem */
@@ -62,32 +63,26 @@ function familyLink(f) {
   return html`<a class="mega-family mega-family--${f.style}" href="${f.url}" target="_blank" rel="noopener">${body}<span class="sr-only"> (opens in a new tab)</span></a>`;
 }
 
-/** @param {BuildContext} ctx @param {boolean} compact */
+/**
+ * The pillars menu in the pamphlet style: "Our Ministry Pillars", then each pillar as a
+ * strong blue uppercase word with its grey subtitle (no dots, no colours).
+ * @param {BuildContext} ctx @param {boolean} compact
+ */
 function pillarsMenu(ctx, compact) {
-  const { pillars, intro } = ctx.data.pillars;
+  const { page, intro } = ctx.data.pillars;
   if (compact) {
-    return html`<ul class="mm-links" role="list">
-      <li><a href="${url('/pillars/')}">Our Pillars</a></li>
-      ${pillars.map((p) => html`<li><a href="${url(`/pillars/#${p.slug}`)}"><span class="dot" style="--dot: var(--${p.color})"></span>${p.name}</a></li>`)}
-    </ul>`;
+    return html`<div class="mm-pillars">
+      <p class="mm-pillars__title"><a href="${url('/pillars/')}">${page.menuTitle}</a></p>
+      ${pillarWords(ctx, { className: 'pillar-words--compact' })}
+    </div>`;
   }
   return html`<div class="mega__grid mega__grid--pillars">
     <div class="mega__intro">
       <p class="eyebrow">Our Pillars</p>
-      <p class="mega__title">${intro.title}</p>
-      ${arrowLink({ label: 'Explore the pillars', href: '/pillars/' })}
+      <p class="mega__title">${page.menuTitle}</p>
+      ${arrowLink({ label: page.menuLink, href: '/pillars/' })}
     </div>
-    <ul class="mega__pillars" role="list">
-      ${pillars.map(
-        (p) => html`<li>
-          <a class="mega-pillar" href="${url(`/pillars/#${p.slug}`)}" style="--dot: var(--${p.color})">
-            <span class="dot" aria-hidden="true"></span>
-            <span class="mega-pillar__name">${p.name}</span>
-            <span class="mega-pillar__tagline">${stripDraft(p.tagline)}</span>
-          </a>
-        </li>`
-      )}
-    </ul>
+    ${pillarWords(ctx, { className: 'pillar-words--menu' })}
   </div>`;
 }
 

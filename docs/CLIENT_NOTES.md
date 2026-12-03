@@ -4,6 +4,12 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 12: getting ready to go live
+- **Giving and contacts:** every location now shows its phone number and M-Pesa paybill, straight from your pamphlet. On the Give page you first choose your location, then its paybill and a step-by-step M-Pesa guide appear (with a copy button), and the cheque and bank details sit below.
+- **Five pillars:** Connect, Follow, Belong, Grow and Go now look like your pamphlet: strong blue words with the line underneath. The circle shows just the points; beside it is everything that pillar means to us, with buttons for the next step (for example "Recharge" or "Join a care group"). The buttons are in place and will be linked to ChurchTrac shortly.
+- **Your words:** About (Who we are, our values, Vision 2030, our history), the I'm New welcome, the care communities and why we give now use the wording from your documents.
+- **No more "Sample" labels:** the layout examples are still there until we receive the real names, photos, events and stories, but they no longer say "Sample".
+
 ## Update 11: our story and our people
 
 - **Our history is now a timeline shaped like a "Y".** Lifespring Chapel (the older church) and Nairobi Chapel Imara each have their own line; the two lines curve together at the merger and carry on as Imara Springs Life Chapel. Slide along it: the moment in the middle is clear, the others fade. Tap one to read its story. The moments you see now are **samples**: please send the real milestones (year, a photo and a few lines each).

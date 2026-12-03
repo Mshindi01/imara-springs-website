@@ -379,3 +379,10 @@
     line-height: 1;
   }
 }
+
+@layer pages {
+  .pillar-words--home {
+    gap: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
+}

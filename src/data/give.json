@@ -5,36 +5,14 @@
     "lead": "[Draft] Every gift helps our church family welcome people, care for one another and share the good news."
   },
   "why": {
-    "body": "[CONFIRM: the pastors' write-up on why we give]",
+    "body": "Giving is a core part of our worship that honours God and establishes the church. We give not out of guilt, pity or religion, but with gratitude and purpose. We give from our sacrifice, not from our leftovers. We give because we are blessed, and we give generously, faithfully and joyfully. Everyone and every gift counts.",
     "verse": {
-      "reference": "2 Corinthians 9:7",
-      "text": "[CONFIRM: in the church's preferred translation]"
+      "reference": "2 Corinthians 8:9",
+      "text": "[CONFIRM: in the church’s preferred translation]"
     },
     "title": "Why we give",
     "pending": "A word from our pastors on giving is coming soon."
   },
-  "destinations": [
-    {
-      "id": "branches",
-      "title": "Branches",
-      "body": "[CONFIRM]"
-    },
-    {
-      "id": "kisima",
-      "title": "Kisima",
-      "body": "[CONFIRM]"
-    },
-    {
-      "id": "compassion",
-      "title": "Compassion",
-      "body": "[CONFIRM]"
-    },
-    {
-      "id": "missions",
-      "title": "Missions & growth",
-      "body": "[CONFIRM]"
-    }
-  ],
   "financePolicyResource": "finance-policy",
   "faq": [
     {
@@ -55,12 +33,30 @@
     "title": "Give",
     "description": "Why we give at Imara Springs Life Chapel, where your giving goes, and how to give at your branch. Generosity changes everything."
   },
-  "destinationsTitle": "Where your giving goes",
   "ways": {
-    "eyebrow": "Ways to give",
-    "title": "Choose your location",
-    "text": "Each branch shares its own giving details. Online giving is coming soon. You can give at any Sunday service."
+    "eyebrow": "Partner · Donate · Give",
+    "title": "Ways to give",
+    "text": "Choose your location to see its M-Pesa paybill and how to give. You can also give at any Sunday service.",
+    "chooseLabel": "Give to"
   },
   "faqTitle": "Questions about giving",
-  "faqPending": "We’ll add the answer to this soon. Ask any of our pastors in the meantime."
+  "faqPending": "We’ll add the answer to this soon. Ask any of our pastors in the meantime.",
+  "mpesa": {
+    "title": "M-Pesa Paybill",
+    "account": "Purpose / Tithe / Offering / Support / BYC",
+    "accountHelp": "For the account, enter what your gift is for: tithe, offering, support or BYC.",
+    "steps": [
+      "Open M-Pesa and choose Lipa na M-Pesa.",
+      "Choose Pay Bill.",
+      "Enter the business number: {paybill}.",
+      "For the account, enter what your gift is for: tithe, offering, support or BYC.",
+      "Enter the amount and your M-Pesa PIN, then confirm."
+    ]
+  },
+  "cheque": {
+    "title": "By cheque or bank transfer",
+    "payee": "Imarasprings LIFE Chapel",
+    "bank": "Bank of Africa",
+    "account": "08414650164"
+  }
 }

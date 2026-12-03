@@ -13,7 +13,7 @@ import { icon } from './icon.mjs';
  */
 export function chips({ label, key, target, items, initial, mode = 'filter' }) {
   const first = initial ?? items[0]?.value;
-  return html`<div class="chips" role="group" aria-label="${label}" data-chips data-key="${key}" data-target="${target}" data-mode="${mode}" hidden>
+  return html`<div class="chips" role="group" aria-label="${label}" data-chips data-key="${key}" data-target="${target}" data-mode="${mode}"${initial ? html` data-initial="${initial}"` : ''} hidden>
     ${items.map(
       (c) => html`<button type="button" class="chip-button" data-value="${c.value}" aria-pressed="${c.value === first ? 'true' : 'false'}">${c.label}</button>`
     )}

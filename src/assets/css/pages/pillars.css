@@ -1,7 +1,7 @@
-/* Our Pillars (/pillars/): the circle is the page's vibe. */
+/* Our Pillars (/pillars/): "the circle of pillars". */
 
 @layer pages {
-  /* ── Top: page-size circle (left) + title (right) ───────── */
+  /* ── Title above, then the circle (left) + the active pillar's panel (right) ── */
   .pillars-top {
     position: relative;
     isolation: isolate;
@@ -11,39 +11,48 @@
       var(--white);
   }
 
-  .pillars-top__grid {
-    display: grid;
-    gap: var(--space-6);
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .pillars-top__grid {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: var(--space-8);
-    }
-
-    /* The circle sits on the left; the text stays first in the reading order. */
-    .pillars-top__circle {
-      order: -1;
-    }
+  .pillars-top__head {
+    max-width: 46rem;
+    margin-inline: auto;
+    margin-block-end: clamp(var(--space-6), 5vw, var(--space-8));
+    text-align: center;
+    justify-items: center;
   }
 
   .pillars-top__title {
-    max-width: 12ch;
     font-size: var(--fs-hero);
   }
 
   .pillars-top__lead {
-    max-width: 30rem;
     color: var(--muted);
     font-size: 1.1875rem;
   }
 
+  .pillars-top__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (min-width: 1000px) {
+    .pillars-top__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: var(--space-8);
+    }
+
+    /* The circle stays beside the panel while you read */
+    .pillars-top__circle {
+      position: sticky;
+      inset-block-start: calc(72px + var(--space-5));
+    }
+  }
+
   .pillars-top__note {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: var(--space-2);
+    margin-block-start: var(--space-3);
     color: var(--muted);
     font-size: var(--fs-small);
     font-style: italic;
@@ -62,6 +71,10 @@
   html:not(.js) .pillars-top__note,
   html.reduced-motion .pillars-top__note {
     display: none;
+  }
+
+  .pillars-top__cta {
+    margin-block-start: clamp(var(--space-7), 6vw, var(--space-9, 6rem));
   }
 
   /* ── Decorative drifting circles (motion/drift.js) ───────── */
@@ -91,7 +104,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: var(--dot);
+    background: var(--sky);
     transform: translate(-50%, -50%);
   }
 
@@ -105,6 +118,7 @@
     inset-inline-start: 70%;
     width: 9px;
     height: 9px;
+    background: var(--blue);
   }
 
   .drift-circle--tl {
@@ -141,163 +155,155 @@
     }
   }
 
-  /* ── Detail area ─────────────────────────────────────────── */
-  .pillars-details-wrap {
-    position: relative;
-    isolation: isolate;
-    overflow-x: clip;
-  }
 
-  .pillar-details {
-    padding-block-start: clamp(var(--space-6), 5vw, var(--space-7));
-  }
-
+  /* ── The panel: one article per pillar ───────────────────── */
   .pillar-details__stack {
     display: grid;
     gap: var(--space-8);
   }
 
-  /* With JS: one cell for all four, so the area keeps the tallest height (no jumps). */
-  html.js:not(.motion-failed) .pillar-details__stack > .pillar-detail {
-    grid-area: 1 / 1;
-  }
-
-  html.js:not(.motion-failed) .pillar-detail:not(.is-active, .is-leaving) {
-    visibility: hidden;
-  }
-
-  html.js:not(.motion-failed) .pillar-detail.is-leaving {
-    pointer-events: none;
+  /* With JS: only the active pillar shows (the panel takes its height; the sticky circle
+     stays put beside it), so short pillars leave no empty space. */
+  html.js:not(.motion-failed) .pillar-detail:not(.is-active) {
+    display: none;
   }
 
   .pillar-detail {
     display: grid;
-    gap: var(--space-7);
     align-content: start;
+    gap: var(--space-4);
     scroll-margin-block-start: 96px;
   }
 
-  .pillar-detail__grid {
-    display: grid;
-    gap: var(--space-6);
-    align-items: center;
-  }
-
-  @media (min-width: 900px) {
-    .pillar-detail__grid {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: var(--space-8);
-    }
-  }
-
-  .pillar-detail__text {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-4);
-  }
-
-  .pillar-detail__icon {
-    display: inline-grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--dot) 22%, var(--white));
-    color: var(--deep);
-  }
-
-  .pillar-detail__title {
+  .pillar-detail__head {
     display: grid;
     gap: var(--space-1);
-    font-size: var(--fs-h2);
   }
 
-  .pillar-detail__tagline {
+  /* The pamphlet wordmark */
+  .pillar-detail__name {
     color: var(--blue);
-    font-size: clamp(1.875rem, 3.4vw, 2.75rem);
-    line-height: 1.15;
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+
+  .pillar-detail__subtitle {
+    color: var(--muted);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .pillar-detail__commitment {
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--mist);
+    color: var(--ink);
+  }
+
+  .pillar-detail__commitment .script {
+    display: block;
+    color: var(--blue);
+    font-size: 1.75rem;
+    line-height: 1.1;
   }
 
   .pillar-detail__lead {
-    max-width: 34rem;
-    color: var(--ink);
+    color: var(--deep);
     font-size: 1.1875rem;
+    font-weight: 500;
   }
 
-  /* Scripture */
+  /* Steps (Follow's four steps, Belong's communities, Grow's programmes) */
+  .pillar-steps {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .pillar-steps--many {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pillar-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+
+  .pillar-step__n {
+    grid-row: span 2;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--blue) 12%, var(--white));
+    color: var(--blue);
+    font-size: .8125rem;
+    font-weight: 800;
+  }
+
+  .pillar-step__title {
+    color: var(--deep);
+    font-weight: 800;
+  }
+
+  .pillar-step__text {
+    color: var(--muted);
+    font-size: var(--fs-small);
+  }
+
   .pillar-detail__verse {
-    max-width: 34rem;
-    margin: var(--space-2) 0 0;
+    margin: 0;
     padding-inline-start: var(--space-5);
-    border-inline-start: 3px solid var(--dot);
+    border-inline-start: 3px solid var(--sky);
   }
 
   .pillar-detail__verse blockquote {
     margin: 0;
     color: var(--deep);
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.45;
+    font-size: 1.0625rem;
+    font-style: italic;
   }
 
   .pillar-detail__verse figcaption {
     margin-block-start: var(--space-2);
-    color: var(--muted);
+    color: var(--blue);
     font-size: var(--fs-small);
     font-weight: 700;
   }
 
-  .pillar-detail__verse--pending {
+  .pillar-detail__verse--ref {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    color: var(--muted);
-    font-size: var(--fs-small);
-    font-style: italic;
+    color: var(--blue);
+    font-weight: 700;
   }
 
-  /* Round photo gallery: 4 circles in a loose cluster */
-  .pillar-gallery {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* Action buttons (ChurchTrac / YouVersion; editable in the CMS) */
+  .pillar-actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-3);
-    width: min(100%, 460px);
-    justify-self: center;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .pillar-gallery__item--1 { grid-column: 1 / span 3; grid-row: 1; }
-  .pillar-gallery__item--2 { grid-column: 4 / span 3; grid-row: 1; margin-block-start: 30%; }
-  .pillar-gallery__item--3 { grid-column: 2 / span 2; grid-row: 2; margin-block-start: -12%; }
-  .pillar-gallery__item--4 { grid-column: 4 / span 2; grid-row: 2; margin-block-start: 8%; }
-
-  .pillar-gallery__link {
-    display: block;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 6px var(--white),
-      0 0 0 7.5px color-mix(in srgb, var(--dot) 55%, var(--white)),
-      0 24px 40px -28px color-mix(in srgb, var(--deep) 60%, transparent);
-    transition: transform 400ms var(--ease-out);
-  }
-
-  .pillar-gallery__link:hover {
-    transform: scale(1.04);
-  }
-
-  .pillar-gallery__link:focus-visible {
-    outline-offset: 10px;
-  }
-
-  .pillar-gallery__link img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Ways to take this step */
+  /* Ways to take a next step (compact, under the actions) */
   .pillar-ways {
     display: grid;
     gap: var(--space-5);
@@ -312,7 +318,7 @@
     gap: var(--space-4);
   }
 
-  @media (min-width: 760px) {
+  @media (min-width: 640px) {
     .pillar-ways__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -321,11 +327,10 @@
   .way-step {
     position: relative;
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-1);
     align-content: start;
-    padding: var(--space-5);
-    padding-inline-end: var(--space-7);
+    padding: var(--space-4);
+    padding-inline-end: var(--space-6);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--white);
@@ -346,28 +351,10 @@
     outline-offset: var(--focus-offset);
   }
 
-  /* Dashed-circle bullet in the pillar colour */
-  .way-step__bullet {
-    grid-row: span 2;
-    position: relative;
-    width: 32px;
-    height: 32px;
-    border: 2px dashed var(--dot);
-    border-radius: 50%;
-  }
-
-  .way-step__bullet::after {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    background: var(--dot);
-  }
-
   .way-step__title {
     align-self: center;
-    font-size: 1.1875rem;
-    line-height: 1.25;
+    font-size: 1rem;
+    line-height: 1.3;
   }
 
   .way-step__text {
@@ -377,8 +364,8 @@
 
   .way-step__arrow {
     position: absolute;
-    inset-block-start: var(--space-5);
-    inset-inline-end: var(--space-5);
+    inset-block-start: var(--space-4);
+    inset-inline-end: var(--space-4);
     color: var(--blue);
     transition: transform 250ms var(--ease-out);
   }
@@ -399,7 +386,7 @@
     padding: var(--space-6) clamp(var(--space-6), 5vw, var(--space-8));
     border-radius: clamp(var(--radius-lg), 8vw, 999px);
     background:
-      radial-gradient(30rem 14rem at 100% 0%, color-mix(in srgb, var(--dot) 30%, transparent), transparent 70%),
+      radial-gradient(30rem 14rem at 100% 0%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 70%),
       linear-gradient(150deg, var(--blue-700), var(--deep) 70%);
     color: var(--on-deep);
   }
@@ -424,5 +411,27 @@
       text-align: center;
       justify-content: center;
     }
+  }
+}
+
+@layer pages {
+  /* Unnumbered lists (communities, programmes): a small blue bullet instead of a number */
+  .pillar-steps:not(.pillar-steps--numbered) .pillar-step__n {
+    width: .6rem;
+    height: .6rem;
+    margin-block-start: .5rem;
+    background: var(--blue);
+  }
+}
+
+@layer pages {
+  /* An action without its link yet: looks like the button, does nothing */
+  .btn--blank {
+    cursor: default;
+    box-shadow: none;
+  }
+
+  .btn--blank:hover {
+    transform: none;
   }
 }

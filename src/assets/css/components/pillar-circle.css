@@ -1,6 +1,8 @@
 /*
  * The pillars circle (DESIGN_SYSTEM §3, motion §5.5). Reference: docs/reference/mariners-pillar-circle.png
- * A photo ring, a white centre, a dashed orbit turning once every 120s, four dots at N/E/S/W.
+ * A photo ring, a white centre, a dashed orbit turning once every 120s, one small blue
+ * node per pillar spread evenly around it (positions --x/--y from pillar-circle.mjs).
+ * Points only: no words on the circle (the centre shows the active pillar).
  */
 
 @layer components {
@@ -115,39 +117,25 @@
     text-align: center;
   }
 
-  .pc__icon {
-    display: inline-grid;
-    place-items: center;
-    width: clamp(36px, 15cqi, 52px);
-    aspect-ratio: 1;
-    margin-block-end: .2rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--dot) 20%, var(--white));
-    color: var(--deep);
-  }
-
-  .pc__icon .icon {
-    width: 50%;
-    height: 50%;
-  }
-
+  /* The pamphlet wordmark: the pillar's name, strong blue uppercase, + grey subtitle */
   .pc__name {
-    color: var(--deep);
+    color: var(--blue);
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 13cqi, 2.6rem);
+    font-size: clamp(1.5rem, 12cqi, 2.6rem);
     font-weight: 800;
     line-height: 1;
-    letter-spacing: -.01em;
+    letter-spacing: .02em;
+    text-transform: uppercase;
   }
 
-  .pc__tagline {
-    display: block;
-    color: var(--blue);
-    font-size: max(1.625rem, 9cqi);
-    line-height: 1.15;
+  .pc__subtitle {
+    color: var(--muted);
+    font-size: clamp(.8rem, 4.6cqi, 1rem);
+    font-weight: 500;
+    line-height: 1.3;
   }
 
-  /* Dots: N / E / S / W on the orbit */
+  /* Nodes: evenly around the orbit (--x / --y set per node) */
   .pc__dots {
     position: absolute;
     inset: 8%;
@@ -164,20 +152,20 @@
     transform: translate(-50%, -50%);
   }
 
-  .pc__dot--n { inset-block-start: 0; inset-inline-start: 50%; }
-  .pc__dot--e { inset-block-start: 50%; inset-inline-start: 100%; }
-  .pc__dot--s { inset-block-start: 100%; inset-inline-start: 50%; }
-  .pc__dot--w { inset-block-start: 50%; inset-inline-start: 0; }
+  .pc__dot {
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+  }
 
-  /* The visible dot: 16px, growing to 26px when active (spring) */
+  /* The visible node: small, all one blue, growing when active (spring) */
   .pc__dot::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: var(--dot);
+    background: var(--blue);
     box-shadow: 0 0 0 3px var(--white);
-    transform: scale(.615);
+    transform: scale(.5);
     transition: transform 500ms var(--ease-spring);
   }
 
@@ -194,7 +182,7 @@
   }
 
   button.pc__dot:hover::before {
-    transform: scale(.85);
+    transform: scale(.75);
   }
 
   button.pc__dot.is-active:hover::before {
@@ -221,7 +209,7 @@
 
   .pc__progress circle {
     fill: none;
-    stroke: var(--dot);
+    stroke: var(--blue);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-dasharray: 1;
@@ -232,34 +220,7 @@
     opacity: 1;
   }
 
-  /* Labels: on hover / focus, pointing outward */
-  .pc__dot-label {
-    position: absolute;
-    padding: .2rem .65rem;
-    border-radius: var(--radius-pill);
-    background: var(--deep);
-    color: var(--white);
-    font-size: .75rem;
-    font-weight: 700;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 250ms var(--ease-soft), transform 250ms var(--ease-out);
-  }
-
-  .pc__dot--n .pc__dot-label { inset-block-end: calc(100% + 12px); inset-inline-start: 50%; transform: translate(-50%, 4px); }
-  .pc__dot--s .pc__dot-label { inset-block-start: calc(100% + 12px); inset-inline-start: 50%; transform: translate(-50%, -4px); }
-  .pc__dot--e .pc__dot-label { inset-inline-start: calc(100% + 12px); inset-block-start: 50%; transform: translate(-4px, -50%); }
-  .pc__dot--w .pc__dot-label { inset-inline-end: calc(100% + 12px); inset-block-start: 50%; transform: translate(4px, -50%); }
-
-  button.pc__dot:is(:hover, :focus-visible) .pc__dot-label {
-    opacity: 1;
-  }
-
-  .pc__dot--n:is(:hover, :focus-visible) .pc__dot-label,
-  .pc__dot--s:is(:hover, :focus-visible) .pc__dot-label { transform: translate(-50%, 0); }
-  .pc__dot--e:is(:hover, :focus-visible) .pc__dot-label,
-  .pc__dot--w:is(:hover, :focus-visible) .pc__dot-label { transform: translate(0, -50%); }
+  /* No words on the circle: just the points (the name is the button's accessible name) */
 
   /* Pause / play */
   .pc__controls {
@@ -294,7 +255,7 @@
     border-color: var(--deep);
   }
 
-  /* No-JS list of the four pillars */
+  /* No-JS list of the pillars */
   .pc__list {
     display: grid;
     gap: var(--space-2);
@@ -303,8 +264,9 @@
 
   .pc__list a {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: .6rem;
+    gap: .2rem .6rem;
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -314,9 +276,16 @@
   }
 
   .pc__list strong {
-    color: var(--deep);
+    color: var(--blue);
     font-family: var(--font-display);
     font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .pc__list span {
+    color: var(--muted);
   }
 
   html.js:not(.motion-failed) .pc__list {
@@ -359,18 +328,68 @@
   .pc-deco__dot--a {
     inset-block-start: 14.6%;
     inset-inline-start: 85.4%;
-    background: var(--teal);
+    background: var(--sky);
   }
 
   .pc-deco__dot--b {
     inset-block-start: 96%;
     inset-inline-start: 70%;
-    background: var(--accent);
+    background: var(--blue);
   }
 
   @keyframes pc-drift {
     to {
       transform: translate(3%, 4%) rotate(8deg);
     }
+  }
+}
+
+/* The pillars as the pamphlet lists them (pillar-circle.mjs pillarWords): strong blue
+   uppercase words, each with its grey subtitle; no dots, no colours. */
+@layer components {
+  .pillar-words {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar-words__item {
+    display: grid;
+    gap: .15rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pillar-words__name {
+    color: var(--blue);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color 200ms var(--ease-soft);
+  }
+
+  .pillar-words__sub {
+    color: var(--muted);
+    font-size: .9375rem;
+    line-height: 1.35;
+  }
+
+  a.pillar-words__item:hover .pillar-words__name {
+    color: var(--deep);
+  }
+
+  a.pillar-words__item:hover .pillar-words__sub {
+    color: var(--ink);
+  }
+
+  a.pillar-words__item:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 }

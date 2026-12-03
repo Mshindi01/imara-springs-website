@@ -12,6 +12,7 @@ import { icon } from '../../partials/icon.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { chips } from '../../partials/ui.mjs';
 import { eventCard } from '../../partials/cards.mjs';
+import { sampleLabels } from '../../lib/samples.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 
@@ -38,7 +39,7 @@ export function render(ctx) {
       lead: 'Church-wide gatherings, branch events and ministry get-togethers.',
       crumbs: [{ label: 'Home', href: '/' }, { label: 'Events' }],
     })}
-    ${sample
+    ${sample && sampleLabels()
       ? html`<p class="container sample-note">${icon('info')} These are sample events showing how the calendar will look. Real events will come from ChurchTrac.</p>`
       : ''}
 

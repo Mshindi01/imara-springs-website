@@ -4,6 +4,13 @@
 
 ## Done
 
+### Final phase: going live (2026-12-02)
+- **Contacts & giving (from the church's pamphlet):** phone per location (`locations.json` `phone`), M-Pesa paybill per location (`give.paybill`), cheque/bank details (`give.json` `cheque`), "Talk to us" list (`locations.json` `contacts`: the four locations, Kisima, CYDC). /give/ "Ways to give": **choose your location first** (chips), then its paybill (Copy) + M-Pesa steps; "Where your giving goes" removed. Branch give card + "How to give" modal. Shown as text only (CLAUDE.md rule 6). Only the four locations are listed (client decision, 2026-12-03).
+- **Five pillars (Connect · Follow · Belong · Grow · Go)** from the client's documents, in the pamphlet style (strong blue uppercase words + grey subtitle, no colour dots) in the nav, on Home and on /pillars/. Circle: **points only** (no words on it; names stay for screen readers), computed for any number; centre = wordmark + subtitle. /pillars/: "Our Pillars and what they mean to us" above the circle; the active pillar's expanded panel beside it with **action buttons** (`pillars.json` `actions`, editable list; **all blank for now**: no links until Dennis adds the ChurchTrac links) and "Ways to take a next step".
+- **Copy from the documents:** About "Who we are" (statement, rallying call, values, Vision 2030), history intro + the merger milestone (16 Nov 2025), I'm New Karibu welcome, care communities as the ministries, why we give + Nehemiah Project.
+- **Sample labels off** (`site.json` `showSampleLabels: false`, `lib/samples.mjs`): no "Sample" chips/notes/text anywhere; sample entries stay until replaced (check.mjs lists how many per file). Link-less social accounts hidden.
+
+
 ### Stories & Socials (2026-12-02)
 - **Story pages** in the full-page reading layout (`templates/story.mjs` → `renderArticle` from `templates/article.mjs`): media hero, blocks (paragraph · **pull quote** · image · YouTube), gallery. Published when `approved` (shared with permission) or a labelled `sample`. Built for MANY stories: the featured ones (`featured: true`, newest first, max 5) sit in a **carousel**, the rest are cards underneath (first 3, then "See more stories" opens the others; works without JS). 11 labelled samples (one full sample: /stories/sample-a-story-of-hope/).
 - **Socials per location:** `locations.json` `branches[].social` only (**no church-wide accounts**, `site.json` `social` is empty); chips (swap) switch between the branches; each branch page has a **Follow {branch}** section, rendered only when it has accounts (`partials/social-buttons.mjs`); buttons share the row (1 = full width, 2 = halves, 3 = thirds); none = a note. The "latest posts" feed is **dropped** (Meta API work too much). Real: ImaraLIFE YouTube (@ImaraLIFEchapel); SyokimauLIFE (2) and NarokLIFE (3) are labelled samples without links; EmbakasiLIFE has none.
@@ -295,6 +302,11 @@ Everything we need from the church before the site can go live. Nothing here is 
 | 54 | Each branch's **Advisory** and **Pastorate**: a team photo and the list of names with roles | `locations.json` `teams` |
 | 55 | Each location's **social accounts** (YouTube, Instagram, Facebook links) | `locations.json` `social` |
 | 56 | Real **stories / testimonies**, each with the person's permission | `stories.json` |
+| 57 | **Pillar action links** (ChurchTrac; Recharge = YouVersion plan): every button is blank (no link) until Dennis adds them | `pillars.json` `actions[].href` |
+| 58 | **Belong** verse (the document says "Heb 4:24", which doesn't exist) and the text of **Matthew 28:19–20** and **2 Corinthians 8:9** in the church's translation | `pillars.json`, `give.json` |
+| 61 | **M-Pesa account wording**: the pamphlet says "Purpose/Tithe/Offering/Support/BYC"; BYC is now the Nehemiah Project | `give.json` |
+| 62 | **Service times**: the documents differ (Family service 10am vs Family & Children 9am / Youth 10am) | `locations.json` `services` |
+| 63 | **Replace the sample entries** (people, events, announcements, history moments, teams, stories, posts): their labels are off since going live | see `npm run check` |
 | 45 | Remove ImaraLIFE's **Sample** live link before launch (set `live.url` to "") | `locations.json` `live` |
 
 ### Draft copy awaiting approval

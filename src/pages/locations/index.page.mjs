@@ -6,6 +6,8 @@
 import { html } from '../../lib/html.mjs';
 import { pageHero } from '../../partials/page-hero.mjs';
 import { locationCard, familyCard } from '../../partials/cards.mjs';
+import { contactList } from '../../partials/giving.mjs';
+import { icon } from '../../partials/icon.mjs';
 
 /** @typedef {import('../../lib/types.mjs').BuildContext} BuildContext */
 
@@ -32,6 +34,16 @@ export function render(ctx) {
             (b) => html`<li>${locationCard(ctx, b, { more: page.cardMore.replace('{branch}', b.name) })}</li>`
           )}
         </ul>
+      </div>
+    </section>
+    <section class="section locations-talk" id="talk" aria-labelledby="talk-title">
+      <div class="container split">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">${ctx.data.locations.contacts.eyebrow}</p>
+          <h2 id="talk-title">${ctx.data.locations.contacts.title}</h2>
+          <p>${ctx.data.locations.contacts.text}</p>
+        </div>
+        <div data-reveal style="--i: 1">${contactList(ctx)}</div>
       </div>
     </section>
     <section class="section section--mist locations-family" aria-labelledby="family-title">
