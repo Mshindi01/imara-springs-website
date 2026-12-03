@@ -15,8 +15,8 @@
  */
 import { html } from '../lib/html.mjs';
 import { absoluteUrl } from '../lib/url.mjs';
-import { isKnown, stripDraft } from '../lib/format.mjs';
-import { sortedAnnouncements, branchLeaders, liveOf } from '../lib/data.mjs';
+import { isKnown, stripDraft, phone } from '../lib/format.mjs';
+import { sortedAnnouncements, branchLeaders, liveOf, hasSermons } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { button, arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
@@ -72,6 +72,8 @@ function pageMeta(ctx, b) {
           name: `${b.name} · ${site.name}`,
           url: absoluteUrl(`/locations/${b.slug}/`),
           description: `${b.name}, one of the homes of ${site.name}.`,
+          ...(b.phone && phone(b.phone).tel ? { telephone: phone(b.phone).tel?.replace('tel:', '') } : {}),
+          parentOrganization: { '@id': `${absoluteUrl('/')}#church` },
           ...(venueKnown || addressKnown
             ? {
                 location: {
@@ -88,11 +90,32 @@ function pageMeta(ctx, b) {
   };
 }
 
+/**
+ * What this branch has. Every section below renders ONLY when it has content, so a new
+ * branch starts as a short page (hero + whatever is known) and grows as the admin adds
+ * sermons, announcements, teams, ministries… (Part C: the same rule, driven by the CMS).
+ * @param {BuildContext} ctx @param {Branch} b
+ */
+function branchHas(ctx, b) {
+  const { leads } = branchLeaders(ctx.data.people, b.slug);
+  return {
+    map: [b.venue.address, b.venue.mapQuery, b.venue.directionsUrl].some(isKnown),
+    pastors: leads.length > 0 || (b.teams ?? []).length > 0,
+    sermons: hasSermons(b),
+    ministries:
+      ctx.data.ministries.ministries.some((m) => m.branch === b.slug || m.branch === 'all') ||
+      ctx.data.posts.posts.some((p) => p.branch === b.slug || p.branch === 'all'),
+    happening: sortedAnnouncements(ctx.data.announcements.announcements, { branch: b.slug, limit: 1 }).length > 0,
+    give: Boolean(b.give.paybill) || isKnown(b.give.writeup),
+  };
+}
+
 /** @param {BuildContext} ctx @param {Branch} b */
 function renderBranch(ctx, b) {
   const copy = ctx.data.locations.branchPage;
   const services = b.services.filter((s) => isKnown(s.time));
   const live = liveOf(b);
+  const has = branchHas(ctx, b);
   return html`${pageHero({
       className: 'page-hero--branch',
       backdrop: b.heroMedia ? media(ctx, b.heroMedia, { decorative: true, eager: true }) : undefined,
@@ -101,36 +124,28 @@ function renderBranch(ctx, b) {
       lead: isKnown(b.welcome) ? b.welcome : copy.welcomeFallback,
       crumbs: [{ label: 'Home', href: '/' }, { label: 'Locations', href: '/locations/' }, { label: b.name }],
       facts: [
-        {
-          icon: 'clock',
-          label: 'Sunday services',
-          value: services.length
-            ? html`${services.map((s) => html`<span>${s.day} · ${s.time}${isKnown(s.name) ? ` · ${s.name}` : ''}</span>`)}`
-            : 'Service times coming soon',
-        },
-        {
-          icon: 'map-pin',
-          label: 'Venue',
-          value: isKnown(b.venue.name) ? b.venue.name : 'Venue coming soon',
-        },
+        ...(services.length
+          ? [{ icon: 'clock', label: 'Sunday services', value: html`${services.map((s) => html`<span>${s.day} · ${s.time}${isKnown(s.name) ? ` · ${s.name}` : ''}</span>`)}` }]
+          : []),
+        ...(isKnown(b.venue.name) ? [{ icon: 'map-pin', label: 'Venue', value: b.venue.name }] : []),
         ...(b.phone ? [{ icon: 'phone', label: copy.phoneLabel, value: phoneLink(b.phone, { className: 'page-hero__phone' }) }] : []),
       ],
       buttons: [
         ...(isKnown(b.venue.directionsUrl) ? [{ label: 'Get directions', href: b.venue.directionsUrl, external: true, variant: /** @type {const} */ ('primary') }] : []),
         ...(live ? [{ label: 'Join live', href: '#live', variant: /** @type {const} */ ('primary'), iconName: 'radio' }] : []),
-        { label: 'Watch sermons', href: '#sermons', variant: 'outline-on-dark', iconName: 'play' },
-        { label: `Give to ${b.name}`, href: '#give', variant: 'outline-on-dark', iconName: 'hand-heart' },
+        ...(has.sermons ? [{ label: 'Watch sermons', href: '#sermons', variant: /** @type {const} */ ('outline-on-dark'), iconName: 'play' }] : []),
+        ...(has.give ? [{ label: `Give to ${b.name}`, href: '#give', variant: /** @type {const} */ ('outline-on-dark'), iconName: 'hand-heart' }] : []),
       ],
     })}
     ${live ? livePlayer(ctx, b, live) : ''}
-    ${findUs(b, copy)}
-    ${pastors(ctx, b, copy)}
-    ${sermons(ctx, b, copy)}
+    ${has.map ? findUs(b, copy) : ''}
+    ${has.pastors ? pastors(ctx, b, copy) : ''}
+    ${has.sermons ? sermons(ctx, b, copy) : ''}
     ${dreamTeam(ctx, b, copy)}
-    ${ministries(ctx, b)}
-    ${happening(ctx, b, copy)}
+    ${has.ministries ? ministries(ctx, b) : ''}
+    ${has.happening ? happening(ctx, b, copy) : ''}
     ${socials(b)}
-    ${give(ctx, b, copy)}`;
+    ${has.give ? give(ctx, b, copy) : ''}`;
 }
 
 /** 3 · Map (click-to-load) + the address. @param {Branch} b @param {any} copy */
@@ -169,7 +184,7 @@ function pastors(ctx, b, copy) {
         <p class="eyebrow">${b.name}</p>
         <h2 id="pastors-title">${copy.pastorsTitle}</h2>
       </div>
-      <div class="leader-groups${leads.length ? ' leader-groups--two' : ''}">
+      <div class="leader-groups${leads.length && teams.length ? ' leader-groups--two' : ''}">
         ${leads.length
           ? html`<section class="leader-group" aria-labelledby="lead-title">
               <h3 class="leader-group__title" id="lead-title">${fill(leads.length > 1 ? copy.leadTitlePlural : copy.leadTitle, b)}</h3>
@@ -177,13 +192,13 @@ function pastors(ctx, b, copy) {
               ${grid(leads)}
             </section>`
           : ''}
-        <section class="leader-group" aria-labelledby="teams-title">
-          <h3 class="leader-group__title" id="teams-title">${copy.teamsTitle}</h3>
-          <p class="leader-group__text">${fill(copy.teamsText, b)}</p>
-          ${teams.length
-            ? html`<div class="team-grid" data-reveal-stagger>${teams.map((team) => teamCard(ctx, team, { idPrefix: `team-${b.slug}`, headingTag: 'h4' }))}</div>`
-            : html`<p class="branch-pending" data-reveal>${icon('users')} ${copy.pastorsPending}</p>`}
-        </section>
+        ${teams.length
+          ? html`<section class="leader-group" aria-labelledby="teams-title">
+              <h3 class="leader-group__title" id="teams-title">${copy.teamsTitle}</h3>
+              <p class="leader-group__text">${fill(copy.teamsText, b)}</p>
+              <div class="team-grid" data-reveal-stagger>${teams.map((team) => teamCard(ctx, team, { idPrefix: `team-${b.slug}`, headingTag: 'h4' }))}</div>
+            </section>`
+          : ''}
       </div>
     </div>
   </section>`;
@@ -200,18 +215,13 @@ function sermons(ctx, b, copy) {
           <h2 id="sermons-title">${copy.sermonsTitle}</h2>
           <p>${fill(copy.sermonsText, b)}</p>
         </div>
-        ${channel
-          ? button({ label: 'Watch on YouTube', href: channel, external: true, variant: 'outline-on-dark' })
-          : html`<p class="branch-sermons__pending">${icon('info')} ${copy.channelPending}</p>`}
+        ${channel ? button({ label: 'Watch on YouTube', href: channel, external: true, variant: 'outline-on-dark' }) : ''}
       </div>
       <ul class="branch-sermons__list" role="list" tabindex="0" aria-labelledby="sermons-title" data-reveal-stagger>
-        ${SERMON_SLOTS.map((slot, i) => {
-          const v = b.youtube.latest[i];
-          return html`<li class="branch-sermons__item">
-            ${videoFacade(ctx, { videoId: v?.id, title: v?.title ?? slot })}
-            ${v ? sermonResources({ id: `${b.slug}-${i}`, title: v.title, resources: /** @type {any} */ (v).resources ?? [] }) : ''}
-          </li>`;
-        })}
+        ${b.youtube.latest.filter((v) => v?.id).slice(0, SERMON_SLOTS.length).map((v, i) => html`<li class="branch-sermons__item">
+            ${videoFacade(ctx, { videoId: v.id, title: v.title ?? SERMON_SLOTS[i] })}
+            ${sermonResources({ id: `${b.slug}-${i}`, title: v.title, resources: /** @type {any} */ (v).resources ?? [] })}
+          </li>`)}
       </ul>
     </div>
   </section>`;

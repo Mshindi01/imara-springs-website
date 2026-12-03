@@ -76,6 +76,18 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - Optional later: after the stream, offer to add it to the branch's latest sermons in one click.
 - Sermon links added in the Studio get their thumbnail downloaded and stored on our server automatically (what `npm run thumbs` does in Part A), so pages never load images from YouTube before someone presses play.
 
+### Branch pages grow with their content (CMS rule)
+Every section of a branch page (`templates/location.mjs` `branchHas()`) renders **only when it has content**: map (address / map link / directions), pastors (lead pastor here or teams), sermons (at least one message), ministries (any for this branch or all), "Happening at" (announcements), the Dream Team, socials, give (paybill or write-up). Hero facts (service times, venue) and buttons (Watch sermons, Give, Join live) follow the same rule, and links into a section (Home "Missed Sunday?", the Sermons chooser → `#sermons`) only list branches that have it. A new branch starts as a short page and **grows as the admin adds things**. The CMS (Part C) must keep this: no empty sections, no "coming soon" placeholders on live branch pages.
+
+### Branch pages as front doors (SEO)
+Many people will search for their branch directly ("NarokLIFE", "Imara Springs Syokimau") and land on its page without ever seeing Home, so each branch page must stand on its own:
+- In the **sitemap** (done: `/locations/<slug>/` for every branch) and indexable once `site.allowIndexing` is on at launch.
+- A unique **title** ("NarokLIFE · Imara Springs Life Chapel") and **meta description** naming the area, service times and venue once known.
+- **JSON-LD** `Church` per branch (done: name, url, description, telephone when valid, parentOrganization → the church); add address, geo and opening hours (service times) when confirmed.
+- Its own **share image** (Open Graph) once the branch has a photo (today the default image).
+- The page explains itself to a first-time visitor: one church with many homes (hero eyebrow + welcome), the strongest CTA "Get Connected", the main nav and breadcrumbs back to Locations and Home.
+- Part C / cPanel: friendly redirects for likely typed addresses (e.g. `/narok` → `/locations/narok/`, `site.json` "redirects"), Google Business Profile per branch linking to its page, and the CMS fields above (address, geo, times, photo) feeding the JSON-LD and meta automatically.
+
 ## Decisions log
 | Date | Decision |
 |---|---|

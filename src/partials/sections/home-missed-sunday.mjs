@@ -1,9 +1,10 @@
 // @ts-check
 import { html } from '../../lib/html.mjs';
 import { button } from '../button.mjs';
+import { hasSermons } from '../../lib/data.mjs';
 
 /**
- * 7 · Missed Sunday? (deep band): one button per branch → /locations/<slug>/#sermons.
+ * 7 · Missed Sunday? (deep band): one button per branch that has sermons → /locations/<slug>/#sermons.
  * No sermon videos on Home.
  * @param {import('../../lib/types.mjs').BuildContext} ctx
  * @param {any} s  home.json section "missed-sunday"
@@ -18,7 +19,7 @@ export function homeMissedSunday(ctx, s) {
       <div class="stack" data-reveal style="--i: 1">
         <p class="home-missed__text">${s.text}</p>
         <ul class="home-missed__buttons" role="list">
-          ${ctx.data.locations.branches.map(
+          ${ctx.data.locations.branches.filter(hasSermons).map(
             (b) => html`<li>${button({ label: b.name, href: `/locations/${b.slug}/#sermons`, variant: 'outline-on-dark', iconName: 'play' })}</li>`
           )}
         </ul>

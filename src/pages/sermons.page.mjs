@@ -2,13 +2,13 @@
 /*
  * Sermons (/sermons/; was /watch/, which redirects here): CONTENT §3 "Watch".
  * There is no church-wide sermon feed: each branch shares its own Sunday messages, so
- * this page is a chooser → /locations/<slug>/#sermons.
+ * this page is a chooser → /locations/<slug>/#sermons (only branches that have sermons yet).
  * "Join us live" appears ONLY while at least one branch has its live link set
  * (locations.json "live.url"; the CMS in Part C): one card per live branch → its #live player.
  */
 import { html } from '../lib/html.mjs';
 import { url } from '../lib/url.mjs';
-import { liveOf } from '../lib/data.mjs';
+import { liveOf, hasSermons } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
 import { locationCard } from '../partials/cards.mjs';
@@ -63,7 +63,7 @@ export function render(ctx) {
       <div class="container">
         <h2 class="sr-only" id="watch-branches-title">Branches</h2>
         <ul class="watch-chooser__cards" role="list" data-reveal-stagger>
-          ${ctx.data.locations.branches.map(
+          ${ctx.data.locations.branches.filter(hasSermons).map(
             (b) => html`<li>${locationCard(ctx, b, { more: sermons.cardMore, href: `/locations/${b.slug}/#sermons`, badge: 'play' })}</li>`
           )}
         </ul>

@@ -138,3 +138,12 @@ export function articleHref(ctx, id) {
   const a = articles(ctx).find((x) => x.id === id);
   return a ? `/news/${a.slug}/` : null;
 }
+
+/**
+ * Does this branch have sermons to show yet (locations.json youtube.latest)? The branch
+ * page's #sermons section, and the links to it, appear only when it does.
+ * @param {import('./types.mjs').Branch} b
+ */
+export function hasSermons(b) {
+  return b.youtube.latest.some((v) => v?.id);
+}
