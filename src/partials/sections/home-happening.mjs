@@ -5,8 +5,8 @@ import { arrowLink } from '../button.mjs';
 import { announcementCard } from '../cards.mjs';
 
 /**
- * 6 · What's happening: 1 featured + 2 announcements (sample data in Part A,
- * each tagged "Sample") + Full calendar →.
+ * 6 · Announcements: 1 featured + 2 announcements + Full calendar →. Renders ONLY when
+ * there are announcements (events have their own section, home-events.mjs).
  * @param {import('../../lib/types.mjs').BuildContext} ctx
  * @param {any} s  home.json section "happening"
  */

@@ -23,6 +23,9 @@ export function meta(ctx) {
   return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'tabs', 'timeline', 'dialog'] };
 }
 
+/** Icons for the three values, in order (Christ Centered · People Focused · Mission Driven). */
+const VALUE_ICONS = ['heart', 'users', 'compass'];
+
 /** @param {string} text */
 const pending = (text) => html`<p class="about-pending">${icon('clock')} ${text}</p>`;
 
@@ -53,14 +56,17 @@ export function render(ctx) {
         <p class="vm-card__statement">${vision.call}</p>
       </article>
     </div>
-    <h3 class="values__title">${vision.valuesTitle}</h3>
-    <ul class="values" role="list">
-      ${vision.values.map((/** @type {{ title: string, text: string }} */ v) => html`<li class="value">
-        <span class="value__name">${v.title}</span>
-        <span class="value__text">${v.text}</span>
-      </li>`)}
-    </ul>
-    <p class="vm-goal"><span class="eyebrow">${vision.goalLabel}</span> <strong>${vision.goal}</strong></p>
+    <div class="values-block">
+      <h3 class="values__title"><span class="eyebrow">What we value</span>${vision.valuesTitle}</h3>
+      <ul class="values" role="list">
+        ${vision.values.map((/** @type {{ title: string, text: string }} */ v, i) => html`<li class="value">
+          <span class="value__icon" aria-hidden="true">${icon(VALUE_ICONS[i] ?? 'heart')}</span>
+          <span class="value__name">${v.title}</span>
+          <span class="value__text">${v.text}</span>
+        </li>`)}
+      </ul>
+    </div>
+    <p class="vm-goal"><span class="eyebrow eyebrow--on-dark">${vision.goalLabel}</span> <strong>${vision.goal}</strong></p>
   </div>`;
 
   const faithPanel = html`<div class="faith">

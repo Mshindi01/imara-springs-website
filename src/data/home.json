@@ -98,11 +98,22 @@
     {
       "id": "happening",
       "visible": true,
-      "eyebrow": "Announcements",
-      "title": "What's happening",
+      "eyebrow": "What’s happening",
+      "title": "Announcements",
       "count": 3,
       "link": {
         "label": "Full calendar",
+        "href": "/events/"
+      }
+    },
+    {
+      "id": "events",
+      "visible": true,
+      "eyebrow": "Coming up",
+      "title": "Events",
+      "count": 3,
+      "link": {
+        "label": "All events",
         "href": "/events/"
       }
     },

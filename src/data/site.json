@@ -74,7 +74,7 @@
           "href": "/about/#history"
         },
         {
-          "label": "Vision & Mission",
+          "label": "Who we are",
           "href": "/about/#vision"
         },
         {
@@ -95,19 +95,36 @@
   "footer": {
     "columns": [
       {
-        "title": "Visit",
+        "title": "Our Locations",
         "links": [
           {
-            "label": "Locations",
+            "label": "All locations",
             "href": "/locations/"
+          }
+        ]
+      },
+      {
+        "title": "Get involved",
+        "links": [
+          {
+            "label": "Our Pillars",
+            "href": "/pillars/"
           },
           {
-            "label": "Service times",
-            "href": "/locations/"
+            "label": "Ministries",
+            "href": "/ministries/"
           },
           {
             "label": "Sermons",
             "href": "/sermons/"
+          },
+          {
+            "label": "Events",
+            "href": "/events/"
+          },
+          {
+            "label": "Give",
+            "href": "/give/"
           }
         ]
       },
@@ -127,42 +144,12 @@
             "href": "/about/our-people/"
           },
           {
-            "label": "Stories & Socials",
-            "href": "/stories/"
-          }
-        ]
-      },
-      {
-        "title": "Get involved",
-        "links": [
-          {
-            "label": "Our Pillars",
-            "href": "/pillars/"
-          },
-          {
-            "label": "Ministries",
-            "href": "/ministries/"
-          },
-          {
-            "label": "Events",
-            "href": "/events/"
-          },
-          {
-            "label": "Give",
-            "href": "/give/"
-          }
-        ]
-      },
-      {
-        "title": "Resources & policies",
-        "links": [
-          {
             "label": "Resources",
             "href": "/about/resources/"
           },
           {
-            "label": "Privacy & data protection",
-            "href": "/privacy/"
+            "label": "Stories & Socials",
+            "href": "/stories/"
           }
         ]
       }

@@ -309,3 +309,10 @@
     transform: translateY(-2px);
   }
 }
+
+@layer pages {
+  /* The connect card on its own (no newsletter beside it) */
+  .new-connect__grid {
+    grid-template-columns: minmax(0, 46rem) !important;
+  }
+}

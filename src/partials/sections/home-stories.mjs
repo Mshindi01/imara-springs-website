@@ -12,6 +12,8 @@ import { media } from '../media.mjs';
  * @param {any} s  home.json section "stories"
  */
 export function homeStories(ctx, s) {
+  // Only when there are stories to point to (approved, or kept samples)
+  if (!ctx.data.stories.stories.some((x) => x.approved || x.sample)) return html``;
   return html`<section class="section section--mist home-stories" aria-labelledby="home-stories-title">
     <div class="container home-stories__grid">
       <div class="stack home-stories__intro" data-reveal>

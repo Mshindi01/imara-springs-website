@@ -18,7 +18,7 @@ export function footer(ctx) {
   const { site, data } = ctx;
   const social = site.social.filter((s) => isKnown(s.url));
   const columns = site.footer.columns.map((col) =>
-    col.title === 'Visit'
+    col.title === 'Our Locations'
       ? { ...col, links: [...col.links, ...data.locations.branches.map((b) => ({ label: b.name, href: `/locations/${b.slug}/` }))] }
       : col
   );
@@ -29,7 +29,6 @@ export function footer(ctx) {
       <div class="site-footer__brand">
         ${brand(ctx, { className: 'brand--colour-on-dark' })}
         ${tagline({ className: 'site-footer__tagline', animate: false })}
-        <p class="site-footer__text">One church family with many homes, led by ${site.leadPastors.join(' and ')}.</p>
         ${button({ label: site.cta.primary.label, href: site.cta.primary.href, variant: 'primary' })}
         ${social.length
           ? html`<ul class="site-footer__social" role="list">

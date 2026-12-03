@@ -57,11 +57,11 @@ export function render(ctx) {
       crumbs: [{ label: 'Home', href: '/' }, { label: 'Stories & Socials' }],
     })}
 
-    <section class="section stories" aria-labelledby="stories-title">
-      <div class="container">
-        <h2 class="sr-only" id="stories-title">${data.page.featuredTitle}</h2>
-        ${featured.length
-          ? html`<div class="stories__featured" data-reveal>
+    ${featured.length
+      ? html`<section class="section stories" aria-labelledby="stories-title">
+          <div class="container">
+            <h2 class="sr-only" id="stories-title">${data.page.featuredTitle}</h2>
+            <div class="stories__featured" data-reveal>
               ${featured.length > 1
                 ? carousel({ id: 'stories-carousel', label: data.page.featuredTitle, slides: featured.map((s) => storyCard(ctx, toCard(s))), className: 'stories-carousel' })
                 : storyCard(ctx, toCard(featured[0]))}
@@ -77,10 +77,10 @@ export function render(ctx) {
                       </details>`
                     : ''}
                 </div>`
-              : ''}`
-          : html`<p class="branch-pending">${icon('heart')} ${data.page.pending}</p>`}
-      </div>
-    </section>
+              : ''}
+          </div>
+        </section>`
+      : '' /* no stories yet: the page is just the socials */}
 
     <section class="section section--mist socials" aria-labelledby="socials-title">
       <div class="container">

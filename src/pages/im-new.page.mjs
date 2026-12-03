@@ -14,7 +14,6 @@ import { media } from '../partials/media.mjs';
 import { readOut } from '../partials/word-reveal.mjs';
 import { scriptLine } from '../partials/script-line.mjs';
 import { carousel } from '../partials/carousel.mjs';
-import { newsletterForm } from '../partials/forms.mjs';
 import { pillarDeco } from '../partials/pillar-circle.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
@@ -22,7 +21,7 @@ import { pillarDeco } from '../partials/pillar-circle.mjs';
 /** @param {BuildContext} ctx */
 export function meta(ctx) {
   const { meta: m } = ctx.data.imnew;
-  return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'write-on', 'carousel', 'forms'] };
+  return { title: m.title, description: m.description, bodyClass: 'page-anchored', modules: ['read-out', 'write-on', 'carousel'] };
 }
 
 /** @param {BuildContext} ctx */
@@ -110,15 +109,6 @@ export function render(ctx) {
             <p>${stripDraft(connect.card.text)}</p>
             <p>${connectButton(connect.card.button)}</p>
             <p class="connect-card__note">${icon('info')} ${connect.card.note}</p>
-          </div>
-          <div data-reveal style="--i: 1">
-            ${newsletterForm({
-              id: 'welcome-emails',
-              title: connect.emails.title,
-              text: stripDraft(connect.emails.text),
-              headingTag: 'h3',
-              successMessage: connect.emails.successMessage,
-            })}
           </div>
         </div>
       </div>

@@ -46,17 +46,12 @@
   },
   "connect": {
     "eyebrow": "Get connected",
-    "title": "Two easy ways to say hello",
+    "title": "Say hello",
     "card": {
       "title": "Fill in our connect card",
       "text": "[Draft] It takes about a minute. Tell us a little about yourself and someone from the Dream Team will get in touch.",
       "button": "Fill in the connect card",
       "note": "Opens our connect card (ChurchTrac) in a new tab."
-    },
-    "emails": {
-      "title": "Get the welcome emails",
-      "text": "[Draft] A few short emails to help you get to know our church family.",
-      "successMessage": "Coming soon: we're setting up our welcome emails. Nothing was sent or saved, so please use the connect card for now."
     }
   },
   "locations": {
