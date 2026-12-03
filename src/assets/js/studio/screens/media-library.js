@@ -12,6 +12,7 @@ import * as store from '../store.js';
 import { h, icon, button, clear, nextId } from '../dom.js';
 import { picture, describe, allPhotos, addPhoto, fileSize } from '../media.js';
 import { whereTo } from '../links.js';
+import { savable, wholeUnit } from '../units.js';
 
 /** Media-looking keys in the data. */
 const MEDIA_KEYS = new Set(['media', 'image', 'photo', 'heroImage', 'heroMedia', 'photos']);
@@ -150,6 +151,13 @@ export async function render(page) {
           )
         )
       );
+      if (isPhoto(v)) {
+        const body = /** @type {HTMLElement} */ (grid.lastElementChild?.querySelector('.s-mediacard__body'));
+        savable(page, body, wholeUnit('Photo permission', () => studio.media[v], (root) => root.studio?.media?.[v], (next) => {
+          next.studio.media ??= {};
+          next.studio.media[v] = JSON.parse(JSON.stringify(studio.media[v] ?? null));
+        }), { word: 'this photo' });
+      }
     }
   };
 

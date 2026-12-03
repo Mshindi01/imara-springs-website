@@ -4,7 +4,9 @@
  * the data object in place (store.touch() marks the work as changed).
  *
  * Types: text · textarea · rich · number · date · datetime · select · switch · link · phone ·
- * slug · schedule · tags · bump · file · youtube · media · live · group · list · blocks
+ * schedule · tags · bump · file · youtube · media · live · group · list · blocks
+ * A field with `showIf: { key, is }` shows only while another field of the same object has
+ * that value (e.g. the PDF file only when the type is PDF).
  * Lists: add, remove (→ Recently removed), Move up / Move down buttons (keyboard) and drag.
  */
 import * as store from './store.js';
@@ -18,7 +20,7 @@ import { mediaField, youtubeId, youtubeField } from './media.js';
  * @property {string} [group]  the collection group path (for fields with `only`)
  * @property {string} role
  * @property {Validator[]} validators
- * @property {(msg: string) => void} announce
+ * @property {(msg: string, tone?: 'ok' | 'warn' | 'info') => void} announce
  */
 /** @typedef {{ el: HTMLElement, check: () => string | null, error: HTMLElement }} Validator */
 
@@ -152,6 +154,14 @@ export const tool = (word, iconName, label, on, o = {}) =>
  * @returns {HTMLElement | null}
  */
 export function renderField(field, obj, ctx) {
+  const el = drawField(field, obj, ctx);
+  // the data path, so the section can mark the fields that changed since the last save
+  if (el && !el.dataset.path) el.dataset.path = ctx.path ? `${ctx.path}.${field.key}` : field.key;
+  return el;
+}
+
+/** @param {any} field @param {any} obj @param {FormCtx} ctx @returns {HTMLElement | null} */
+function drawField(field, obj, ctx) {
   if (field.only && field.only !== ctx.group) return null;
   const id = nextId();
   const value = store.get(field.key, obj);
@@ -264,28 +274,6 @@ export function renderField(field, obj, ctx) {
       return wrap(field, id, h('div', { class: 's-inline' }, control, test), value, { locked, error });
     }
 
-    case 'slug': {
-      const control = h('input', { id, class: 's-input s-input--short', type: 'text', spellcheck: 'false', value: value ?? '', pattern: '[a-z0-9-]+' });
-      const make = button('Make from the title', {
-        small: true,
-        on: () => {
-          control.value = slugify(store.get(field.from, obj) ?? '');
-          write(control.value);
-          control.focus();
-        },
-      });
-      control.addEventListener('input', () => write(control.value));
-      validator(control, () => {
-        const v = control.value;
-        if (!v) return 'Add a web address (or press "Make from the title").';
-        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)) return 'Use small letters, numbers and dashes only.';
-        const list = store.get(ctx.group ?? '') ?? [];
-        if (Array.isArray(list) && list.filter((/** @type {any} */ x) => (x[field.key] ?? x.id) === v).length > 1) return 'Another item already uses this address.';
-        return null;
-      });
-      return wrap(field, id, h('div', { class: 's-inline' }, control, make), value, { error });
-    }
-
     case 'schedule': {
       const name = nextId('sch');
       const now = h('input', { type: 'radio', name, id: `${id}-now`, checked: !value });
@@ -327,6 +315,7 @@ export function renderField(field, obj, ctx) {
           return h('label', { for: `${id}-${o.value}` }, cb, ` ${o.label}`);
         })
       );
+      if (field.required) validator(control, () => (chosen.size ? null : `Tick at least one: ${field.label.toLowerCase()}.`));
       return wrap(field, id, control, null, { error, legend: true });
     }
 
@@ -349,19 +338,36 @@ export function renderField(field, obj, ctx) {
     }
 
     case 'file': {
-      const input = h('input', { id, type: 'file', accept: field.accept ?? null, class: 's-file' });
+      // No `accept` filter on purpose: if someone picks a Word file or slides, we tell them why it can't go in
+      const pdfOnly = field.accept === 'application/pdf';
+      const input = h('input', { id, type: 'file', class: 's-file' });
       const name = h('span', { class: 's-file__name', text: value ? String(value).split('/').pop() : 'No file yet' });
       input.addEventListener('change', () => {
         const f = input.files?.[0];
         if (!f) return;
-        if (field.accept === 'application/pdf' && f.type !== 'application/pdf') {
-          ctx.announce('Please choose a PDF file.');
+        const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+        if (pdfOnly && !isPdf) {
+          const ext = (f.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? '').toUpperCase();
+          error.textContent = `${ext ? `${ext} files aren’t` : 'This type of file isn’t'} supported. Only PDF files can be added: save or export it as a PDF first (in Word or PowerPoint: File › Save As › PDF), then choose it again.${field.linkHint ? ` ${field.linkHint}` : ''}`;
+          error.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.value = '';
+          ctx.announce('That file type isn’t supported. Please convert it to PDF first.', 'warn');
           return;
         }
+        error.hidden = true;
+        input.setAttribute('aria-invalid', 'false');
         write(`docs/${slugify(f.name.replace(/\.pdf$/i, ''))}.pdf`);
         name.textContent = `${f.name} (${Math.round(f.size / 1024)} KB)`;
       });
-      const control = h('div', { class: 's-inline' }, name, h('label', { class: 's-btn s-btn--outline s-btn--small', for: id }, icon('upload'), 'Choose a file'), input);
+      const control = h(
+        'div',
+        { class: 's-inline' },
+        name,
+        h('label', { class: 's-btn s-btn--outline s-btn--small', for: id }, icon('upload'), pdfOnly ? 'Choose a PDF' : 'Choose a file'),
+        input,
+        pdfOnly ? h('span', { class: 's-field__help', text: 'PDF files only.' }) : null
+      );
       return wrap(field, id, control, value, { error, legend: true, hint: '' });
     }
 
@@ -413,7 +419,15 @@ export function renderField(field, obj, ctx) {
  * @param {any[]} fields @param {any} obj @param {FormCtx} ctx
  */
 export function renderFields(fields, obj, ctx) {
-  return h('div', { class: 's-fields' }, fields.map((f) => renderField(f, obj, ctx)));
+  const els = fields.map((f) => renderField(f, obj, ctx));
+  const box = h('div', { class: 's-fields' }, els);
+  const conditional = fields.map((f, i) => [f, els[i]]).filter(([f, el]) => f.showIf && el);
+  if (conditional.length) {
+    const sync = () => conditional.forEach(([f, el]) => (el.hidden = store.get(f.showIf.key, obj) !== f.showIf.is));
+    sync();
+    box.addEventListener('change', sync);
+  }
+  return box;
 }
 
 /* ───────────── lists ───────────── */

@@ -5,7 +5,11 @@
  *  seed   dist/studio/seed.json: every src/data file as built, the colour tokens, a hash
  *  draft  localStorage "imara-studio-draft": the files this device changed, the removed
  *         items and the history (each saved change keeps the version before it)
- *  work   seed + draft: what the screens edit, in memory, until "Save draft"
+ *  view   seed + draft: the last saved version (what each section compares itself with)
+ *  work   a copy of view that the screens edit, in memory, until a section is saved
+ *
+ * Each section of a screen saves on its own (commit() with just its part); "Save all
+ * sections" saves everything (save()). Removing and reordering list items save at once.
  *
  * In C2 the same operations become database calls: save → a revision row per changed item,
  * trash → soft delete, restore → undelete (docs/STUDIO_SPEC.md).
@@ -38,6 +42,8 @@ let seed;
 let saved;
 /** @type {Record<string, any>} */
 let work = {};
+/** @type {Record<string, any>} the last saved version of every file */
+let view = {};
 /** @type {Removed[]} */
 let removedWork = [];
 let dirty = false;
@@ -93,11 +99,14 @@ function write() {
 const original = (file) => (file === 'studio' ? STUDIO_DEFAULT : seed.data[file]);
 
 function build() {
-  work = clone(seed.data);
-  work.studio = clone(STUDIO_DEFAULT);
-  for (const [file, value] of Object.entries(saved.files)) work[file] = clone(value);
+  view = clone(seed.data);
+  view.studio = clone(STUDIO_DEFAULT);
+  for (const [file, value] of Object.entries(saved.files)) view[file] = clone(value);
+  work = clone(view);
   removedWork = clone(saved.removed);
 }
+
+const recompute = () => (dirty = Object.keys(work).some((f) => !same(work[f], view[f])));
 
 const emit = () => listeners.forEach((cb) => cb());
 
@@ -117,6 +126,10 @@ export const data = () => work;
 export const tokens = () => seed.tokens;
 export const basePath = () => seed.basePath;
 export const isDirty = () => dirty;
+/** The last saved version of everything (read only). */
+export const savedData = () => view;
+/** Has this path changed since it was last saved? @param {string} path */
+export const isChangedPath = (path) => !same(get(path), get(path, view));
 export const isPersistent = () => persistent;
 export const removed = () => removedWork;
 export const history = () => saved.history;
@@ -145,7 +158,7 @@ export const onChange = (cb) => listeners.add(cb);
 
 /** Mark the work as changed (after mutating data()). */
 export function touch() {
-  dirty = true;
+  recompute();
   emit();
 }
 
@@ -185,25 +198,31 @@ export function setUser(u) {
 const by = () => saved.user?.name || 'Someone';
 
 /**
- * Save the work as the draft. Each changed file keeps its previous version in History.
- * @param {string} label  what was saved, in plain words ("Pillars")
+ * Save part of the work: `apply` copies what is being saved from data() into `next` (a copy
+ * of the last saved version). Each file that changes keeps its previous version in History.
+ * @param {string} label  what was saved, in plain words ("Locations › ImaraLIFE › Sunday services")
  * @param {string} screen
+ * @param {(next: Record<string, any>) => void} apply
+ * @param {string} [action]  saved · removed · moved · put back · went back
  * @returns {{ ok: boolean, changed: number }}
  */
-export function save(label, screen, action = 'saved') {
+export function commit(label, screen, apply, action = 'saved') {
+  const next = clone(view);
+  apply(next);
   let changed = 0;
   const at = new Date().toISOString();
   /** @type {string[]} */
   const paths = [];
-  for (const file of Object.keys(work)) {
-    const before = saved.files[file] ?? original(file);
-    if (same(work[file], before)) continue;
+  for (const file of Object.keys(next)) {
+    const before = view[file];
+    if (same(next[file], before)) continue;
     changed++;
-    paths.push(...diffPaths(before, work[file], file));
+    paths.push(...diffPaths(before, next[file], file));
     saved.history.unshift({ id: uid(), at, by: by(), file, screen, label, before: clone(before) });
-    if (same(work[file], original(file))) delete saved.files[file];
-    else saved.files[file] = clone(work[file]);
+    if (same(next[file], original(file))) delete saved.files[file];
+    else saved.files[file] = clone(next[file]);
   }
+  view = next;
   if (!same(saved.removed, removedWork)) changed ||= 1;
   const known = new Set(saved.removed.map((r) => r.id));
   const newlyRemoved = removedWork.filter((r) => !known.has(r.id));
@@ -213,17 +232,28 @@ export function save(label, screen, action = 'saved') {
   saved.savedAt = at;
   const who = { by: by(), role: saved.user?.role ?? '', branch: saved.user?.branch ?? '' };
   if (changed) saved.log.unshift({ id: uid(), at, ...who, action, screen, label, paths: paths.slice(0, 12) });
-  for (const r of newlyRemoved) saved.log.unshift({ id: uid(), at, ...who, action: 'removed', screen: r.screen, label: `Removed “${r.label}”`, paths: [r.path] });
+  if (action !== 'removed') for (const r of newlyRemoved) saved.log.unshift({ id: uid(), at, ...who, action: 'removed', screen: r.screen, label: `Removed “${r.label}”`, paths: [r.path] });
   saved.log = saved.log.slice(0, MAX_LOG);
   const ok = write();
-  dirty = false;
+  recompute();
   emit();
   return { ok, changed };
 }
 
+/**
+ * Save everything that changed ("Save all sections").
+ * @param {string} label @param {string} screen @param {string} [action]
+ */
+export function save(label, screen, action = 'saved') {
+  return commit(label, screen, (next) => {
+    for (const file of Object.keys(work)) next[file] = clone(work[file]);
+  }, action);
+}
+
 /** Throw away unsaved work. */
 export function discard() {
-  build();
+  work = clone(view);
+  removedWork = clone(saved.removed);
   dirty = false;
   emit();
 }
@@ -255,14 +285,17 @@ export function restoreRemoved(id) {
   const i = removedWork.findIndex((r) => r.id === id);
   if (i < 0) return false;
   const [entry] = removedWork.splice(i, 1);
-  let list = get(entry.path);
-  if (!Array.isArray(list)) {
-    list = [];
-    set(entry.path, list);
-  }
-  list.splice(Math.min(entry.index, list.length), 0, entry.item);
-  dirty = true;
-  save(`Put back “${entry.label}”`, entry.screen, 'put back');
+  /** @param {Record<string, any>} root */
+  const putBack = (root) => {
+    let list = get(entry.path, root);
+    if (!Array.isArray(list)) {
+      list = [];
+      set(entry.path, list, root);
+    }
+    list.splice(Math.min(entry.index, list.length), 0, clone(entry.item));
+  };
+  putBack(work);
+  commit(`Put back “${entry.label}”`, entry.screen, putBack, 'put back');
   return true;
 }
 
@@ -271,8 +304,7 @@ export function restoreRevision(id) {
   const rev = saved.history.find((r) => r.id === id);
   if (!rev) return false;
   work[rev.file] = clone(rev.before);
-  dirty = true;
-  save(`Went back to the version before “${rev.label}”`, rev.screen, 'went back');
+  commit(`Went back to the version before “${rev.label}”`, rev.screen, (next) => (next[rev.file] = clone(rev.before)), 'went back');
   return true;
 }
 

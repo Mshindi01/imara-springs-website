@@ -2,13 +2,15 @@
 /**
  * The Studio app (Part C1 prototype). Loaded by main.js on Studio pages (data-modules="studio").
  * Wires the shell (prototype bar, sidebar, sign-in state), then draws the current screen.
- * Each screen gets a Page: its root element, the form context, and Save draft / Preview.
+ * Each screen gets a Page: its root element, the form context, Preview, and the sections that
+ * save on their own (units.js). A bar at the bottom saves every section at once.
  */
 import * as store from './store.js';
 import { h, icon, button, clear, modal, confirmDialog, when, enter } from './dom.js';
 import { validate } from './form.js';
 import { screenById, ROLES } from './schema.js';
 import { clearPhotos } from './media.js';
+import { refreshUnits, saveUnits } from './units.js';
 
 /**
  * @typedef {object} Page
@@ -17,7 +19,10 @@ import { clearPhotos } from './media.js';
  * @property {import('./form.js').FormCtx} ctx
  * @property {(path?: string, href?: string) => void} preview
  * @property {(fn: () => string | null) => void} beforeSave
- * @property {() => void} saveDraft
+ * @property {() => void} saveAll       save every section with changes
+ * @property {import('./units.js').LiveUnit[]} units   the sections that save on their own
+ * @property {() => void} refresh       update the "Changed" markers (after a save or a redraw)
+ * @property {(problems: { el: HTMLElement, message: string }[]) => void} showProblems
  * @property {(path: string) => string} href   a Studio or site path with the base path
  */
 
@@ -82,10 +87,25 @@ export async function init() {
     ctx: { screen, path: '', role: user?.role ?? 'church', validators: [], announce },
     beforeSave: (fn) => guards.push(fn),
     preview: (path, to) => openPreview(screen, href, path, to),
-    saveDraft: () => saveDraft(),
+    saveAll: () => saveAll(),
+    units: [],
+    refresh: () => refresh(),
+    showProblems: (p) => showProblems(p),
   };
 
-  const saveDraft = () => {
+  let queued = false;
+  const refresh = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      refreshUnits(page.units);
+      drawSaveAll();
+    });
+  };
+
+  /** Save every section with changes (and anything else changed on this screen). */
+  const saveAll = () => {
     const problems = validate(page.ctx.validators);
     for (const g of guards) {
       const msg = g();
@@ -96,10 +116,40 @@ export async function init() {
       announce(`Not saved yet: ${problems.length === 1 ? 'one thing needs' : `${problems.length} things need`} fixing.`, 'warn');
       return;
     }
-    const { ok, changed } = store.save(screen.title, screen.id);
-    if (!changed) announce('Nothing has changed since you last saved.');
-    else if (ok) announce(`Saved on this device at ${new Date().toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' })}.`, 'ok');
-    else announce('Saved for now, but this browser won’t keep it after you close the page (storage is off).', 'warn');
+    const changedUnits = page.units.filter((u) => u.el.isConnected && u.changed());
+    if (changedUnits.length) saveUnits(page, changedUnits);
+    // anything not inside a section (rare): save it too
+    if (store.isDirty()) {
+      const { ok } = store.save(screen.title, screen.id);
+      if (!changedUnits.length) announce(ok ? `Saved on this device at ${new Date().toLocaleTimeString('en-KE', { hour: '2-digit', minute: '2-digit' })}.` : 'Saved for now, but this browser won’t keep it after you close the page (storage is off).', ok ? 'ok' : 'warn');
+    }
+    refresh();
+  };
+
+  /* the bar at the bottom: only while something isn't saved */
+  const saveAllText = h('p', { class: 's-saveall__text' });
+  const saveAllBar = h(
+    'div',
+    { class: 's-saveall', role: 'region', 'aria-label': 'Unsaved changes', hidden: true },
+    icon('pencil'),
+    saveAllText,
+    button('Undo all changes', {
+      variant: 'ghost',
+      small: true,
+      iconName: 'undo-2',
+      on: async () => {
+        if (await confirmDialog('Undo all your changes?', 'Everything you haven’t saved on this screen goes back to how it was when you last saved.', 'Undo all changes')) {
+          store.discard();
+          location.reload();
+        }
+      },
+    }),
+    button('Save all sections', { variant: 'primary', iconName: 'save', on: () => saveAll() })
+  );
+  const drawSaveAll = () => {
+    const n = page.units.filter((u) => u.el.isConnected && u.changed()).length;
+    saveAllBar.hidden = !store.isDirty();
+    saveAllText.textContent = n > 1 ? `${n} sections have changes that aren’t saved yet.` : n === 1 ? 'One section has changes that aren’t saved yet.' : 'You have changes that aren’t saved yet.';
   };
 
   /** @param {{ el: HTMLElement, message: string }[]} problems */
@@ -123,33 +173,22 @@ export async function init() {
   };
 
   if (screen.kind !== 'custom' || screen.files?.length) {
-    const dirtyChip = h('span', { class: 's-dirty', hidden: true }, 'Unsaved changes');
-    const saveBtn = button('Save draft', { variant: 'primary', iconName: 'save', on: saveDraft });
-    const discardBtn = button('Undo changes', {
-      variant: 'ghost',
-      iconName: 'undo-2',
-      on: async () => {
-        if (await confirmDialog('Undo your changes?', 'Everything since you last saved on this screen goes back to how it was.', 'Undo changes')) {
-          store.discard();
-          location.reload();
-        }
-      },
-    });
-    discardBtn.hidden = true;
+    const dirtyChip = h('span', { class: 's-dirty', hidden: true }, 'Not saved yet');
     const previewBtn = screen.preview ? button('Preview', { iconName: 'eye', on: () => page.preview(), attrs: { 'data-screen-preview': '' } }) : null;
-    actions.append(dirtyChip, discardBtn, previewBtn ?? '', saveBtn);
+    actions.append(dirtyChip, previewBtn ?? '');
+    root.after(saveAllBar);
     store.onChange(() => {
       dirtyChip.hidden = !store.isDirty();
-      discardBtn.hidden = !store.isDirty();
+      refresh();
     });
     window.addEventListener('beforeunload', (e) => {
       if (store.isDirty()) e.preventDefault();
     });
-    // Ctrl/⌘ + S saves the draft
+    // Ctrl/⌘ + S saves every section
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
         e.preventDefault();
-        saveDraft();
+        saveAll();
       }
     });
   }

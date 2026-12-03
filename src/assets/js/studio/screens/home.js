@@ -3,13 +3,15 @@
  * The Home screen: on the left, a slim live sketch of the home page (home-preview.js) that
  * shows which section you're editing and glows on the part you're typing into. On the
  * right, the sections in order: each says what it is, has a Show switch, Up / Down
- * (or drag), and the words, photos and buttons it has.
+ * (or drag), and the words, photos and buttons it has. Each section saves on its own;
+ * moving a section saves the new order straight away.
  */
 import * as store from '../store.js';
 import { h, icon, clear } from '../dom.js';
 import { renderFields, tool } from '../form.js';
 import { HOME_FIELDS, HOME_SECTION_NAMES, HOME_SECTION_HELP } from '../schema.js';
 import { miniPage } from '../home-preview.js';
+import { savable, wholeUnit } from '../units.js';
 
 /** @param {import('../app.js').Page} page */
 export function render(page) {
@@ -56,9 +58,13 @@ export function render(page) {
     if (to < 0 || to >= sections.length) return;
     const [s] = sections.splice(from, 1);
     sections.splice(to, 0, s);
-    store.touch();
+    const order = sections.map((/** @type {any} */ x) => x.id);
+    store.commit(`Moved “${HOME_SECTION_NAMES[s.id] ?? s.id}”`, page.screen.id, (next) => {
+      const list = store.get('home.sections', next) ?? [];
+      list.sort((/** @type {any} */ a, /** @type {any} */ b) => order.indexOf(a.id) - order.indexOf(b.id));
+    }, 'moved');
     draw();
-    page.ctx.announce(`${HOME_SECTION_NAMES[s.id] ?? s.id} is now number ${to + 1} of ${sections.length}.`);
+    page.ctx.announce(`${HOME_SECTION_NAMES[s.id] ?? s.id} is now number ${to + 1} of ${sections.length}, and saved.`, 'ok');
     /** @type {HTMLElement | null} */ (ul.children[to]?.querySelector(sel))?.focus();
   };
 
@@ -138,6 +144,16 @@ export function render(page) {
         dragFrom = null;
       });
       ul.append(li);
+      const savedSec = (/** @type {Record<string, any>} */ root) => (store.get('home.sections', root) ?? []).find((/** @type {any} */ x) => x.id === s.id);
+      savable(
+        page,
+        li,
+        wholeUnit(name, () => s, savedSec, (next) => {
+          const list = store.get('home.sections', next) ?? [];
+          const at = list.findIndex((/** @type {any} */ x) => x.id === s.id);
+          if (at >= 0) list[at] = JSON.parse(JSON.stringify(s));
+        })
+      );
     });
     drawPreview();
   };

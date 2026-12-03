@@ -303,8 +303,14 @@ export function openImporter(page, group, done) {
       };
       existing().push(ev);
       d.added = true;
-      store.touch();
+      return ev;
     };
+    /** Imported events are saved straight away. @param {any[]} evs */
+    const saveAdded = (evs) =>
+      store.commit(`Imported ${evs.length === 1 ? `“${evs[0].title}”` : `${evs.length} events`} from a file`, page.screen.id, (next) => {
+        const list = store.get(group.path, next) ?? [];
+        evs.forEach((e) => list.push(JSON.parse(JSON.stringify(e))));
+      });
 
     const draw = () => {
       clear(m.body);
@@ -337,7 +343,7 @@ export function openImporter(page, group, done) {
             h('td', {}, input('start', 'Start time', 'time')),
             h('td', {}, sel),
             h('td', { class: 's-imp__status' }, d.added ? h('span', { class: 's-badge s-badge--ok', text: 'Added' }) : [...r.errors.map((e) => h('span', { class: 's-badge s-badge--bad', text: e })), ...r.warnings.map((w) => h('span', { class: 's-badge s-badge--warn', text: w })), !r.errors.length && !r.warnings.length ? h('span', { class: 's-badge s-badge--ok', text: 'Ready' }) : null]),
-            h('td', {}, d.added || r.errors.length ? null : button('Add', { small: true, on: () => (add(d), draw(), page.ctx.announce(`Added "${d.title}".`)) }))
+            h('td', {}, d.added || r.errors.length ? null : button('Add', { small: true, on: () => (saveAdded([add(d)]), draw(), page.ctx.announce(`Added "${d.title}" and saved.`, 'ok')) }))
           )
         );
       });
@@ -353,8 +359,8 @@ export function openImporter(page, group, done) {
             variant: 'primary',
             attrs: { disabled: !ready.length },
             on: () => {
-              ready.forEach(add);
-              page.ctx.announce(`Added ${ready.length} event${ready.length === 1 ? '' : 's'}. Save draft to keep them.`);
+              saveAdded(ready.map(add));
+              page.ctx.announce(`Added ${ready.length} event${ready.length === 1 ? '' : 's'} and saved.`, 'ok');
               draw();
             },
           }),

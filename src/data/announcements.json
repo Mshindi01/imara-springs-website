@@ -12,7 +12,6 @@
       "branch": "all",
       "ministry": null,
       "media": "church-family",
-      "link": null,
       "body": [
         {
           "type": "p",
@@ -30,7 +29,6 @@
       "branch": "syokimau",
       "ministry": null,
       "media": "welcome",
-      "link": null,
       "body": [
         {
           "type": "p",
@@ -52,7 +50,6 @@
       "branch": "all",
       "ministry": "youth",
       "media": "https://youtu.be/6Sx2WvWeSMI",
-      "link": null,
       "body": [
         {
           "type": "p",

@@ -34,7 +34,6 @@ const notes = [];
 const MAX_IMAGE_BYTES = 300 * 1024;
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
 const WHATSAPP = /(?:whatsapp\.com|wa\.me\/|whatsapp:\/\/)/i;
-const CHURCHTRAC_OK = /^(?:im-new\/index\.html|pillars\/index\.html|locations\/[a-z0-9-]+\/index\.html|studio\/)/;
 /** @type {Set<string>} routes planned for later phases (see shared.mjs) */
 let PLANNED = new Set();
 /** @type {Set<string>} planned routes that pages already link to */
@@ -177,11 +176,8 @@ function checkPage(page, pages, svgIds, basePath) {
 
     for (const [name, value] of a) {
       if (WHATSAPP.test(value)) errors.push(`${where}: WhatsApp link (${value}). Never link WhatsApp groups (PRIVACY.md)`);
-      // ChurchTrac: the connect card (I'm New), the pillar action buttons (Pillars, and the
-      // branch pages that show them) and the Studio, which edits these links.
-      if (/churchtrac\.com/i.test(value) && !CHURCHTRAC_OK.test(where)) {
-        errors.push(`${where}: ChurchTrac link (${value}). The connect card lives only on /im-new/; link Get Connected there instead`);
-      }
+      // ChurchTrac links may appear wherever people sign up for something (the connect card,
+      // "I'd like to serve", the pillar buttons): the church's decision, 2026-12-03.
       if (/^\s*javascript:/i.test(value)) errors.push(`${where}: javascript: URL in ${name}`);
     }
 

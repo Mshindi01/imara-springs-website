@@ -9,8 +9,9 @@ import { h, icon, clear, nextId, when } from '../dom.js';
 import { ROLES, SCREENS, screenById } from '../schema.js';
 import { renderFields } from '../form.js';
 import { friendlyPath, roleLabel } from '../app.js';
+import { savable, pathsUnit } from '../units.js';
 
-const ACTIONS = /** @type {Record<string, string>} */ ({ 'signed in': 'Signed in', saved: 'Saved changes', removed: 'Removed', 'put back': 'Put back', 'went back': 'Went back to an earlier version' });
+const ACTIONS = /** @type {Record<string, string>} */ ({ 'signed in': 'Signed in', saved: 'Saved changes', removed: 'Removed', moved: 'Changed the order', 'put back': 'Put back', 'went back': 'Went back to an earlier version' });
 
 /** The activity log, with filters by person and by kind of action. */
 function activityLog(/** @type {import('../app.js').Page} */ page) {
@@ -67,8 +68,10 @@ function activityLog(/** @type {import('../app.js').Page} */ page) {
 /** @param {import('../app.js').Page} page */
 export function render(page) {
   const studio = store.get('studio');
+  /** @type {HTMLElement} */
+  let usersCard;
   page.root.append(
-    h(
+    (usersCard = h(
       'section',
       { class: 's-card' },
       h('h2', { class: 's-h2', text: 'People who can sign in' }),
@@ -93,7 +96,7 @@ export function render(page) {
         studio,
         { ...page.ctx, path: 'studio' }
       )
-    ),
+    )),
     h(
       'section',
       { class: 's-card' },
@@ -124,8 +127,9 @@ export function render(page) {
           )
         )
       ),
-      h('p', { class: 's-field__help', text: 'Approving people, photos and stories is for church editors only.' })
+      h('p', { class: 's-field__help', text: 'Approving leaders, photos and stories is for church editors only.' })
     )
   );
   page.root.append(activityLog(page));
+  savable(page, usersCard, pathsUnit('People who can sign in', ['studio.users']));
 }

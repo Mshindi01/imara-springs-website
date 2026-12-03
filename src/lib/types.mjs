@@ -126,8 +126,8 @@
  * @property {string} meets
  * @property {string | null} [image]
  * @property {string} [kind]      "youth", "children", "women", … (groups the same ministry across locations)
- * @property {string} [branch]    The location it belongs to: a branch slug, or "all" (church-wide).
- *                                Tagging is what shows it on /ministries/ AND on that branch's page.
+ * @property {string[]} [branches] The locations it runs at (branch slugs); none or all four = the whole church.
+ *                                Tagging is what shows it on /ministries/ AND on those branch pages (lib/data.mjs ministryPlaces).
  * @property {boolean} [featured]
  * @property {boolean} [sample]
  * @property {boolean} [featured]  shown in the carousel at the top of /stories/

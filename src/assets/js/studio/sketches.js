@@ -62,6 +62,13 @@ const blocks = (keys, blocks) =>
       : h('span', { class: 'mp__text', text: 'No story yet.' })
   );
 
+/** Where a ministry runs: 'all', or the location slugs (ministries.json "branches"; older entries "branch"). @param {any} m */
+export function ministryPlaces(m) {
+  const all = optionsFrom('branches').map((o) => o.value);
+  const list = Array.isArray(m.branches) ? m.branches : m.branch && m.branch !== 'all' ? [m.branch] : [];
+  const chosen = all.filter((s) => list.includes(s));
+  return !chosen.length || chosen.length === all.length ? 'all' : chosen;
+}
 const branchName = (/** @type {string} */ slug) => (slug === 'all' ? 'All locations' : optionsFrom('branches').find((o) => o.value === slug)?.label ?? slug);
 const date = (/** @type {any} */ v, /** @type {boolean} */ time = false) => {
   if (!known(v)) return '';
@@ -81,7 +88,7 @@ function location(b) {
   const sermons = (b.youtube?.latest ?? []).filter((/** @type {any} */ v) => v?.id);
   const socials = (b.social ?? []).filter((/** @type {any} */ s) => known(s.url));
   const announcements = (d.announcements?.announcements ?? []).filter((/** @type {any} */ a) => a.branch === b.slug || a.branch === 'all');
-  const ministries = (d.ministries?.ministries ?? []).filter((/** @type {any} */ m) => m.branch === b.slug || m.branch === 'all');
+  const ministries = (d.ministries?.ministries ?? []).filter((/** @type {any} */ m) => { const at = ministryPlaces(m); return at === 'all' || at.includes(b.slug); });
   const mapKnown = [b.venue?.address, b.venue?.mapQuery, b.venue?.directionsUrl].some(known);
   const live = youtubeId(b.live?.url);
   return frame(
@@ -172,7 +179,7 @@ function post(a, group) {
       row(null, P('date', 'eyebrow', date(a.date)), chip('branch', branchName(a.branch)), a.ministry ? chip('ministry', optionLabel({ optionsFrom: 'ministries' }, a.ministry)) : null, a.featured ? chip('featured', '★ Featured') : null),
       P('title', 'title', a.title || 'Title'),
       P(isUpdate ? 'text' : 'summary', 'text', summary),
-      isUpdate ? h('span', { class: 'mp__link', 'data-part': 'slug', text: 'Read more →' }) : known(a.link) ? h('span', { class: 'mp__link', 'data-part': 'link', text: 'Read more →' }) : null
+      isUpdate ? h('span', { class: 'mp__link', 'data-part': 'title', text: 'Read more →' }) : null
     ),
     sec(isUpdate ? 'Its own page' : 'Opens as a pop-up', { cls: 'mp__sec--soft' }, P('title', 'title', a.title), blocks('body', a.body), isUpdate && (a.photos ?? []).length ? h('span', { class: 'mp__cards', 'data-part': 'photos' }, a.photos.map(() => h('i'))) : null)
   );
@@ -202,9 +209,10 @@ function event(e) {
 /** A ministry card. @param {any} m */
 function ministry(m) {
   const updates = (store.data().posts?.posts ?? []).filter((/** @type {any} */ p) => p.ministry === m.slug);
+  const at = ministryPlaces(m);
   return frame(
-    `/ministries/${m.branch && m.branch !== 'all' ? ` and /locations/${m.branch}/` : ' and every location page'}`,
-    sec('Its card', {}, media('image', m.image), P('name', 'title', m.name), P('forWho', 'eyebrow', m.forWho), P('summary', 'text', m.summary), row(null, chip('branch', branchName(m.branch)), m.featured ? chip('featured', 'Shown first') : null)),
+    `/ministries/${at === 'all' ? ' and every location page' : at.map((x) => ` · /locations/${x}/`).join('')}`,
+    sec('Its card', {}, media('image', m.image), P('name', 'title', m.name), P('forWho', 'eyebrow', m.forWho), P('summary', 'text', m.summary), row('branches', (at === 'all' ? ['all'] : at).map((x) => chip('branches', branchName(x)))), m.featured ? chip('featured', 'Shown first') : null),
     updates.length ? sec('Its updates', { cls: 'mp__sec--soft' }, list('', updates.map((/** @type {any} */ p) => p.title))) : sec('Its updates', { hidden: 'no updates posted yet' }),
   );
 }
@@ -227,7 +235,7 @@ function story(s) {
     `/stories/${s.slug || '…'}/`,
     !s.permission?.given && !s.sample ? sec('Permission', { cls: 'mp__sec--warn' }, P('permission.given permission.by permission.date', 'text', 'No permission recorded: this story can’t go live.')) : null,
     ok ? null : sec('Not on the website yet', { cls: 'mp__sec--warn' }, P('approved', 'text', 'Waiting for approval.')),
-    sec(s.featured ? 'In the carousel on Stories & Socials' : 'Its card on Stories & Socials', {}, media('media', s.media), row(null, chip('kind', s.kind), chip('branch', branchName(s.branch)), s.featured ? chip('featured', '★ Featured') : null), P('title', 'title', s.title || 'Title'), P('summary', 'text', s.summary), P('date', 'eyebrow', date(s.date))),
+    sec(s.featured ? 'In the carousel on Stories & Socials' : 'Its card on Stories & Socials', {}, media('media', s.media), row(null, chip('branch', branchName(s.branch)), s.featured ? chip('featured', '★ Featured') : null), P('title', 'title', s.title || 'Title'), P('summary', 'text', s.summary), P('date', 'eyebrow', date(s.date))),
     sec('Its own page', { cls: 'mp__sec--soft' }, P('title', 'title', s.title), blocks('body', s.body), (s.photos ?? []).length ? h('span', { class: 'mp__cards', 'data-part': 'photos' }, s.photos.map(() => h('i'))) : null)
   );
 }
@@ -289,7 +297,7 @@ function settingsPage(focus) {
   return frame(
     'across the website',
     sec('I’m New page', {}, P('', 'title', 'Say hello'), pill('site|connectCardUrl', 'Fill in the connect card', { main: true, blank: !known(site.connectCardUrl) })),
-    sec('Serve buttons (I’m New, location pages)', {}, pill('site|cta.serve.href', 'I’d like to serve', { blank: !known(site.cta?.serve?.href) }), known(site.cta?.serve?.href) ? null : h('span', { class: 'mp__note', 'data-part': 'site|cta.serve.href', text: 'No link: shows a "coming soon" note' })),
+    sec('"I’d like to serve" (Home, Ministries)', {}, pill('site|connectCardUrl', 'I’d like to serve', { blank: !known(site.connectCardUrl) }), h('span', { class: 'mp__note', 'data-part': 'site|connectCardUrl', text: 'Opens the same ChurchTrac link' })),
     sec('The cookie question (first visit)', { cls: 'mp__sec--soft' }, P('cookies|settings.categories', 'title', c.prompt?.title ?? 'Cookies'), list('cookies|settings.categories', (c.settings?.categories ?? []).map((/** @type {any} */ x) => x.title)), row(null, pill('cookies|version', `Version ${c.version ?? 1}`), P('cookies|updated', 'eyebrow', `Policy updated ${date(c.updated)}`))),
     sec('Search engines', { cls: site.allowIndexing ? '' : 'mp__sec--warn' }, P('site|allowIndexing', 'text', site.allowIndexing ? 'Google can find the website.' : 'Hidden from Google until launch.'), P('site|showSampleLabels', 'text', site.showSampleLabels ? '"Sample" labels show on example content.' : 'No "Sample" labels.'))
   );

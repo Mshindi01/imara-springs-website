@@ -83,7 +83,6 @@ export function announcementCard(ctx, a, { headingTag = 'h3' } = {}) {
           <p class="ann-modal__meta">${icon('calendar')}${date}<span aria-hidden="true">·</span>${icon('map-pin')}${branchName(ctx, a.branch)}</p>
           <p class="ann-modal__lead">${a.summary}</p>
           ${paragraphs.map((t) => html`<p>${t}</p>`)}
-          ${a.link ? html`<p>${arrowLink({ label: 'Find out more', href: a.link })}</p>` : ''}
         </div>
       </div>
     </dialog>

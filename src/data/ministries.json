@@ -19,7 +19,12 @@
       "slug": "boma",
       "name": "Boma Community",
       "kind": "couples-and-family",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "For the marriage, family and parenting needs of our church family.",
       "forWho": "Couples, families and parents",
       "meets": "At least once a month",
@@ -30,7 +35,12 @@
       "slug": "the-move",
       "name": "The Move Community",
       "kind": "young-adults",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our young adults’ community: campus, dating and career.",
       "forWho": "Young adults",
       "meets": "At least once a month",
@@ -41,7 +51,12 @@
       "slug": "life-kids",
       "name": "LIFE Kids",
       "kind": "children",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our children’s community, in three groups: Baraka (4–6), Neema (7–9) and Ushindi (10–12).",
       "forWho": "Children aged 4–12",
       "meets": "At least once a month",
@@ -52,7 +67,12 @@
       "slug": "club-life",
       "name": "Club LIFE",
       "kind": "youth",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our teens’ community, for high schoolers and ex-high schoolers.",
       "forWho": "Teens",
       "meets": "At least once a month",
@@ -63,7 +83,12 @@
       "slug": "soul-fire",
       "name": "Soul Fire Community",
       "kind": "singles",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "For senior singles and single parents, with divorce care.",
       "forWho": "Senior singles and single parents",
       "meets": "At least once a month",
@@ -74,7 +99,12 @@
       "slug": "wash-gems",
       "name": "WASH / GEMS Community",
       "kind": "women",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our all-ladies fellowship.",
       "forWho": "Women",
       "meets": "At least once a month",
@@ -85,7 +115,12 @@
       "slug": "mast-fixed",
       "name": "MAST / FIXED Community",
       "kind": "men",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our all-men’s fellowship.",
       "forWho": "Men",
       "meets": "At least once a month",
@@ -96,7 +131,12 @@
       "slug": "wazee",
       "name": "Wazee",
       "kind": "seniors",
-      "branch": "all",
+      "branches": [
+        "imara",
+        "syokimau",
+        "embakasi",
+        "narok"
+      ],
       "summary": "Our senior citizens’ fellowship.",
       "forWho": "Senior citizens",
       "meets": "At least once a month",

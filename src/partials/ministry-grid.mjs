@@ -1,5 +1,6 @@
 // @ts-check
 import { html, attrs } from '../lib/html.mjs';
+import { ministryPlaces } from '../lib/data.mjs';
 import { isKnown, stripDraft } from '../lib/format.mjs';
 import { icon } from './icon.mjs';
 import { img } from './figure.mjs';
@@ -27,7 +28,8 @@ const branchName = (ctx, slug) => (slug === 'all' ? 'All locations' : ctx.data.l
 export function ministryGrid(ctx, items, { filter = false } = {}) {
   return html`<ul class="min-grid" role="list" data-min-grid>
     ${items.map((m) => {
-      const branch = m.branch ?? 'all';
+      const at = ministryPlaces(m, ctx.data.locations.branches);
+      const branch = at === 'all' ? 'all' : at.join(' ');
       return html`<li${attrs({ class: 'min-grid__item', id: m.slug, 'data-filter-item': filter ? '' : null, 'data-branch': filter ? branch : null })}>
         <button type="button" class="min-card" aria-expanded="false" data-min-open disabled>
           <span class="min-card__media">${img(ctx, m.image ?? 'ministry', { decorative: true, sizes: '(min-width: 960px) 300px, 50vw' })}</span>
@@ -37,7 +39,7 @@ export function ministryGrid(ctx, items, { filter = false } = {}) {
           <div class="min-info__text">
             <p class="min-info__chips">
               ${m.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
-              <span class="chip chip--on-dark">${icon('map-pin')}${branchName(ctx, branch)}</span>
+              ${(at === 'all' ? ['all'] : at).map((slug) => html`<span class="chip chip--on-dark">${icon('map-pin')}${branchName(ctx, slug)}</span>`)}
             </p>
             <h3 class="min-info__title">${m.name}</h3>
             ${isKnown(m.summary) && m.summary !== 'Details coming soon.' ? html`<p class="min-info__summary">${stripDraft(m.summary)}</p>` : ''}

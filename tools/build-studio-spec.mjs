@@ -24,7 +24,6 @@ const TYPE = /** @type {Record<string, string>} */ ({
   switch: 'Yes / no',
   link: 'Link (https://, tel:, mailto: or /page/; never WhatsApp)',
   phone: 'Kenyan phone number',
-  slug: 'Web address part (a-z, 0-9, -), unique',
   schedule: 'Publish now / at a date + time',
   tags: 'Several choices',
   bump: 'Version counter',
@@ -115,14 +114,15 @@ const doc = `# Studio spec (C1 prototype → C2 database)
 ## How the prototype works
 - **Where:** \`/studio/\` on the Netlify site. Hidden from search engines (noindex, \`Disallow: /studio/\`, not in the sitemap) and never linked from the public site (\`tools/check.mjs\` enforces all of this). The address is unlisted, not secret: anyone with it can open the Studio, and its data includes everything in \`src/data\`, including unapproved bios (Dennis's decision, 2026-12-03).
 - **Data:** the build writes \`dist/studio/seed.json\` (every \`src/data\` file, the colour tokens, a hash). Edits live in this browser only (\`localStorage\` key \`imara-studio-draft\`, version 1: the changed files, Recently removed, History, the mock user). Photos added in the Studio are cropped, compressed (WebP, JPEG fallback; sizes 2400/1600/800 for wide slots, 1600/800 otherwise; camera data and GPS dropped) and kept in IndexedDB (\`imara-studio\`). **Reset** clears both.
-- **Saving:** one main action per screen, **Save draft** (Ctrl/⌘ + S). Every field is checked first (needed fields, link format, no WhatsApp, Kenyan phone numbers, unique web addresses); problems are listed with links to each field.
+- **Saving:** every section saves on its own (**Save this section**) and says when it has changes that aren’t saved yet (\`assets/js/studio/units.js\`; changed fields are marked). **Save all sections** (a bar at the bottom while anything is unsaved; Ctrl/⌘ + S) saves the lot. Removing, reordering and importing save straight away. Every field is checked first (needed fields, link format, no WhatsApp, Kenyan phone numbers); problems are listed with links to each field.
+- **Web addresses (slugs)** are never typed: made from the title until the item is first saved (unique), then fixed, so shared links keep working.
 - **History:** each save keeps the version before it (per data file, latest 60). **Go back** restores it, and is itself a change that can be undone.
 - **Recently removed:** removing a list item keeps it for 30 days with where it was; **Put it back** restores it in place.
 - **Preview:** opens the public page beside a list of what changed on this device (the website itself changes only in C2). Every screen that edits the website also has a slim live sketch of the page beside its form; the part being edited glows.
 - **The website grows with its content:** each location screen shows which sections are live and which stay hidden until they have something in them (mirrors \`branchHas()\` in \`src/templates/location.mjs\`).
 
 ## Notes for C2 (the database)
-- **New fields the Studio adds** (not in \`src/data\` yet): \`stories[].permission.{given,by,date}\`, \`resources[].category\`, \`announcements[]/posts[].publishAt\`, \`locations.branches[].live.{startedAt,expiresAt}\`, \`cookies.version\` (bumping it re-asks every visitor), and the Studio-only data: users, roles and scopes, the activity log, per-photo consent (\`studio.media\`).
+- **New fields the Studio adds** (not in \`src/data\` yet): \`stories[].permission.{given,by,date}\`, \`resources[].category\`, \`announcements[]/posts[].publishAt\`, \`locations.branches[].live.{startedAt,expiresAt}\`, \`cookies.version\` (bumping it re-asks every visitor), \`ministries[].branches\` (ticked locations; replaces \`branch\`), sermon resources \`type\` PDF or Link (with \`url\`), and the Studio-only data: users, roles and scopes, the activity log, per-photo consent (\`studio.media\`).
 - **Theme of the year:** removed from the Studio (2026-12-03): the colours stay as they are in \`src/data/theme.json\`, changed by a developer if ever needed.
 - **Rich text:** paragraph blocks store a safe HTML subset (\`<strong> <em> <a href> <br>\` only); the public templates render paragraphs as plain text today, so C2 must render the subset (and re-sanitise on the server).
 - **Media values** are one of: a photo id, an \`images/…\` path, a YouTube link, or (prototype only) \`studio-photo:<id>\`. In C2 they become rows in the media table (original, crops, focal point in % of the crop, consent fields, where used).

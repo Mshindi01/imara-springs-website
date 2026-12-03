@@ -16,7 +16,7 @@
 import { html } from '../lib/html.mjs';
 import { absoluteUrl } from '../lib/url.mjs';
 import { isKnown, stripDraft, phone } from '../lib/format.mjs';
-import { sortedAnnouncements, branchLeaders, liveOf, hasSermons } from '../lib/data.mjs';
+import { sortedAnnouncements, branchLeaders, liveOf, hasSermons, ministryPlaces } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { button, arrowLink } from '../partials/button.mjs';
 import { pageHero } from '../partials/page-hero.mjs';
@@ -103,7 +103,7 @@ function branchHas(ctx, b) {
     pastors: leads.length > 0 || (b.teams ?? []).length > 0,
     sermons: hasSermons(b),
     ministries:
-      ctx.data.ministries.ministries.some((m) => m.branch === b.slug || m.branch === 'all') ||
+      ctx.data.ministries.ministries.some((m) => runsAt(ctx, m, b.slug)) ||
       ctx.data.posts.posts.some((p) => p.branch === b.slug || p.branch === 'all'),
     happening: sortedAnnouncements(ctx.data.announcements.announcements, { branch: b.slug, limit: 1 }).length > 0,
     give: Boolean(b.give.paybill) || isKnown(b.give.writeup),
@@ -233,11 +233,17 @@ function sermons(ctx, b, copy) {
  * Then this branch's ministry updates (posts.json), when there are any.
  * @param {BuildContext} ctx @param {Branch} b
  */
+/** @param {BuildContext} ctx @param {any} m @param {string} slug */
+function runsAt(ctx, m, slug) {
+  const at = ministryPlaces(m, ctx.data.locations.branches);
+  return at === 'all' || at.includes(slug);
+}
+
 function ministries(ctx, b) {
   const copy = ctx.data.ministries.page;
   const list = ctx.data.ministries.ministries
-    .filter((m) => m.branch === b.slug || m.branch === 'all')
-    .sort((x, y) => Number(x.branch === 'all') - Number(y.branch === 'all'));
+    .filter((m) => runsAt(ctx, m, b.slug))
+    .sort((x, y) => Number(ministryPlaces(x, ctx.data.locations.branches) === 'all') - Number(ministryPlaces(y, ctx.data.locations.branches) === 'all'));
   const posts = ctx.data.posts.posts.filter((p) => p.branch === b.slug || p.branch === 'all').sort((x, y) => y.date.localeCompare(x.date));
   return html`<section class="section branch-ministries" aria-labelledby="ministries-title">
     <div class="container">

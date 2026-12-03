@@ -2,17 +2,21 @@
 /**
  * A collection screen (schema kind "collection"): a list of items (one or more groups,
  * e.g. Announcements + Ministry updates), and an editor for one item at #edit=<group>:<key>.
- * Lists can be searched, filtered, reordered (buttons + drag) and added to; Remove sends
- * an item to Recently removed. The item editor has a slim live sketch of where the item
- * shows on the website (sketches.js), e.g. the whole branch page for a location.
+ * Lists can be searched, filtered, reordered (buttons + drag) and added to. Each item has
+ * Edit and Remove side by side; Remove (and moving) saves straight away, and the item goes to
+ * Recently removed. In the item editor every section has its own Save button. The editor has
+ * a slim live sketch of where the item shows on the website (sketches.js).
+ * Web addresses (slugs) are never typed: they are made from the title until the item is
+ * first saved, and stay the same after that.
  */
 import * as store from '../store.js';
-import { h, icon, button, clear, enter, nextId } from '../dom.js';
+import { h, icon, button, clear, enter, nextId, confirmDialog } from '../dom.js';
 import { renderFields, optionLabel, isPending, optionsFrom, slugify, tool } from '../form.js';
 import { picture } from '../media.js';
 import { withPreview } from '../preview.js';
 import { ITEM_SKETCHES } from '../sketches.js';
 import { sections as headSections } from './form-screen.js';
+import { savable, itemUnit } from '../units.js';
 
 const known = (/** @type {any} */ v) => typeof v === 'string' ? v.trim() !== '' && !isPending(v) : v != null;
 
@@ -59,6 +63,11 @@ function inScope(item, /** @type {any} */ screen) {
 /** @param {any} item @param {string} key @param {any} col */
 function metaText(item, key, col) {
   const v = store.get(key, item);
+  if (Array.isArray(v)) {
+    const all = optionsFrom('branches');
+    if (key === 'branches') return !v.length || all.every((o) => v.includes(o.value)) ? 'All locations' : all.filter((o) => v.includes(o.value)).map((o) => o.label).join(', ');
+    return v.join(', ');
+  }
   if (typeof v === 'boolean') return key === 'approved' ? (v ? 'Approved' : 'Not approved yet') : v ? key : '';
   if (!known(v)) return '';
   if (/^\d{4}-\d{2}-\d{2}/.test(String(v))) {
@@ -125,7 +134,12 @@ function listView(page) {
                 tool('Down', 'arrow-down', `Move ${it[col.title] ?? ''} down`, () => move(group.path, i, shown[n + 1].i, `[aria-label^="Move ${CSS.escape(it[col.title] ?? '')} down"]`), { disabled: n === shown.length - 1 })
               )
             : null,
-          h('a', { class: 's-btn s-btn--outline s-btn--small', href: `#edit=${g}:${encodeURIComponent(key)}` }, icon('pencil'), h('span', {}, 'Edit', h('span', { class: 'sr-only', text: ` ${it[col.title] ?? ''}` })))
+          h(
+            'span',
+            { class: 's-cardrow__actions' },
+            h('a', { class: 's-btn s-btn--outline s-btn--small', href: `#edit=${g}:${encodeURIComponent(key)}` }, icon('pencil'), h('span', {}, 'Edit', h('span', { class: 'sr-only', text: ` ${it[col.title] ?? ''}` }))),
+            canAdd ? button('Remove', { variant: 'danger', small: true, iconName: 'trash-2', attrs: { 'aria-label': `Remove ${it[col.title] ?? ''}` }, on: async () => (await removeItem(page, g, it)) && drawLists() }) : null
+          )
         );
         if (sortable) {
           li.addEventListener('dragstart', (/** @type {DragEvent} */ e) => e.dataTransfer?.setData('text/plain', `${g}:${i}`));
@@ -161,9 +175,9 @@ function listView(page) {
     const arr = store.get(path);
     const [it] = arr.splice(from, 1);
     arr.splice(to, 0, it);
-    store.touch();
+    saveOrder(page, path, `Moved “${it[col.title] ?? 'an item'}”`);
     drawLists();
-    page.ctx.announce(`Moved to position ${to + 1} of ${arr.length}.`);
+    page.ctx.announce(`Moved to position ${to + 1} of ${arr.length}, and saved.`, 'ok');
     if (focusSel) /** @type {HTMLElement | null} */ (lists.querySelector(focusSel))?.focus();
   };
 
@@ -204,11 +218,75 @@ function addItem(page, g) {
   const u = store.user();
   if (u?.role === 'branch' && 'branch' in item) item.branch = u.branch;
   item[col.key] = `new-${Math.random().toString(36).slice(2, 7)}`;
-  if (group.path === 'posts.posts') item.slug = '';
   arr.push(item);
   store.touch();
   location.hash = `#edit=${g}:${encodeURIComponent(item[col.key] || '')}`;
-  page.ctx.announce('Added. Fill it in, then Save draft.');
+  page.ctx.announce('Added. Fill it in, then save each section (or Save all sections at the bottom).');
+}
+
+/**
+ * Save a list's new order straight away (items not saved yet keep their place at the end).
+ * @param {import('../app.js').Page} page @param {string} path @param {string} label
+ */
+function saveOrder(page, path, label) {
+  const keyName = page.screen.collection.key;
+  const order = (store.get(path) ?? []).map((/** @type {any} */ x) => x[keyName]);
+  const at = (/** @type {any} */ x) => {
+    const i = order.indexOf(x[keyName]);
+    return i < 0 ? Infinity : i;
+  };
+  store.commit(label, page.screen.id, (next) => (store.get(path, next) ?? []).sort((/** @type {any} */ a, /** @type {any} */ b) => at(a) - at(b)), 'moved');
+}
+
+/**
+ * Remove an item (after asking), send it to Recently removed and save straight away.
+ * @param {import('../app.js').Page} page @param {number} g @param {any} item
+ * @returns {Promise<boolean>}
+ */
+async function removeItem(page, g, item) {
+  const col = page.screen.collection;
+  const group = col.groups[g];
+  const name = known(item[col.title]) ? item[col.title] : 'this item';
+  if (!(await confirmDialog(`Remove “${name}”?`, 'It comes off the website. You can put it back from Recently removed for 30 days.', 'Remove'))) return false;
+  const arr = store.get(group.path) ?? [];
+  const index = arr.indexOf(item);
+  if (index < 0) return false;
+  arr.splice(index, 1);
+  store.trash({ path: group.path, index, item, label: name, screen: page.screen.id });
+  store.commit(`Removed “${name}”`, page.screen.id, (next) => {
+    const list = store.get(group.path, next) ?? [];
+    const i = list.findIndex((/** @type {any} */ x) => x[col.key] === item[col.key]);
+    if (i >= 0) list.splice(i, 1);
+  }, 'removed');
+  page.ctx.announce(`Removed “${name}” and saved. You can put it back from Recently removed.`, 'ok');
+  return true;
+}
+
+/**
+ * Until an item is first saved, its key (and web address) follow its title. After that they
+ * never change, so links people shared keep working.
+ * @param {any} col @param {any} group @param {any} item
+ */
+function ensureKey(col, group, item) {
+  if (col.fixed || !known(item[col.title])) return;
+  const savedList = store.get(group.path, store.savedData()) ?? [];
+  if (savedList.some((/** @type {any} */ x) => x[col.key] === item[col.key])) return;
+  const list = store.get(group.path) ?? [];
+  const base = slugify(item[col.title]).slice(0, 50).replace(/-+$/, '') || 'item';
+  const taken = (/** @type {string} */ k, /** @type {string} */ v) => [...list, ...savedList].some((x) => x !== item && x?.[k] === v);
+  const unique = (/** @type {string} */ k) => {
+    let v = base;
+    for (let n = 2; taken(k, v); n++) v = `${base}-${n}`;
+    return v;
+  };
+  if (col.key === 'slug') {
+    if (item.slug !== base && !String(item.slug).startsWith(`${base}-`)) item.slug = unique('slug');
+  } else {
+    const head = base.slice(0, 40).replace(/-+$/, '');
+    if (!String(item[col.key]).startsWith(`${head}-`) || String(item[col.key]).length !== head.length + 4) item[col.key] = `${head}-${Math.random().toString(36).slice(2, 5)}`;
+    if ('slug' in item && item.slug !== base && !String(item.slug).startsWith(`${base}-`)) item.slug = unique('slug');
+  }
+  if (group.path === 'ministries.ministries' && !item.kind) item.kind = item.slug;
 }
 
 /* ───────────── one item ───────────── */
@@ -235,33 +313,28 @@ function editor(page, g, index) {
     : button('Remove', {
         variant: 'danger',
         iconName: 'trash-2',
-        on: () => {
-          const [it] = arr.splice(index, 1);
-          store.trash({ path: group.path, index, item: it, label: it[col.title] || 'Untitled', screen: page.screen.id });
-          page.ctx.announce('Removed. Save draft to keep this change; you can put it back from Recently removed.');
-          location.hash = '';
+        on: async () => {
+          if (await removeItem(page, g, item)) location.hash = '';
         },
       });
 
-  const form = h(
-    'div',
-    { class: 's-editor__form' },
-    col.sections
-      .filter((/** @type {any} */ s) => !s.only || s.only === group.path)
-      .map((/** @type {any} */ s) => h('section', { class: 's-card' }, h('h3', { class: 's-h3', text: s.title }), s.intro ? h('p', { class: 's-card__intro', text: s.intro }) : null, renderFields(s.fields, item, ctx)))
-  );
+  /** Keep the key (and web address) in step with the title until the first save, and the address bar with the key. */
+  const syncKey = () => {
+    ensureKey(col, group, item);
+    const want = `#edit=${g}:${encodeURIComponent(item[col.key])}`;
+    if (item[col.key] && location.hash !== want) history.replaceState(null, '', want);
+  };
+  const owner = page.screen.id === 'people' ? 'leader' : 'item';
+  const cards = col.sections
+    .filter((/** @type {any} */ s) => !s.only || s.only === group.path)
+    .map((/** @type {any} */ s) => {
+      const card = h('section', { class: 's-card' }, h('h3', { class: 's-h3', text: s.title }), s.intro ? h('p', { class: 's-card__intro', text: s.intro }) : null, renderFields(s.fields, item, ctx));
+      const keys = s.fields.filter((/** @type {any} */ f) => !f.only || f.only === group.path).map((/** @type {any} */ f) => f.key);
+      return { card, unit: { ...itemUnit({ label: `${known(item[col.title]) ? item[col.title] : `New ${owner}`} › ${s.title}`, listPath: group.path, keyName: col.key, item, keys, template: group.template }), before: syncKey } };
+    });
+  const form = h('div', { class: 's-editor__form' }, cards.map((c) => c.card));
   form.addEventListener('input', () => (title.textContent = known(item[col.title]) ? item[col.title] : 'New item'));
-  form.addEventListener('change', () => {
-    // Keep the address (#edit=…) in step when the key itself changes (slugs)
-    const k = item[col.key];
-    const want = `#edit=${g}:${encodeURIComponent(k)}`;
-    if (k && location.hash !== want) history.replaceState(null, '', want);
-    // New items get an id from their title once it has one
-    if (String(item[col.key]).startsWith('new-') && col.key !== 'slug' && known(item[col.title])) {
-      item[col.key] = `${slugify(item[col.title]).slice(0, 40)}-${Math.random().toString(36).slice(2, 5)}`;
-      history.replaceState(null, '', `#edit=${g}:${encodeURIComponent(item[col.key])}`);
-    }
-  });
+  form.addEventListener('change', syncKey);
 
   page.root.append(
     h(
@@ -275,5 +348,11 @@ function editor(page, g, index) {
       ? withPreview(form, { title: 'Where this shows on the website', draw: () => ITEM_SKETCHES[page.screen.id](item, group.path) })
       : h('div', { class: 's-editor' }, form)
   );
+  // labels follow the title as it is typed
+  for (const { card, unit } of cards) {
+    const live = savable(page, card, unit);
+    const section = unit.label.split(' › ').pop();
+    form.addEventListener('input', () => (live.label = `${known(item[col.title]) ? item[col.title] : `New ${owner}`} › ${section}`));
+  }
   title.focus();
 }

@@ -16,6 +16,19 @@ export function sectionById(page, id) {
 }
 
 /**
+ * Where a ministry runs: 'all', or the slugs of the locations ticked for it (ministries.json
+ * "branches"; an older entry may still have one "branch"). None or every one ticked = 'all'.
+ * @param {any} m @param {{ slug: string }[]} branches
+ * @returns {'all' | string[]}
+ */
+export function ministryPlaces(m, branches) {
+  const all = branches.map((b) => b.slug);
+  const list = Array.isArray(m.branches) ? m.branches : m.branch && m.branch !== 'all' ? [m.branch] : [];
+  const chosen = all.filter((s) => list.includes(s));
+  return !chosen.length || chosen.length === all.length ? 'all' : chosen;
+}
+
+/**
  * Announcements for display: featured first, then by date (soonest first).
  * @param {import('./types.mjs').Announcement[]} items
  * @param {{ branch?: string, limit?: number }} [opts]

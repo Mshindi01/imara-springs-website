@@ -8,17 +8,18 @@ import { modal } from './dialog.mjs';
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 
 /**
- * "I'd like to serve": a button to the church's ChurchTrac serve form (site.json
- * cta.serve.href, a new tab). Until that link is set it opens a small "coming soon"
- * note instead of linking nowhere (the Give-soon pattern; "dialog" module); without
- * JS the note shows inline.
+ * "I'd like to serve": a button to the church's ChurchTrac link (site.json connectCardUrl,
+ * a new tab): the same link is used for everything people sign up for through ChurchTrac
+ * (decided 2026-12-03). If there were no link it would open a small "coming soon" note
+ * instead of linking nowhere (the Give-soon pattern; "dialog" module).
  * @param {BuildContext} ctx
  * @param {{ id: string, variant?: 'primary' | 'secondary' | 'outline' }} opts  id: unique per page
  */
 export function serveCta(ctx, { id, variant = 'primary' }) {
   const serve = ctx.site.cta.serve;
-  if (isKnown(serve.href)) {
-    return button({ label: serve.label, href: serve.href, external: true, variant, iconName: 'hand-heart' });
+  const href = ctx.site.connectCardUrl;
+  if (isKnown(href)) {
+    return button({ label: serve.label, href, external: true, variant, iconName: 'hand-heart' });
   }
   const dialogId = `serve-soon-${id}`;
   return html`<span class="serve-cta">

@@ -11,7 +11,10 @@
  * Field: { key, label, type, help?, required?, max?, options?, optionsFrom?, shows?, ratio?, fields?, of?, title? }
  *   key       dotted path inside the item / section object ("venue.name", "give.paybill")
  *   type      text · textarea · rich · number · date · datetime · select · switch · link · phone ·
- *             media · youtube · color · file · list · blocks · tags · live
+ *             media · youtube · file · list · blocks · tags · live
+ *   showIf    { key, is }: shown only while another field of the same item has that value
+ * Web addresses (slugs) are never typed: the Studio makes them from the title when an item
+ * is first saved, and they don't change after that (shared links keep working).
  *   shows     where it appears on the public site (for the spec and the "what's showing" panel)
  *   list      { fields } for a list of objects, or { of: 'text' } for a list of plain lines;
  *             title = the field shown as each item's heading
@@ -26,7 +29,7 @@
 
 /** @type {{ id: Role, label: string, text: string }[]} */
 export const ROLES = [
-  { id: 'church', label: 'Church editor', text: 'The whole church: every page and location, approving people, photos and stories, users and settings.' },
+  { id: 'church', label: 'Church editor', text: 'The whole church: every page and location, approving leaders, photos and stories, users and settings.' },
   { id: 'branch', label: 'Branch editor', text: 'One location: its page (services, live, sermons, teams, giving) and its own announcements, updates, events and stories.' },
 ];
 
@@ -177,7 +180,7 @@ export const SCREENS = [
         },
         {
           title: 'Sermons',
-          intro: 'Paste a YouTube link: we fetch the picture and title. Add notes or slides to any sermon.',
+          intro: 'Paste a YouTube link: we fetch the picture and title. Add sermon notes (as a PDF) or a link to any sermon.',
           fields: [
             { key: 'youtube.channelUrl', label: 'YouTube channel link', type: 'link', shows: '"More on YouTube" button' },
             {
@@ -193,16 +196,17 @@ export const SCREENS = [
                 { key: 'date', label: 'Date preached', type: 'date' },
                 {
                   key: 'resources',
-                  label: 'Notes and slides',
+                  label: 'Notes and links',
                   type: 'list',
                   add: 'Add a resource',
                   title: 'title',
-                  template: { title: '', type: 'PDF', description: '', file: null },
+                  template: { title: '', type: 'PDF', description: '', file: null, url: '' },
                   fields: [
                     { key: 'title', label: 'Title', type: 'text', max: 60 },
-                    { key: 'type', label: 'Type', type: 'select', options: ['PDF', 'Slides', 'Audio', 'Link'].map((v) => ({ value: v, label: v })) },
+                    { key: 'type', label: 'What is it?', type: 'select', options: [{ value: 'PDF', label: 'A PDF (sermon notes, a handout)' }, { value: 'Link', label: 'A link (a video or another page)' }] },
                     { key: 'description', label: 'Short description', type: 'textarea', max: 160 },
-                    { key: 'file', label: 'File', type: 'file', accept: 'application/pdf' },
+                    { key: 'file', label: 'PDF file', type: 'file', accept: 'application/pdf', showIf: { key: 'type', is: 'PDF' }, linkHint: 'For a video, choose "A link" above and paste its address.' },
+                    { key: 'url', label: 'Link', type: 'link', showIf: { key: 'type', is: 'Link' }, help: 'e.g. a YouTube video. Opens in a new tab.' },
                   ],
                 },
               ],
@@ -675,7 +679,7 @@ export const SCREENS = [
           label: 'Announcements',
           add: 'Add an announcement',
           preview: '/',
-          template: { id: '', featured: false, title: '', summary: '', date: '', branch: 'all', ministry: null, media: null, link: null, body: [] },
+          template: { id: '', featured: false, title: '', summary: '', date: '', branch: 'all', ministry: null, media: null, body: [] },
         },
         {
           path: 'posts.posts',
@@ -694,7 +698,6 @@ export const SCREENS = [
           title: 'The post',
           fields: [
             { key: 'title', label: 'Title', type: 'text', required: true, max: 80 },
-            { key: 'slug', label: 'Web address', type: 'slug', from: 'title', help: 'The end of the page link: /news/<this>/. Set once; changing it breaks shared links.', only: 'posts.posts' },
             { key: 'summary', label: 'Summary', type: 'textarea', max: 220, only: 'announcements.announcements' },
             { key: 'text', label: 'Summary', type: 'textarea', max: 220, only: 'posts.posts' },
             { key: 'date', label: 'Date', type: 'date', required: true },
@@ -703,7 +706,6 @@ export const SCREENS = [
             { key: 'ministry', label: 'Ministry', type: 'select', optionsFrom: 'ministries', empty: 'No ministry' },
             { key: 'featured', label: 'Feature it (shows first)', type: 'switch', only: 'announcements.announcements' },
             { key: 'media', label: 'Photo or video', type: 'media', ratio: '3:2' },
-            { key: 'link', label: 'Read-more link', type: 'link', only: 'announcements.announcements' },
           ],
         },
         { title: 'The full story', fields: BLOCKS },
@@ -776,20 +778,19 @@ export const SCREENS = [
           path: 'ministries.ministries',
           label: 'Care communities',
           add: 'Add a ministry',
-          template: { slug: '', name: '', kind: '', branch: 'all', summary: '', forWho: '', image: null, featured: false },
+          template: { slug: '', name: '', kind: '', branches: [], summary: '', forWho: '', image: null, featured: false },
         },
       ],
       key: 'slug',
       title: 'name',
-      meta: ['forWho', 'branch'],
+      meta: ['forWho', 'branches'],
       sortable: true,
       sections: [
         {
           title: 'The ministry',
           fields: [
             { key: 'name', label: 'Name', type: 'text', required: true, max: 40 },
-            { key: 'slug', label: 'Short name for links', type: 'slug', from: 'name', help: 'Small letters and dashes, e.g. club-life. Set once.' },
-            { key: 'branch', label: 'Where it meets', type: 'select', optionsFrom: 'branchesAll' },
+            { key: 'branches', label: 'Which locations', type: 'tags', optionsFrom: 'branches', required: true, help: 'Tick every location where it runs. Tick them all for a ministry of the whole church.', shows: 'Ministries page and each ticked location’s page' },
             { key: 'forWho', label: 'Who it’s for', type: 'text', max: 80 },
             { key: 'summary', label: 'Summary', type: 'textarea', max: 240 },
             { key: 'image', label: 'Photo', type: 'media', ratio: '4:3' },
@@ -801,10 +802,10 @@ export const SCREENS = [
   },
   {
     id: 'people',
-    title: 'People',
+    title: 'Leaders',
     group: 'Content',
     icon: 'user-round',
-    intro: 'Pastors and elders. Nobody appears on the website until their photo and words are approved.',
+    intro: 'Our leaders: pastors and elders. Nobody appears on the website until their photo and words are approved.',
     roles: CHURCH,
     kind: 'collection',
     files: ['people'],
@@ -822,7 +823,7 @@ export const SCREENS = [
       sortable: true,
       sections: [
         {
-          title: 'The person',
+          title: 'The leader',
           fields: [
             { key: 'name', label: 'Name as it should appear', type: 'text', required: true, max: 60, help: 'e.g. Pst Muthengi' },
             { key: 'title', label: 'Title', type: 'text', max: 40 },
@@ -854,20 +855,18 @@ export const SCREENS = [
           path: 'stories.stories',
           label: 'Stories',
           add: 'Add a story',
-          template: { slug: '', approved: false, kind: 'Testimony', title: '', summary: '', date: '', branch: 'all', media: null, photo: null, body: [], photos: [], featured: false, permission: { given: false, by: '', date: '' } },
+          template: { slug: '', approved: false, title: '', summary: '', date: '', branch: 'all', media: null, photo: null, body: [], photos: [], featured: false, permission: { given: false, by: '', date: '' } },
         },
       ],
       key: 'slug',
       title: 'title',
-      meta: ['kind', 'date'],
+      meta: ['date', 'branch'],
       search: true,
       sections: [
         {
           title: 'The story',
           fields: [
             { key: 'title', label: 'Title', type: 'text', required: true, max: 80 },
-            { key: 'slug', label: 'Web address', type: 'slug', from: 'title', help: '/stories/<this>/' },
-            { key: 'kind', label: 'Kind of story', type: 'select', options: ['Testimony', 'Baptism', 'Answered prayer', 'Serving', 'Kids church'].map((v) => ({ value: v, label: v })) },
             { key: 'summary', label: 'Summary', type: 'textarea', max: 220 },
             { key: 'date', label: 'Date', type: 'date' },
             { key: 'branch', label: 'Location', type: 'select', optionsFrom: 'branchesAll' },
@@ -955,8 +954,7 @@ export const SCREENS = [
         title: 'Links',
         path: 'site',
         fields: [
-          { key: 'connectCardUrl', label: 'Connect card link (ChurchTrac)', type: 'link', required: true, shows: 'Get Connected (I’m New page)' },
-          { key: 'cta.serve.href', label: '"I’d like to serve" link', type: 'link', help: 'The ChurchTrac serve form. Empty = "coming soon" message.' },
+          { key: 'connectCardUrl', label: 'ChurchTrac link', type: 'link', required: true, help: 'One link for everything people sign up for through ChurchTrac: the connect card, serving in a ministry, joining a care group.', shows: 'The connect card on the I’m New page, and every "I’d like to serve" button (Home, Ministries)' },
         ],
       },
       {

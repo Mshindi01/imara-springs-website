@@ -10,7 +10,7 @@
 | Lead pastors | **Pst Aluma** and **Pst Muthengi** |
 | Branches | **ImaraLIFE · SyokimauLIFE · EmbakasiLIFE · NarokLIFE** |
 | Family institutions | **Kisima Christian School**: https://www.kisimalife.co.ke/ · **Compassion Ministries**: website `[CONFIRM link]` |
-| Connect card (ChurchTrac) | https://imarasprings.churchtrac.com/card/45 (used **only** on `/im-new/`) |
+| ChurchTrac link | https://imarasprings.churchtrac.com/card/45: the connect card on `/im-new/`, and every other ChurchTrac sign-up ("I'd like to serve"…), decided 2026-12-03 |
 | Pillars | **Connect · Follow · Belong · Grow · Go** (`[CONFIRM]` order + one-line meaning of each from the pastors) |
 
 ## 2. Navigation
@@ -30,7 +30,7 @@
 5. **"New here?" band.**
 6. **What's happening:** 1 featured + 2 announcements (sample data labelled "from ChurchTrac" until Part C) + "Full calendar →".
 7. **Missed Sunday?** (deep band): "Every branch shares its own messages" + 4 branch buttons → `/locations/<slug>/#sermons`.
-8. **Our ministries** carousel, with **I'd like to serve** (→ ChurchTrac, `[CONFIRM]` link) (Children, Youth, Women, Men, Worship, Couples & Family: `[CONFIRM list]`).
+8. **Our ministries** carousel, with **I'd like to serve** (→ the ChurchTrac link) (Children, Youth, Women, Men, Worship, Couples & Family: `[CONFIRM list]`).
 9. **One church. Many homes.:** 4 location cards + the Kisima & Compassion stand-out cards.
 10. **Stories of changed lives:** a short intro + a socials grid (click-to-load embeds later).
 11. ~~Stay in the loop newsletter form~~ Removed (2026-11-23): the closing **Get Connected** call to action leads to I'm New, which already has the newsletter ("Get the welcome emails").

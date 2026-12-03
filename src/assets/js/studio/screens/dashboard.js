@@ -58,7 +58,7 @@ export function render(page) {
       { class: 's-how__steps', role: 'list' },
       h('li', {}, h('b', { text: 'Open a screen' }), ' from the menu, or a button below.'),
       h('li', {}, h('b', { text: 'Change words, photos and links.' }), ' The sketch beside the form shows where each one appears.'),
-      h('li', {}, h('b', { text: 'Press Save draft.' }), ' In this practice version nothing reaches the website.')
+      h('li', {}, h('b', { text: 'Save each section when you’re happy with it.' }), ' A section with changes says “Changed, not saved yet”. In this practice version nothing reaches the website.')
     )
   );
 
@@ -203,7 +203,7 @@ export function render(page) {
                 { class: 's-recent', role: 'list' },
                 recent.map((r) => h('li', {}, h('a', { href: link(r.screen) }, screenById(r.screen)?.title ?? r.label), h('span', { text: ` saved by ${r.by}, ${when(r.at)}` })))
               )
-            : h('p', { class: 's-field__help', text: 'Nothing saved on this device yet. Each time you press Save draft, it is listed here.' }),
+            : h('p', { class: 's-field__help', text: 'Nothing saved on this device yet. Each time you save, it is listed here.' }),
           recent.length ? h('a', { class: 's-link', href: link('history-log') }, 'See every change', icon('chevron-right')) : null
         )
       )

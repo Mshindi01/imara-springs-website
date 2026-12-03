@@ -4,6 +4,15 @@
 
 ## Done
 
+### C1: save per section, Remove beside Edit, simpler fields (2026-12-03)
+- **Save per section** (`studio/units.js`): the store keeps the last saved version beside the work (`store.savedData()`, `commit()`); every section (form sections, each collection item's sections, each Home section, Users, each photo's permission) shows **Changed, not saved yet**, marks its changed fields, and has its own **Save** button. The top **Save draft** is gone; a sticky **Save all sections** bar (with Undo all) appears at the bottom only while something isn't saved (Ctrl/⌘ + S = save all).
+- **Remove beside Edit** in every list (asks, then saves at once → Recently removed). Moving items (lists, Home sections, pillars) and importing events also save at once.
+- **No slugs typed:** the web-address fields are gone (posts, ministries, stories); the Studio makes them from the title until the first save, unique, and never changes them after.
+- **Ministries:** `branch` → `branches` (checkboxes; none or all = the whole church; `ministryPlaces()` in `lib/data.mjs`, used by /ministries/, the ministry grid and the branch pages). Data migrated (all eight: all four locations).
+- **Leaders** (the People screen's new name). **Stories:** no "kind of story". **Announcements:** no read-more link (field and `link` data removed).
+- **Sermon resources:** PDF or Link only (Slides and Audio gone); picking a non-PDF file explains it isn't supported and to convert to PDF; a Link shows a link field (`showIf` in the field kit).
+- **One ChurchTrac link:** `serveCta()` opens `site.connectCardUrl`; `cta.serve.href` removed (one `[CONFIRM]` fewer); `check.mjs` no longer limits ChurchTrac links to certain pages. Settings has one "ChurchTrac link" field.
+
 ### C1: two kinds of user, the activity log, no theme screen (2026-12-03)
 - **Only two roles** (the church's decision): **Church editor** (everything: approvals, users, settings) and **Branch editor** (their own location: its page and its own announcements, updates, events and stories; the location choice is fixed to theirs). Removed: editor, ministry editor, approver, and the ministries' "who may post updates" list. Old drafts with an old role go back to sign-in.
 - **Activity log** on Users & roles: every sign-in, save, removal, put-back and go-back with who (name, role, location), when, the screen and what changed; filter by person or action (`store.activity()`, latest 300). In C2: the audit_log table.

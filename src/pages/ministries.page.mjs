@@ -5,13 +5,13 @@
  * this month's ministry events with a full-calendar modal (partials/calendar-reel.mjs).
  * Until the list is confirmed
  * the suggested names show, tagged "To be confirmed" (nothing invented).
- * Every ministry is tagged with its location (ministries.json "branch": a slug or
+ * Every ministry is tagged with its locations (ministries.json "branches": the slugs ticked; none or
  * "all"); the same entry also appears on that branch's page. Location chips filter
  * the ministries and the ministry updates (posts.json; a CMS post type in Part C).
  */
 import { html } from '../lib/html.mjs';
 import { slugify, stripDraft } from '../lib/format.mjs';
-import { upcomingEvents } from '../lib/data.mjs';
+import { upcomingEvents, ministryPlaces } from '../lib/data.mjs';
 import { icon } from '../partials/icon.mjs';
 import { arrowLink } from '../partials/button.mjs';
 import { img } from '../partials/figure.mjs';
@@ -43,6 +43,10 @@ export function render(ctx) {
   const featured = items.filter((m) => m.featured).length ? items.filter((m) => m.featured) : items.slice(0, 4);
   const posts = [...ctx.data.posts.posts].sort((a, b) => b.date.localeCompare(a.date));
   const branchName = (/** @type {string} */ slug) => ctx.data.locations.branches.find((b) => b.slug === slug)?.name ?? 'All locations';
+  const placesOf = (/** @type {any} */ m) => {
+    const at = ministryPlaces(m, ctx.data.locations.branches);
+    return at === 'all' ? ['all'] : at;
+  };
   const calendar = upcomingEvents(ctx.data.events.events, { type: 'ministry' });
 
   return html`${pageHero({
@@ -64,7 +68,7 @@ export function render(ctx) {
               <div class="ministry-slide__text stack">
                 <p class="ministry-slide__chips">
                   ${m.sample && sampleLabels() ? html`<span class="chip chip--sample">Sample</span>` : m.note ? html`<span class="chip chip--sample">${m.note}</span>` : ''}
-                  ${m.branch ? html`<span class="chip chip--place">${icon('map-pin')}${branchName(m.branch)}</span>` : ''}
+                  ${m.slug && !m.note ? placesOf(m).map((slug) => html`<span class="chip chip--place">${icon('map-pin')}${branchName(slug)}</span>`) : ''}
                 </p>
                 <h3 class="ministry-slide__title">${m.name}</h3>
                 <p>${stripDraft(m.summary)}</p>

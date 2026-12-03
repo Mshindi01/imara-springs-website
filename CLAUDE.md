@@ -13,7 +13,7 @@
 
 The website for **Imara Springs Life Chapel**: **one unified church with multiple branches** (ImaraLIFE, SyokimauLIFE, EmbakasiLIFE, NarokLIFE), plus Kisima Christian School and Compassion Ministries, which have their own websites. Lead pastors: **Pst Muthengi and Pst Aluma** (always in this order). Logo tagline: **Fervent · Faithful · Fearless**.
 
-**The strongest CTA on every page is "Get Connected"**, which goes to the **I'm New page** (`/im-new/`). The ChurchTrac connect card (`https://imarasprings.churchtrac.com/card/45`) lives **inside** that page. **Give** is the second CTA. Sermons, giving and the Dream Team live **on each branch's page**.
+**The strongest CTA on every page is "Get Connected"**, which goes to the **I'm New page** (`/im-new/`). The ChurchTrac connect card (`https://imarasprings.churchtrac.com/card/45`) lives **inside** that page; the same ChurchTrac link (`site.json` `connectCardUrl`) is used for every other ChurchTrac sign-up too, e.g. "I'd like to serve" (decided 2026-12-03), so ChurchTrac links may appear on any page, but **Get Connected** buttons always go to `/im-new/`. **Give** is the second CTA. Sermons, giving and the Dream Team live **on each branch's page**.
 
 ## 2. Current part: **Part C1, the Studio prototype** (on top of the Part A static site)
 
