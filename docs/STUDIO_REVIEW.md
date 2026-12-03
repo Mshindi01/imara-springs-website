@@ -29,6 +29,9 @@ Each step lists what to show, what to let them try, and the questions to ask. No
 | 12 | **Resources** | Add a PDF (only the name is kept in the prototype). | Which documents, and who keeps them up to date? |
 | 13 | **Giving** | Paybill for each location, account words, the M-Pesa steps, bank/cheque details, "Why we give". No online payments. | Are the account words right ("Purpose / Tithe / Offering / Support / BYC")? Is BYC now the Nehemiah Project? |
 | 14 | **About** | Who we are, rallying call, values, Vision 2030, Statement of Faith points. | Is the wording final? |
+| 14a | **I'm New page** | Change the welcome words; move a "What to expect" slide; edit the connect card button words. | Is the Karibu welcome final? Are the first-Sunday steps right for every location? |
+| 14b | **Sermons page** | Edit the headline; look at "When a location is live" (it shows only while someone has pressed Go live). | Anything else visitors should know before choosing a location? |
+| 14c | **Privacy page** (Admin only) | The promises list and who to contact about personal data. | Who is the contact for personal data? Is the Data Protection Policy ready to upload? |
 | 15 | **Theme of the year** | Change the accent colour: the home page preview changes. Make "Deep" pale and watch the checks turn red and **Save draft** refuse. Past themes, "Switch on a date". | What is the 2027 theme name and its colours? Do you want next year's theme ready early? |
 | 16 | **Photos & media** | Every picture and where it's used; record **who is in it**, **permission**, **children in it**. | Who checks photo permission? |
 | 17 | **Users & roles** | The role table; invite someone (mock). | Who are the first users and their roles? |
@@ -62,6 +65,9 @@ When the client is happy with every screen, tick it here. After that, `docs/STUD
 | Resources |  |
 | Giving |  |
 | About |  |
+| I'm New page |  |
+| Sermons page |  |
+| Privacy page |  |
 | Theme of the year |  |
 | Photos & media |  |
 | Users & roles |  |

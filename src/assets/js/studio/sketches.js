@@ -296,8 +296,93 @@ function settingsPage(focus) {
   );
 }
 
+/** /im-new/ @param {string | null} focus */
+function imNewPage(focus) {
+  const n = store.get('imnew') ?? {};
+  const slides = n.firstSunday?.slides ?? [];
+  void focus;
+  return frame(
+    '/im-new/',
+    sec(
+      'The welcome',
+      { cls: 'mp__sec--soft' },
+      h('span', { class: 'mp__event' }, h('span', { class: ['mp__pic', 'mp__pic--round', !n.hero?.image && 'mp__pic--none'], 'data-part': 'imnew.hero|image', text: n.hero?.image ? 'Photo' : 'No photo' }), h('span', { class: 'mp__body' }, P('imnew.hero|eyebrow', 'eyebrow', n.hero?.eyebrow), P('imnew.hero|title', 'title', n.hero?.title))),
+      P('imnew.hero|welcome', 'text', n.hero?.welcome, 140),
+      P('imnew.hero|signature', 'script', n.hero?.signature)
+    ),
+    slides.length
+      ? sec(
+          n.firstSunday?.title ?? 'What to expect',
+          {},
+          P('imnew.firstSunday|title', 'title', n.firstSunday?.title),
+          h(
+            'span',
+            { class: 'mp__slides', 'data-part': 'imnew.firstSunday|slides' },
+            slides.map((/** @type {any} */ s) => h('span', { class: 'mp__card' }, h('b', { text: cut(s.eyebrow, 20) }), cut(s.title, 40), s.button ? h('span', { class: 'mp__pill mp__pill--main', text: cut(s.button, 20) }) : null))
+          )
+        )
+      : sec('What to expect', { hidden: 'add a slide', part: 'imnew.firstSunday|slides imnew.firstSunday|title' }),
+    sec(
+      n.connect?.title ?? 'Say hello',
+      {},
+      P('imnew.connect|title', 'title', n.connect?.title),
+      h('span', { class: 'mp__card' }, h('b', { 'data-part': 'imnew.connect|card.title', text: cut(n.connect?.card?.title, 40) }), h('span', { 'data-part': 'imnew.connect|card.text', text: cut(n.connect?.card?.text, 90) })),
+      pill('imnew.connect|card.button', n.connect?.card?.button, { main: true }),
+      P('imnew.connect|card.note', 'note', n.connect?.card?.note)
+    ),
+    sec('Find your nearest location', {}, P('imnew.locations|title', 'title', n.locations?.title), P('imnew.locations|text', 'text', n.locations?.text), h('span', { class: 'mp__cards' }, (store.get('locations.branches') ?? []).map(() => h('i'))))
+  );
+}
+
+/** /sermons/ @param {string | null} focus */
+function sermonsPage(focus) {
+  const s = store.get('sermons') ?? {};
+  const branches = store.get('locations.branches') ?? [];
+  const live = branches.filter((/** @type {any} */ b) => youtubeId(b.live?.url));
+  const forced = focus?.startsWith('sermons.live|');
+  void focus;
+  return frame(
+    '/sermons/',
+    live.length || forced
+      ? sec(live.length ? 'Join us live (showing now)' : 'Join us live (shows only while a location is live)', { cls: 'mp__sec--live' }, P('sermons.live|eyebrow', 'eyebrow', s.live?.eyebrow), P('sermons.live|title', 'title', s.live?.title), P('sermons.live|text', 'text', s.live?.text))
+      : sec('Join us live', { hidden: 'shows only while a location is live', part: 'sermons.live|eyebrow sermons.live|title sermons.live|text' }),
+    sec(
+      'Top of the page',
+      { cls: 'mp__sec--hero' },
+      P('sermons|eyebrow', 'eyebrow', s.eyebrow),
+      P('sermons|title', 'title', s.title),
+      P('sermons|text', 'text', s.text)
+    ),
+    sec(
+      'A card for each location',
+      {},
+      h(
+        'span',
+        { class: 'mp__cards mp__cards--labels' },
+        branches.map((/** @type {any} */ b) => h('i', { text: cut(b.name, 14) }))
+      ),
+      row(null, branches.slice(0, 2).map(() => pill('sermons|cardMore', s.cardMore)))
+    )
+  );
+}
+
+/** /privacy/ @param {string | null} focus */
+function privacyPage(focus) {
+  const p = store.get('privacy') ?? {};
+  void focus;
+  return frame(
+    '/privacy/',
+    sec('Top of the page', { cls: 'mp__sec--hero' }, P('privacy.hero|title', 'title', p.hero?.title), P('privacy.hero|lead', 'text', p.hero?.lead), P('privacy|updated', 'eyebrow', p.updated ? `Updated ${date(p.updated)}` : '')),
+    sec('The promises', {}, list('privacy|points', (p.points ?? []).map((/** @type {any} */ x) => x.title))),
+    sec('Questions about your data', { cls: 'mp__sec--soft' }, P('privacy|contact', 'text', known(p.contact) ? p.contact : 'Who to contact (still to confirm)'), p.policyResource ? pill('privacy|policyResource', 'Read the Data Protection Policy') : null)
+  );
+}
+
 /** @type {Record<string, { title: string, draw: (focus: string | null) => HTMLElement }>} */
 export const FORM_SKETCHES = {
+  imnew: { title: 'The I’m New page', draw: imNewPage },
+  sermons: { title: 'The Sermons page', draw: sermonsPage },
+  privacy: { title: 'The Privacy page', draw: privacyPage },
   about: { title: 'The About page', draw: aboutPage },
   giving: { title: 'The Give page', draw: givePage },
   settings: { title: 'Where these show', draw: settingsPage },

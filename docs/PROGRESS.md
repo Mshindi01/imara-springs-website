@@ -4,6 +4,9 @@
 
 ## Done
 
+### C1: screens for I'm New, Sermons and Privacy (2026-12-03)
+- Three new form screens with live sketches: **I'm New page** (welcome, first-Sunday slides, connect card, nearest location), **Sermons page** (headline, card button words, the "Join us live" words) and **Privacy page** (Admin only: the promises, who to contact, the policy document). Every public page now has a Studio screen; Photos & media's "Used in" links to them. 23 screens in `docs/STUDIO_SPEC.md`.
+
 ### C1: clearer Dashboard and Photos & media (2026-12-03)
 - **Dashboard:** "how the Studio works" in three steps; **your locations at a glance** (a bar per location: how many of its 8 page sections show, what it's waiting for, live now, Edit button); **things to do** grouped as To approve / To fill in / Coming up, each with why it matters and a button to the right screen; quick actions with a line each; recent changes link to their screen.
 - **Photos & media:** counts at the top (placeholders still to replace, photos without permission, real photos, videos), a legend of what each kind means, filter buttons with counts, and on each card **"Used in"** links straight to the screen and item that uses it (`links.js`), a Permission box for real photos, and a plain note for placeholders and videos. Placeholder drawings stored as paths now count as placeholders, not photos.

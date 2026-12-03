@@ -35,6 +35,9 @@
 | Locations | yes | yes | yes |  |  |
 | Pillars | yes | yes |  |  |  |
 | About | yes | yes |  |  |  |
+| I’m New page | yes | yes |  |  |  |
+| Sermons page | yes | yes |  |  |  |
+| Privacy page | yes |  |  |  |  |
 | Our story | yes | yes |  |  |  |
 | Giving | yes | yes |  |  |  |
 | Announcements & updates | yes | yes | yes | yes | yes |
@@ -270,6 +273,104 @@ Who we are, our rallying call, our values, Vision 2030 and what we believe.
 |---|---|---|---|---|---|---|
 | What we believe (short points) | `about.faith.summary[]` | List (add, remove, reorder) |  | each: Long text | Admin, Editor |  |
 | Full document | `about.faith.resource` | Choice |  | from resources | Admin, Editor |  |
+
+### I’m New page (`/studio/imnew/`)
+
+The page every "Get Connected" button opens: the welcome, what to expect on a first Sunday, and the connect card.
+
+- **Who sees it:** Admin, Editor
+- **Edits:** `src/data/imnew.json`
+- **Preview:** `/im-new/`
+
+**The welcome**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Small heading | `imnew.hero.eyebrow` | Short text |  | ≤ 40 chars | Admin, Editor | Small capitals above the headline |
+| Headline | `imnew.hero.title` | Short text |  | ≤ 60 chars | Admin, Editor | The big words at the top |
+| Welcome words | `imnew.hero.welcome` | Long text |  | ≤ 600 chars | Admin, Editor | The welcome paragraph |
+| Signed | `imnew.hero.signature` | Short text |  | ≤ 60 chars | Admin, Editor | Under the welcome, in handwriting |
+| Photo | `imnew.hero.image` | Photo (cropped + compressed) or YouTube video |  | shape 1:1; photo only | Admin, Editor | The round photo beside the welcome |
+
+**Your first Sunday**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Heading | `imnew.firstSunday.title` | Short text |  | ≤ 50 chars | Admin, Editor | Above the slides |
+| Slides | `imnew.firstSunday.slides[]` | List (add, remove, reorder) |  |  | Admin, Editor | The "What to expect" slides |
+| &nbsp;&nbsp;↳ Step | `imnew.firstSunday.slides[].eyebrow` | Short text |  | ≤ 30 chars | Admin, Editor | Small capitals on the slide |
+| &nbsp;&nbsp;↳ Slide headline | `imnew.firstSunday.slides[].title` | Short text |  | ≤ 60 chars | Admin, Editor |  |
+| &nbsp;&nbsp;↳ Words | `imnew.firstSunday.slides[].text` | Long text |  | ≤ 300 chars | Admin, Editor |  |
+| &nbsp;&nbsp;↳ Photo | `imnew.firstSunday.slides[].image` | Photo (cropped + compressed) or YouTube video |  | shape 4:3; photo only | Admin, Editor |  |
+| &nbsp;&nbsp;↳ Button words (last slide) | `imnew.firstSunday.slides[].button` | Short text |  | ≤ 30 chars | Admin, Editor |  |
+
+**The connect card**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Heading | `imnew.connect.title` | Short text |  | ≤ 40 chars | Admin, Editor | Above the card |
+| Card title | `imnew.connect.card.title` | Short text |  | ≤ 50 chars | Admin, Editor |  |
+| Card words | `imnew.connect.card.text` | Long text |  | ≤ 240 chars | Admin, Editor |  |
+| Button words | `imnew.connect.card.button` | Short text |  | ≤ 30 chars | Admin, Editor | The main green button |
+| Small note | `imnew.connect.card.note` | Short text |  | ≤ 80 chars | Admin, Editor | Under the button |
+
+**Find your nearest location**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Heading | `imnew.locations.title` | Short text |  | ≤ 50 chars | Admin, Editor |  |
+| Line under it | `imnew.locations.text` | Short text |  | ≤ 80 chars | Admin, Editor |  |
+
+### Sermons page (`/studio/sermons/`)
+
+The words on the Sermons page. The sermons themselves are added on each location’s screen.
+
+- **Who sees it:** Admin, Editor
+- **Edits:** `src/data/sermons.json`
+- **Preview:** `/sermons/`
+
+**Top of the page**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Small heading | `sermons.eyebrow` | Short text |  | ≤ 30 chars | Admin, Editor | Small capitals above the headline |
+| Headline | `sermons.title` | Short text |  | ≤ 70 chars | Admin, Editor | The big words at the top |
+| Line under it | `sermons.text` | Long text |  | ≤ 200 chars | Admin, Editor |  |
+| Words on each location’s button | `sermons.cardMore` | Short text |  | ≤ 30 chars | Admin, Editor | The button on each location card |
+
+**When a location is live**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Small heading | `sermons.live.eyebrow` | Short text |  | ≤ 20 chars | Admin, Editor |  |
+| Headline | `sermons.live.title` | Short text |  | ≤ 40 chars | Admin, Editor |  |
+| Line under it | `sermons.live.text` | Long text |  | ≤ 200 chars | Admin, Editor |  |
+
+### Privacy page (`/studio/privacy/`)
+
+How the website handles privacy, in plain words. Change it only when what the website does changes.
+
+- **Who sees it:** Admin
+- **Edits:** `src/data/privacy.json`
+- **Preview:** `/privacy/`
+
+**Top of the page**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Headline | `privacy.hero.title` | Short text |  | ≤ 60 chars | Admin |  |
+| Opening line | `privacy.hero.lead` | Long text |  | ≤ 240 chars | Admin |  |
+
+**The promises**
+
+| Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
+|---|---|---|---|---|---|---|
+| Last updated | `privacy.updated` | Date |  |  | Admin | Under the headline |
+| Points | `privacy.points[]` | List (add, remove, reorder) |  |  | Admin | The list of promises |
+| &nbsp;&nbsp;↳ Point | `privacy.points[].title` | Short text |  | ≤ 60 chars | Admin |  |
+| &nbsp;&nbsp;↳ Explanation | `privacy.points[].text` | Long text |  | ≤ 320 chars | Admin |  |
+| Who to contact about personal data | `privacy.contact` | Long text |  | ≤ 240 chars | Admin | At the end of the page |
+| Data Protection Policy document | `privacy.policyResource` | Choice |  | from resources | Admin |  |
 
 ### Our story (`/studio/history/`)
 

@@ -873,3 +873,6 @@ a.s-cardrow__title:hover { color: var(--blue); text-decoration: underline; }
 .s-mediagrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
 .s-mediacard .s-media__pic { aspect-ratio: 16 / 7; }
 .s-media-summary { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.mp__pic--round { width: 40px; min-height: 40px; border-radius: 50%; }
+.mp__slides { display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 4px; width: 100%; overflow: hidden; }
+.mp__slides .mp__card { align-content: start; }
