@@ -6,14 +6,14 @@
 |---|---|---|---|
 | **A: Website draft** | Netlify | Every page, the pillars circle, our own animations, data-driven content, the theme of the year | A1–A6 |
 | **B: Client rounds** | Netlify | Feedback → changes → redeploy, until sign-off | repeatable |
-| **C: cPanel + CMS** | cPanel (PHP + MySQL) | Studio CMS (incl. a yearly palette editor), ChurchTrac announcements, newsletter, giving (provider TBD), forms, optional poster maker | C1–C7 |
+| **C: CMS** | C1 Netlify (HTML prototype) → C2 cPanel (PHP + MySQL) | The Studio CMS (incl. the theme-of-the-year editor), giving shown as "how to give" (no payment providers), optional ChurchTrac import | C1, C2 |
 
 ```
 A1 Foundations ─► A2 Design system & motion ─► A3 Home ─► A4 Pillars, Locations & Watch
    ─► A5 I'm New, Give, About, People, Resources, Ministries, Events, Stories ─► A6 Polish & client kit  ⏸
 Part B rounds (repeat) ─► sign-off
-C1 PHP migration ─► C2 Studio CMS + theme editor ─► C3 ChurchTrac & events ─► C4 Newsletter
-   ─► C5 Giving ─► C6 Poster maker (optional) ─► C7 Launch on cPanel
+C1 Studio prototype in plain HTML on Netlify ─► client review rounds ─► sign-off
+C2 PHP + MySQL on cPanel: Gate 1 tables review ─► Gate 2 sign-in review ─► build ─► launch
 ```
 
 ## Part A (now)
@@ -42,7 +42,7 @@ C1 PHP migration ─► C2 Studio CMS + theme editor ─► C3 ChurchTrac & even
 - [ ] Domain
 
 ## Part C (later)
-See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify breaks nothing. `src/data/*.json` seeds the database.
+Two prompts in `imara-springs-plan/prompts/part-c-cpanel/`: **C1** builds the whole Studio as a clickable HTML prototype on Netlify for client review; **C2** builds it for real in PHP + MySQL on cPanel, after Dennis reviews the database tables and the sign-in design. See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify breaks nothing. `src/data/*.json` seeds the database.
 
 **Ministry updates (a small blog), planned for C2** (requested in round 1; Part A has the layout with sample posts in `src/data/posts.json`):
 - A ministry or branch leader writes an **update**: a title, a few words, **one or two photos** (resized and EXIF-stripped on upload) and optional **YouTube links** (shown as click-to-load players).
@@ -51,10 +51,10 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 - Data: a `posts` table (id, title, body, date, branch, ministry, status, author) + `post_photos` + `post_videos`; `bin/import-part-a.php` imports `posts.json` (samples are skipped).
 - Later, optionally: a page per update (`/ministries/updates/<slug>/`) and an RSS feed.
 
-**Phase 1 requests (2026-12-01), for the CMS (C2/C3):**
+**Phase 1 requests (2026-12-01), for the CMS:**
 - **Every media slot is "Photo or YouTube video".** The editor offers both: upload a photo, or paste a YouTube link (the thumbnail is fetched and stored on our server automatically; the video plays silently in the background after visitor consent).
 - **Upload with crop preview, everywhere a photo goes in.** Each slot has a fixed shape (hero 16:9, cards 3:2 / 16:9, leader 5:4, round avatars 1:1, article images free). The cropper is locked to that shape and shows a live preview of the result on desktop and phone, with a focal point for responsive crops; the server makes the srcset sizes in WebP/AVIF and strips EXIF/GPS. The admin sees exactly what goes on the site before saving.
-- **Events from Excel:** an **Import** button takes an .xlsx/.csv (a downloadable template: title, date, start, end, branch, ministry, venue, summary, image). It maps the columns, flags errors and duplicates, then opens a **review screen** where each row can be edited one by one, and posted one at a time or all together. The same screen works for ChurchTrac imports (C3).
+- **Events from Excel:** an **Import** button takes an .xlsx/.csv (a downloadable template: title, date, start, end, branch, ministry, venue, summary, image). It maps the columns, flags errors and duplicates, then opens a **review screen** where each row can be edited one by one, and posted one at a time or all together. The same screen works for ChurchTrac imports.
 - **Articles (news):** one post type for announcements and ministry updates: title, summary, media, branch + ministry tags, and a **block editor** (paragraph · image with caption · YouTube), plus an optional gallery; publish now or schedule. Each post gets `/news/<slug>/`.
 - **Metrics ("Numbers speak"):** add, remove and reorder items (value, prefix/suffix, label, line of text) and the section media; 1, 2 or 3 items lay themselves out.
 - **Sermons:** link (thumbnail fetched), title, date, and **resources** (upload a file or paste a link; title, type, description), shown in the sermon's resources modal.

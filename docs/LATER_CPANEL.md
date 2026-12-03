@@ -5,11 +5,15 @@
 ## Stack
 PHP 8.1+ (no framework, no Composer), MySQL via PDO, vanilla-JS Studio, cPanel Cron Jobs, PHPMailer (vendored) for email. The same front-end CSS/JS and our own motion modules. The app lives outside `public_html`. Security baseline: prepared statements, escaping, CSRF, hashed passwords + throttling, an HTML allow-list sanitizer, GD re-encoding of uploads (strips EXIF/GPS), rate limits + honeypots, a CSP, and secrets outside the web root.
 
-## Phases
-- **C1: PHP migration:** a front controller, migrations, the installer, the 1:1 template port, and `bin/import-part-a.php` (JSON → DB). A visual diff check against the static build.
-- **C2: Studio CMS:** plain-language, big-button editing for Home sections, pages, pillars, locations (times, pastors, Dream Team, sermons channel, the **"We're live" link** with Go live / End live and an auto-expiry; see ROADMAP "Live services"), ministries (each tagged with its location), people (lead pastors, elders, executive pastors per branch: title, short word, full story, photo approval), **ministry updates** (text, one or two photos, YouTube links, tagged by location and ministry; see ROADMAP "Ministry updates"), resources (PDF uploads), stories, and photos (with consent fields). Every photo upload has a **crop preview locked to its slot** (desktop + phone preview, focal point); every media slot accepts a photo **or** a YouTube link; articles use a block editor; metrics, sermon resources and the serve link are editable (see ROADMAP "Phase 1 requests"). Autosave, previews, revisions, "Recently removed". **Theme of the year editor:** pick accent/deep/sky colours with **live preview** and an **automatic contrast check** (blocks unreadable combinations), set the theme name, hero image and tagline, schedule the switch date, and keep previous years' themes to restore. Roles: admin, editor, branch editor (only their branch), ministry editor (updates for their ministry at their branch). **Cookie consent** only if analytics are added.
-- **C3: ChurchTrac & events:** pull announcements/events from ChurchTrac (decide by what their account offers: iCal/RSS feed → cron import, public calendar embed (click-to-load), or API). Featured flags, per-branch filtering, fallback to manual entries in the Studio, and **bulk import from Excel/CSV** with a row-by-row review screen before posting.
-- **C4: Newsletter:** use the chosen tool's embed restyled to match, *or* our own double-opt-in + batched cron sending (as in our other cPanel builds). A welcome series for new people.
-- **C5: Giving:** with the chosen provider (**PesaPal**, **Flutterwave** or **Stripe**): per-branch giving (fund + branch), one-off and recurring, webhooks verified + idempotent, receipts, and Studio reporting by branch/fund. Paybill/Till details per branch only if the client wants them shown.
-- **C6: Poster maker (optional):** a staff-only tool for standardised publications: templates (announcement, event, sermon series) in the theme-of-year colours, edit text/photo, export PNG/JPG via canvas. A template library is editable yearly.
-- **C7: Launch:** a security review, the cPanel deploy guide, the DNS move from Netlify, backups, a staff handover, and a usability session.
+## Phases (two prompts, decided 2026-12-03)
+- **C1: Studio prototype** (`prompts/part-c-cpanel/C1-studio-prototype.md`): every Studio screen built in plain HTML/CSS/JS inside this project and deployed to **Netlify**. It uses the real data from `src/data/` and saves drafts only in the browser. The client reviews it in rounds until every screen is signed off, and `docs/STUDIO_SPEC.md` (every field of every screen) becomes the spec for C2.
+- **C2: PHP + MySQL on cPanel** (`prompts/part-c-cpanel/C2-php-cpanel.md`):
+  - **Gate 1:** `docs/DB_SCHEMA.md` (normalised to 3NF, ER diagram, JSON → table mapping), reviewed by Dennis before any migration.
+  - **Gate 2:** `docs/AUTH_DESIGN.md` (native PHP sessions + password hashing, roles as data, optional TOTP), reviewed by Dennis.
+  - **Then:** the foundation, migrations, the importer, a 1:1 port of the public site (same URLs), auth, the Studio wired to the database, optional ChurchTrac import, and the launch on cPanel (security review, deploy guide, DNS move, backups, handover).
+
+**Out of scope now:**
+- payment providers and online payment processing (giving = paybills, bank details and how-to steps, edited in the Studio);
+- social media feeds;
+- the newsletter, unless the church asks;
+- the poster maker, a separate optional project later.

@@ -19,7 +19,7 @@ imara-springs-plan/
     ├── part-a-website/   A1 foundations · A2 design system & motion · A3 home
     │                     A4 pillars, locations & watch · A5 I'm New, give, about & more · A6 polish ⏸
     ├── part-b-client-rounds/   feedback-round.md · brand-assets.md
-    └── part-c-cpanel/          C-phases.md (C1–C7)
+    └── part-c-cpanel/          C1-studio-prototype.md (HTML Studio on Netlify) · C2-php-cpanel.md (PHP + MySQL, two review gates)
 ```
 
 ## What's locked in (from the approved sketch)
@@ -28,7 +28,7 @@ imara-springs-plan/
 - **Branch pages** hold the sermons (one YouTube channel each), Give to <branch>, pastors, the Dream Team (hidden when empty) and announcements. `/watch/` is a branch chooser.
 - **Motion:** all our own, with no libraries. Handwriting **writes itself on** (the tagline, signatures, pillar taglines), key headlines **read out** word by word, and everything uses gentle ease-in-out curves.
 - **Theme of the year:** one `theme.json` now, a CMS screen with live preview + contrast check in Part C.
-- **Not yet:** payment providers, paybills, the poster maker, the ChurchTrac feed, the newsletter backend. **Never:** WhatsApp group links.
+- **Giving** is "how to give": paybills, bank details and steps. **No payment providers.** **Never:** WhatsApp group links.
 
 ## How to run it
 1. Create the GitHub repo (public), clone it, and copy in `CLAUDE.md` + `docs/`.
@@ -36,7 +36,7 @@ imara-springs-plan/
 3. Push yourself, then Settings → Pages → Source: **GitHub Actions**.
 4. `/clear` → A2 → A3 → A4 → A5 → A6, pushing after each. **Stop after A6** and share the link + `docs/CLIENT_NOTES.md`.
 5. Client feedback → `part-b-client-rounds/feedback-round.md` (repeat). Logo files/photos → `brand-assets.md`.
-6. When the sign-off checklist in ROADMAP is done → Part C.
+6. When the sign-off checklist in ROADMAP is done → Part C: **C1** (the Studio as an HTML prototype on Netlify, reviewed with the client until signed off), then **C2** (PHP + MySQL on cPanel: Dennis reviews the database tables, then the sign-in design, before anything is built).
 
 **Polish prompt** (after any UI phase):
 ```

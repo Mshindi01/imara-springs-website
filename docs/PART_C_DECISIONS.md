@@ -6,8 +6,8 @@ The preview website is a finished, fast, private draft. To turn on the features 
 |---|---|---|---|
 | 1 | **Hosting** | Part C moves the site to a **cPanel** hosting account (PHP + MySQL), which most Kenyan hosts offer. Who is the provider, and who holds the login? | ☐ |
 | 2 | **Domain** | Which web address (e.g. imarasprings.org)? Do we own it already, and who manages it? | ☐ |
-| 3 | **Payment provider** for online giving | **PesaPal**, **Flutterwave** or **Stripe** (M-Pesa and cards). Fees, settlement to which account, and who receives the reports. Until then the site says "Online giving is coming soon. You can give at any Sunday service." | ☐ |
-| 4 | **Newsletter tool** | e.g. Mailchimp, Brevo or MailerLite (free tiers exist). Who writes and sends the emails? The sign-up forms are built and waiting. | ☐ |
+| 3 | **Giving** | Decided: **no online payments**. The site shows each location's M-Pesa paybill, the account wording, bank/cheque details and step-by-step "how to give". The Studio lets the office keep these up to date. | ☑ |
+| 4 | **Newsletter** | Removed from the site (2026-12-03). Only if the church asks for it later. | ☑ |
 | 5 | **ChurchTrac access** | What can we pull into the site: the **events calendar**, **announcements**, an **embed**, or an **API key**? Who is the ChurchTrac admin? The connect card already works through ChurchTrac. | ☐ |
 | 6 | **Analytics** | Do you want visitor statistics? If yes, the site will need a cookie consent banner (Kenya Data Protection Act 2019). Today there are no cookies or tracking at all. | ☐ |
 | 7 | **Who edits the site** | Names and roles (e.g. the office edits events and announcements; branch admins edit their branch page; one person approves). The editor will include the **theme-of-the-year colours** screen. | ☐ |
