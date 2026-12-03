@@ -4,6 +4,12 @@ Plain-language updates for the church team, newest first.
 
 ---
 
+## Update 13: a first look at the Studio (where you'll edit the website)
+- **The Studio** is the place where the church team will update the website themselves: locations, sermons, the "We're live" button, pillars, announcements, events, people, stories, giving details, the theme of the year and more.
+- This first version is **for trying out**. Anything you type stays on your own device and **doesn't change the website**. Press **Reset** at the top to start again.
+- A few things to try: upload a photo and crop it (it's made lighter automatically), import your events from an Excel sheet, change the theme colours and watch the home page change, and remove something and put it back.
+- We'll walk through it together. Tell us what feels confusing, what's missing, and what you'd do every week. We'll change the screens until they're right, and then build the real thing.
+
 ## Update 12: getting ready to go live
 - **Giving and contacts:** every location now shows its phone number and M-Pesa paybill, straight from your pamphlet. On the Give page you first choose your location, then its paybill and a step-by-step M-Pesa guide appear (with a copy button), and the cheque and bank details sit below.
 - **Five pillars:** Connect, Follow, Belong, Grow and Go now look like your pamphlet: strong blue words with the line underneath. The circle shows just the points; beside it is everything that pillar means to us, with buttons for the next step (for example "Recharge" or "Join a care group"). The buttons are in place and will be linked to ChurchTrac shortly.

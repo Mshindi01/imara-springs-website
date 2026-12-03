@@ -1,8 +1,20 @@
 # Progress
 
-> Updated at the end of every phase. **Current: Part B, phase 2 done (2026-12-02): history timeline, people and teams. ⏸ Waiting for review.**
+> Updated at the end of every phase. **Current: Part C1, the Studio prototype, first build done (2026-12-03). ⏸ Waiting for the client walkthrough (`docs/STUDIO_REVIEW.md`).**
 
 ## Done
+
+### C1: the Studio prototype, first build (2026-12-03)
+- **All 18 screens** at `/studio/` (sign in + dashboard, locations, pillars, home, announcements & updates, events, ministries, people, our story, stories, resources, giving, about, theme of the year, photos & media, users & roles, settings, recently removed + history), filled with the site's real data. Prototype bar + **Reset** on every page.
+- **One schema** (`assets/js/studio/schema.js`) draws the forms and generates `docs/STUDIO_SPEC.md` (`npm run studio:spec`).
+- **Field kit** (`form.js`): text, long text, safe rich text, number, date, date+time, choice, switch, link (checked; WhatsApp refused), Kenyan phone, web address, publish now/later, several choices, file, YouTube (thumbnail + title), media slot, "We're live", groups, lists (add, remove → Recently removed, Move up/down buttons + drag), blocks (paragraph · photo · YouTube · quote).
+- **Photos:** crop locked to the slot's shape with a focal point and computer/phone previews (`crop.js`); **compression** in the browser (`compress.js`): resized to 2400/1600/800 (wide) or 1600/800, WebP (JPEG fallback), camera data/GPS dropped; "Original 4.2 MB → 310 KB" shown. Kept in IndexedDB.
+- **Events import** (`importer.js`): CSV and **.xlsx without a library** (the browser's `DecompressionStream`), column matching, review table (errors, duplicates, past dates), add one or all ready rows (duplicates left out of "Add all").
+- **Theme of the year:** colour pickers, live preview of Home in a frame, the build's contrast maths (`src/lib/color.mjs` copied to `assets/js/studio/color.js`); unreadable pairs block saving.
+- **Drafts** (`store.js`): Save draft (Ctrl/⌘+S) with validation summary, Undo changes, History (version before each save, Go back), Recently removed (30 days, Put it back), "the website changed since your draft" note. **Roles** (mock): the sidebar and lists follow the role (branch editors see their own location).
+- **Build/check:** `studio.css` bundle, `studio/seed.json`, `robots.txt` `Disallow: /studio/` (draft and launch), Studio pages noindex + out of the sitemap; `check.mjs` fails if a public page links to the Studio. The ChurchTrac rule now also allows the pillar action buttons (`/pillars/`, branch pages) and the Studio.
+- **Verified:** build + check clean (52 pages); the public pages' HTML is unchanged apart from asset hashes (diffed against the previous build); every screen at 375/768/1280/1600 with no JS errors and no sideways scrolling; save → reload keeps the edit; WhatsApp link blocks saving; keyboard reorder keeps focus; remove → put back; CSV + .xlsx import; failing colours block saving; compression 3000×2000 PNG → 1600 WebP 43 KB.
+- **Docs:** `docs/STUDIO_SPEC.md` (generated), `docs/STUDIO_REVIEW.md` (walkthrough, feedback, sign-off), CLAUDE.md §2, CLIENT_NOTES Update 13, PRIVACY §8.
 
 ### Final phase: going live (2026-12-02)
 - **Polish (2026-12-03):** footer in the navbar's language (Our Locations · Get involved · About; no "led by" line); About "Who we are" full-width cards, values as cards with icons, Vision 2030 band; Home: "Announcements" only when there are announcements; Stories & Socials without stories = just socials; I'm New: newsletter removed ("Say hello" = the connect card).
@@ -212,7 +224,9 @@ Fonts (WOFF2, already compressed): montserrat.woff2 32.0 KB · pinyon-script.wof
 - Long caching (`immutable`) only for CSS, fonts, images and icons (always referenced with `?v=`); JS revalidates because modules import each other without versions.
 - **Deferred to A6:** a Content-Security-Policy header (needs the final embed hosts) and an `og:image` (needs real photos / the official logo).
 
-## Next: ⏸ review of round 1, then the next feedback round
+## Next: ⏸ C1 client walkthrough (`docs/STUDIO_REVIEW.md`), change the screens per round, sign-off → C2
+
+## Earlier "next" (Part B)
 Dennis pushes and sends the Netlify link with the client kit. Feedback rounds: `imara-springs-plan/prompts/part-b-client-rounds/` (`feedback-round.md`, and `brand-assets.md` when the logo, photos and documents arrive). Before launch: set `site.allowIndexing: true` (and the domain), add the Content-Security-Policy header, and the official logo (share image + JSON-LD `logo`).
 
 ## `[CONFIRM]` register

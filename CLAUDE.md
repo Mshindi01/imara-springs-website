@@ -15,7 +15,18 @@ The website for **Imara Springs Life Chapel**: **one unified church with multipl
 
 **The strongest CTA on every page is "Get Connected"**, which goes to the **I'm New page** (`/im-new/`). The ChurchTrac connect card (`https://imarasprings.churchtrac.com/card/45`) lives **inside** that page. **Give** is the second CTA. Sermons, giving and the Dream Team live **on each branch's page**.
 
-## 2. Current part: **Part A, the static website on Netlify**
+## 2. Current part: **Part C1, the Studio prototype** (on top of the Part A static site)
+
+> **C1 (started 2026-12-03, `imara-springs-plan/prompts/part-c-cpanel/C1-studio-prototype.md`):** the Studio (CMS) is built as a clickable HTML prototype at `/studio/`, inside this project, for client review on Netlify. Rules:
+> - **Nothing goes to a server.** Edits live in the browser (`localStorage` `imara-studio-draft`, photos in IndexedDB); **Reset** clears them. The public site is unchanged by the Studio.
+> - **Private by address, not by password:** every Studio page is `noindex`, `robots.txt` disallows `/studio/`, it's not in the sitemap, and **no public page links to it** (`tools/check.mjs` enforces all four). Its data is the full `src/data` (incl. unapproved bios): Dennis's decision.
+> - **One schema** (`src/assets/js/studio/schema.js`) draws every screen and generates `docs/STUDIO_SPEC.md` (`npm run studio:spec`, re-run after every schema change). Pages: `src/templates/studio.mjs`; shell: `src/partials/studio-shell.mjs`; JS: `src/assets/js/studio/`; CSS: `src/assets/css/studio/index.css` → `assets/css/studio.css` (Studio pages only).
+> - **Giving is "how to give"** (paybills, bank details, steps); no payment providers, ever, unless Dennis says so. Only the four branches.
+> - Review rounds: `docs/STUDIO_REVIEW.md` (walkthrough + feedback + sign-off). C2 (PHP + MySQL on cPanel) starts only after every screen is signed off.
+>
+> Every Part A rule below still applies to the public site.
+
+### Part A (the static website on Netlify)
 
 > **Hosting decision (2026-11-11):** Parts A and B deploy to **Netlify** (Git-connected), **not GitHub Pages**. The prompt pack in `imara-springs-plan/prompts/` still says GitHub Pages in places: always read that as Netlify (`netlify.toml`, `docs/DEPLOY_NETLIFY.md`, `basePath: ""`).
 

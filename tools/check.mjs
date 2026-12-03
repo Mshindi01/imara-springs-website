@@ -15,6 +15,8 @@
  *  - Privacy: WhatsApp links, third-party iframes/scripts/stylesheets (embeds must be
  *    click-to-load), photos of children without consent, unapproved people's photos,
  *    GPS data in image EXIF (warning)
+ *  - Studio (Part C1 prototype, /studio/): every Studio page is noindex, none is in the
+ *    sitemap, robots.txt disallows /studio/, and no public page links to it
  */
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -31,6 +33,7 @@ const notes = [];
 const MAX_IMAGE_BYTES = 300 * 1024;
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.svg']);
 const WHATSAPP = /(?:whatsapp\.com|wa\.me\/|whatsapp:\/\/)/i;
+const CHURCHTRAC_OK = /^(?:im-new\/index\.html|pillars\/index\.html|locations\/[a-z0-9-]+\/index\.html|studio\/)/;
 /** @type {Set<string>} routes planned for later phases (see shared.mjs) */
 let PLANNED = new Set();
 /** @type {Set<string>} planned routes that pages already link to */
@@ -71,6 +74,7 @@ async function main() {
     if (!existsSync(join(DIST, required))) errors.push(`dist/${required} is missing`);
   }
 
+  await checkStudio(basePath);
   await checkImageWeight(distFiles);
   await checkRawHex();
   await checkContrast();
@@ -172,7 +176,9 @@ function checkPage(page, pages, svgIds, basePath) {
 
     for (const [name, value] of a) {
       if (WHATSAPP.test(value)) errors.push(`${where}: WhatsApp link (${value}). Never link WhatsApp groups (PRIVACY.md)`);
-      if (/churchtrac\.com/i.test(value) && where !== 'im-new/index.html') {
+      // ChurchTrac: the connect card (I'm New), the pillar action buttons (Pillars, and the
+      // branch pages that show them) and the Studio, which edits these links.
+      if (/churchtrac\.com/i.test(value) && !CHURCHTRAC_OK.test(where)) {
         errors.push(`${where}: ChurchTrac link (${value}). The connect card lives only on /im-new/; link Get Connected there instead`);
       }
       if (/^\s*javascript:/i.test(value)) errors.push(`${where}: javascript: URL in ${name}`);
@@ -180,6 +186,28 @@ function checkPage(page, pages, svgIds, basePath) {
 
     for (const ref of linkRefs(tag)) checkLink(where, page, ref, pages, svgIds, basePath);
   }
+
+  // The Studio stays private: noindex on its pages, and never linked from the public site.
+  const studio = where.startsWith('studio/');
+  if (studio) {
+    const robots = page.tags.find((t) => t.name === 'meta' && t.attrs.get('name') === 'robots')?.attrs.get('content') ?? '';
+    if (!/noindex/.test(robots)) errors.push(`${where}: Studio pages must be noindex`);
+  } else {
+    for (const tag of page.tags) {
+      for (const ref of linkRefs(tag)) {
+        if (new RegExp(`^(?:https?://[^/]+)?${basePath}/studio(?:/|$)`).test(ref)) errors.push(`${where}: links to the Studio (${ref}). The Studio is never linked from the public site`);
+      }
+    }
+  }
+}
+
+/** robots.txt disallows /studio/ and the sitemap leaves it out. @param {string} basePath */
+async function checkStudio(basePath) {
+  const robots = existsSync(join(DIST, 'robots.txt')) ? await readFile(join(DIST, 'robots.txt'), 'utf8') : '';
+  if (!robots.includes(`Disallow: ${basePath}/studio/`)) errors.push(`robots.txt must disallow ${basePath}/studio/`);
+  const sitemap = existsSync(join(DIST, 'sitemap.xml')) ? await readFile(join(DIST, 'sitemap.xml'), 'utf8') : '';
+  if (/\/studio\//.test(sitemap)) errors.push('sitemap.xml lists Studio pages');
+  if (!existsSync(join(DIST, 'studio', 'seed.json'))) errors.push('dist/studio/seed.json is missing (the Studio has no data)');
 }
 
 /** @param {Tag} tag @returns {string[]} */

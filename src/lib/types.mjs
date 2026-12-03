@@ -257,6 +257,8 @@
  * @property {boolean} [newHere]   false → hide the "New here?" band on this page.
  * @property {string} [ogImage]    share image inside assets/ (default images/og-default.png)
  * @property {Record<string, unknown>} [jsonLd]  structured data for the page
+ * @property {boolean} [studio]    the Studio (Part C1): its own shell, noindex, never linked
+ * @property {string} [screen]     the Studio screen id (assets/js/studio/schema.js)
  */
 
 /**

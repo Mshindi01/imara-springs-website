@@ -62,6 +62,7 @@ const MODULES = {
   forms: './ui/forms.js',
   styleguide: './ui/styleguide.js',
   copy: './ui/copy.js',
+  studio: './studio/app.js',
 };
 
 /** @typedef {{ reducedMotion: boolean, onReducedMotionChange: (cb: (reduced: boolean) => void) => void }} ModuleContext */

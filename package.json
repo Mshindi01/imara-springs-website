@@ -14,7 +14,8 @@
     "icons": "node tools/build-icons.mjs",
     "og": "node tools/build-og.mjs",
     "logos": "node tools/build-logos.mjs",
-    "thumbs": "node tools/build-thumbs.mjs"
+    "thumbs": "node tools/build-thumbs.mjs",
+    "studio:spec": "node tools/build-studio-spec.mjs"
   },
   "devDependencies": {
     "lucide-static": "1.58.0"

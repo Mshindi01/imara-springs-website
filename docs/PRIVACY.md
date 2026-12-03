@@ -12,3 +12,4 @@
 5. **Forms in Part A** don't send or store anything (the newsletter form says "coming soon" on submit). The ChurchTrac connect card is ChurchTrac's own form, opened in a new tab.
 6. **Images:** export without EXIF/GPS. `tools/check.mjs` warns on GPS data in JPEGs.
 7. **Data Protection Policy:** linked in the footer and on `/privacy/`.
+8. **The Studio prototype (C1, `/studio/`)** is private by its address only: noindex, `Disallow: /studio/`, not in the sitemap, never linked from the site (`check.mjs` enforces it). Its starting data (`/studio/seed.json`) is the whole of `src/data`, **including unapproved bios** (Dennis's decision, 2026-12-03: the same data is in the repository). Nothing typed in the Studio leaves the browser. Photos added there are compressed and stripped of camera data/GPS before being stored, on that device only. The Studio records photo consent (who, permission, children) and story permission; C2 makes these real, behind sign-in.

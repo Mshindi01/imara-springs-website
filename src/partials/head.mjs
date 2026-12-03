@@ -109,6 +109,7 @@ export function head({ ctx, meta, is404 = false }) {
     )}
     <link rel="stylesheet" href="${asset('css/site.css')}">
     <link rel="stylesheet" href="${asset('css/theme.css')}">
+    ${meta.studio ? html`<link rel="stylesheet" href="${asset('css/studio.css')}">` : ''}
     <script src="${asset('js/boot.js')}"></script>
     <script type="module" src="${asset('js/main.js')}"></script>
     ${jsonLd(structuredData(ctx, meta, is404))}

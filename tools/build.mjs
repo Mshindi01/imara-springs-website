@@ -10,6 +10,9 @@
  * theme.css (theme of the year) + the site.css bundle → content-hash manifest →
  * render src/pages/**\/*.page.mjs and src/templates/*.mjs through the layout →
  * sitemap.xml, robots.txt, _headers + _redirects (Netlify), 404.html.
+ * The Studio (Part C1 prototype, /studio/): its own stylesheet (css/studio/index.css →
+ * assets/css/studio.css), its starting data (studio/seed.json) and the shared colour maths
+ * (src/lib/color.mjs → assets/js/studio/color.js). Never linked from the public site.
  *
  * Environment overrides:
  *   BASE_PATH   serve under a sub-path (default: site.json basePath, "" on Netlify)
@@ -72,6 +75,10 @@ async function build() {
     await copyFile(file, join(ASSETS_OUT, rel));
   }
 
+  // 2b. The Studio reuses the build's colour maths in the browser (one source of truth)
+  await mkdir(join(ASSETS_OUT, 'js/studio'), { recursive: true });
+  await copyFile(join(SRC, 'lib/color.mjs'), join(ASSETS_OUT, 'js/studio/color.js'));
+
   // 3. Branded placeholders
   await mkdir(join(ASSETS_OUT, 'images/placeholders'), { recursive: true });
   for (const p of data.photos?.placeholders ?? []) {
@@ -94,6 +101,8 @@ async function build() {
 
   const bundle = await bundleCss(join(ASSETS_SRC, 'css/index.css'));
   await emit(manifest, 'css/site.css', versionCssUrls(minifyCss(bundle), manifest));
+  const studioBundle = await bundleCss(join(ASSETS_SRC, 'css/studio/index.css'));
+  await emit(manifest, 'css/studio.css', versionCssUrls(minifyCss(studioBundle), manifest));
 
   configure({ basePath, siteUrl, manifest });
 
@@ -130,6 +139,12 @@ async function build() {
     }
   }
 
+  // 6b. The Studio's starting data: every data file as built, the resolved colour tokens and
+  // a hash, so a draft made against older data can say "the website changed since".
+  const seedBody = JSON.stringify({ data, tokens });
+  await mkdir(join(DIST, 'studio'), { recursive: true });
+  await writeFile(join(DIST, 'studio', 'seed.json'), JSON.stringify({ hash: hash(seedBody), built: new Date().toISOString(), basePath, data, tokens }));
+
   // 7. sitemap.xml, robots.txt, _headers
   const indexable = entries.filter((e) => !e.is404 && !e.meta.noindex);
   const sitemap =
@@ -139,8 +154,8 @@ async function build() {
   await writeFile(join(DIST, 'sitemap.xml'), sitemap);
 
   const robots = site.allowIndexing
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`
-    : `# Draft preview: not for search engines yet. Set "allowIndexing": true in src/data/site.json at launch.\nUser-agent: *\nDisallow: /\n`;
+    ? `User-agent: *\nAllow: /\nDisallow: ${basePath}/studio/\n\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`
+    : `# Draft preview: not for search engines yet. Set "allowIndexing": true in src/data/site.json at launch.\nUser-agent: *\nDisallow: /\nDisallow: ${basePath}/studio/\n`;
   await writeFile(join(DIST, 'robots.txt'), robots);
   await writeFile(join(DIST, '_headers'), netlifyHeaders(basePath, site.allowIndexing));
   // Old addresses that moved (site.json "redirects"): permanent 301s, with and without the slash.

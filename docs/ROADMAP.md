@@ -41,7 +41,7 @@ C2 PHP + MySQL on cPanel: Gate 1 tables review ─► Gate 2 sign-in review ─�
 - [ ] Poster maker wanted? (C6)
 - [ ] Domain
 
-## Part C (later)
+## Part C (in progress: C1 first build done 2026-12-03)
 Two prompts in `imara-springs-plan/prompts/part-c-cpanel/`: **C1** builds the whole Studio as a clickable HTML prototype on Netlify for client review; **C2** builds it for real in PHP + MySQL on cPanel, after Dennis reviews the database tables and the sign-in design. See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify breaks nothing. `src/data/*.json` seeds the database.
 
 **Ministry updates (a small blog), planned for C2** (requested in round 1; Part A has the layout with sample posts in `src/data/posts.json`):

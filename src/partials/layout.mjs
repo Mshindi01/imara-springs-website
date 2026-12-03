@@ -6,6 +6,7 @@ import { header } from './header.mjs';
 import { footer } from './footer.mjs';
 import { newHereBand } from './new-here-band.mjs';
 import { consent } from './consent.mjs';
+import { studioShell } from './studio-shell.mjs';
 
 /** @typedef {import('../lib/types.mjs').BuildContext} BuildContext */
 /** @typedef {import('../lib/types.mjs').PageMeta} PageMeta */
@@ -20,6 +21,17 @@ import { consent } from './consent.mjs';
  * @param {{ ctx: BuildContext, meta: PageMeta, body: SafeHtml, is404?: boolean }} props
  */
 export function layout({ ctx, meta, body, is404 = false }) {
+  // The Studio (Part C1 prototype) has its own shell: no site header, footer or cookie prompt.
+  if (meta.studio) {
+    return html`<!doctype html>
+<html lang="${ctx.site.lang}" class="no-js">
+<head>${head({ ctx, meta, is404 })}</head>
+<body class="studio" data-modules="studio">
+  ${studioShell(ctx, meta, body)}
+</body>
+</html>
+`;
+  }
   const chrome = meta.chrome !== false;
   const modules = new Set([...(chrome ? ['header', 'reveal', 'consent', 'bg-video'] : []), ...(meta.modules ?? [])]);
   const showNewHere = chrome && meta.newHere !== false && ctx.route !== '/im-new/';
