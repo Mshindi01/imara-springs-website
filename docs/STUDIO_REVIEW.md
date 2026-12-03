@@ -9,6 +9,8 @@
 - If the church team try it on their own phones, each person's changes stay on their own phone.
 
 ## The walkthrough (about 60 minutes)
+On every screen that changes the website, point out the **sketch on the left**: it shows where the thing you're editing sits on the page and glows on the part you're typing into. On phones, tap **Show** above the form. The dark **"You're editing"** bar always says where you are.
+
 Each step lists what to show, what to let them try, and the questions to ask. Note every answer in the feedback table below.
 
 | # | Screen | Show / let them try | Ask |

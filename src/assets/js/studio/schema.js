@@ -128,7 +128,6 @@ export const SCREENS = [
       title: 'name',
       meta: ['area', 'phone'],
       fixed: true,
-      aside: 'branch-showing',
       sections: [
         {
           title: 'The basics',
@@ -288,7 +287,6 @@ export const SCREENS = [
       meta: ['subtitle'],
       fixed: true,
       sortable: true,
-      aside: 'pillar-circle',
       sections: [
         {
           title: 'The words',
@@ -433,7 +431,6 @@ export const SCREENS = [
       title: 'title',
       meta: ['year', 'lineage'],
       sortable: true,
-      aside: 'timeline',
       sections: [
         {
           title: 'The milestone',
@@ -639,7 +636,6 @@ export const SCREENS = [
       title: 'name',
       meta: ['forWho', 'branch'],
       sortable: true,
-      aside: 'ministry-updates',
       sections: [
         {
           title: 'The ministry',

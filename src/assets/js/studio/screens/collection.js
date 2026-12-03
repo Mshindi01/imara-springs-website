@@ -3,13 +3,15 @@
  * A collection screen (schema kind "collection"): a list of items (one or more groups,
  * e.g. Announcements + Ministry updates), and an editor for one item at #edit=<group>:<key>.
  * Lists can be searched, filtered, reordered (buttons + drag) and added to; Remove sends
- * an item to Recently removed. Some screens add a side panel (what's showing on a branch
- * page, the pillars circle, the history timeline, a ministry's updates).
+ * an item to Recently removed. The item editor has a slim live sketch of where the item
+ * shows on the website (sketches.js), e.g. the whole branch page for a location.
  */
 import * as store from '../store.js';
 import { h, icon, button, clear, enter, nextId } from '../dom.js';
 import { renderFields, optionLabel, isPending, optionsFrom, slugify, tool } from '../form.js';
-import { picture, youtubeId } from '../media.js';
+import { picture } from '../media.js';
+import { withPreview } from '../preview.js';
+import { ITEM_SKETCHES } from '../sketches.js';
 import { sections as headSections } from './form-screen.js';
 
 const known = (/** @type {any} */ v) => typeof v === 'string' ? v.trim() !== '' && !isPending(v) : v != null;
@@ -271,119 +273,9 @@ function editor(page, g, index) {
       title,
       h('div', { class: 's-row' }, previewTo ? button('Preview', { iconName: 'eye', small: true, on: () => page.preview(path, previewTo) }) : null, remove)
     ),
-    h('div', { class: ['s-editor', col.aside && 's-editor--aside'] }, form, col.aside ? aside(col.aside, item, page) : null)
+    ITEM_SKETCHES[page.screen.id]
+      ? withPreview(form, { title: 'Where this shows on the website', draw: () => ITEM_SKETCHES[page.screen.id](item, group.path) })
+      : h('div', { class: 's-editor' }, form)
   );
   title.focus();
-}
-
-/* ───────────── side panels ───────────── */
-
-/** @param {string} kind @param {any} item @param {import('../app.js').Page} page */
-function aside(kind, item, page) {
-  const panel = h('aside', { class: 's-aside', 'aria-label': 'Live summary' });
-  const draw = () => {
-    clear(panel);
-    if (kind === 'branch-showing') panel.append(...branchShowing(item, page));
-    if (kind === 'pillar-circle') panel.append(...pillarCircle(item));
-    if (kind === 'timeline') panel.append(...timeline(item));
-    if (kind === 'ministry-updates') panel.append(...ministryUpdates(item, page));
-  };
-  draw();
-  store.onChange(() => requestAnimationFrame(draw));
-  return panel;
-}
-
-/**
- * What the branch page shows right now. Mirrors branchHas() in src/templates/location.mjs:
- * a section appears only once it has content.
- * @param {any} b @param {import('../app.js').Page} page
- */
-function branchShowing(b, page) {
-  const d = store.data();
-  const visible = (/** @type {any} */ p) => p.approved || p.sample;
-  const leads = (d.people?.leadPastors ?? []).filter((/** @type {any} */ p) => visible(p) && p.serves?.includes(b.slug));
-  const execs = (d.people?.executivePastors ?? []).filter((/** @type {any} */ p) => visible(p) && p.branch === b.slug);
-  const sermons = (b.youtube?.latest ?? []).filter((/** @type {any} */ v) => v?.id).length;
-  const services = (b.services ?? []).filter((/** @type {any} */ s) => known(s.time)).length;
-  const announcements = (d.announcements?.announcements ?? []).filter((/** @type {any} */ a) => a.branch === b.slug || a.branch === 'all').length;
-  const ministries = (d.ministries?.ministries ?? []).filter((/** @type {any} */ m) => m.branch === b.slug || m.branch === 'all').length;
-  const socials = (b.social ?? []).filter((/** @type {any} */ s) => known(s.url)).length;
-  const rows = [
-    ['Service times', services, services ? `showing ${services}` : 'hidden until you add a time'],
-    ['Live player', youtubeId(b.live?.url) ? 1 : 0, youtubeId(b.live?.url) ? 'live now' : 'shows only while you’re live'],
-    ['Find us (map)', [b.venue?.address, b.venue?.mapQuery, b.venue?.directionsUrl].some(known) ? 1 : 0, [b.venue?.address, b.venue?.mapQuery, b.venue?.directionsUrl].some(known) ? 'showing' : 'hidden until you add the address'],
-    ['Your pastors', leads.length + execs.length + (b.teams ?? []).length, leads.length + execs.length + (b.teams ?? []).length ? `showing ${leads.length + execs.length} pastor(s), ${(b.teams ?? []).length} team(s)` : 'hidden until a pastor is approved or a team is added'],
-    ['Sermons', sermons, sermons ? `showing ${sermons}` : 'hidden until you add a sermon'],
-    ['Happening (announcements)', announcements, announcements ? `showing ${announcements}` : 'hidden until there is an announcement'],
-    ['Ministries', ministries, ministries ? `showing ${ministries}` : 'hidden until a ministry meets here'],
-    ['Give', b.give?.paybill || known(b.give?.writeup) ? 1 : 0, b.give?.paybill ? `paybill ${b.give.paybill}` : 'hidden until you add the paybill'],
-    ['Follow us', socials, socials ? `showing ${socials}` : 'hidden until you add a real account'],
-  ];
-  void page;
-  return [
-    h('h2', { class: 's-h3', text: 'What’s showing on this page' }),
-    h('p', { class: 's-field__help', text: 'Sections appear on their own once they have something in them.' }),
-    h(
-      'ul',
-      { class: 's-showing', role: 'list' },
-      rows.map(([label, n, text]) => h('li', { class: n ? 'is-on' : 'is-off' }, icon(n ? 'circle-check' : 'eye'), h('span', {}, h('strong', { text: label }), h('span', { text: String(text) }))))
-    ),
-  ];
-}
-
-/** The circle with the pillars in their current order. @param {any} current */
-function pillarCircle(current) {
-  const list = store.get('pillars.pillars') ?? [];
-  const n = list.length;
-  const NS = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 220 220');
-  svg.setAttribute('class', 's-circle');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `The circle, in order: ${list.map((/** @type {any} */ p) => p.name).join(', ')}`);
-  const ring = document.createElementNS(NS, 'circle');
-  ring.setAttribute('cx', '110');
-  ring.setAttribute('cy', '110');
-  ring.setAttribute('r', '70');
-  ring.setAttribute('class', 's-circle__ring');
-  svg.append(ring);
-  list.forEach((/** @type {any} */ p, /** @type {number} */ i) => {
-    const t = (i * 2 * Math.PI) / n;
-    const x = 110 + 70 * Math.sin(t);
-    const y = 110 - 70 * Math.cos(t);
-    const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('cx', String(x));
-    dot.setAttribute('cy', String(y));
-    dot.setAttribute('r', p === current ? '9' : '6');
-    dot.setAttribute('class', p === current ? 's-circle__dot is-current' : 's-circle__dot');
-    const label = document.createElementNS(NS, 'text');
-    label.setAttribute('x', String(110 + 96 * Math.sin(t)));
-    label.setAttribute('y', String(114 - 92 * Math.cos(t)));
-    label.setAttribute('text-anchor', Math.abs(Math.sin(t)) < 0.2 ? 'middle' : Math.sin(t) > 0 ? 'start' : 'end');
-    label.setAttribute('class', p === current ? 's-circle__label is-current' : 's-circle__label');
-    label.textContent = String(p.name ?? '').toUpperCase();
-    svg.append(dot, label);
-  });
-  return [h('h2', { class: 's-h3', text: 'The circle' }), svg, h('p', { class: 's-field__help', text: 'Change the order on the list of pillars (Back to all).' })];
-}
-
-/** A mini "Y": the two churches, then one. @param {any} current */
-function timeline(current) {
-  const ms = store.get('about.history.milestones') ?? [];
-  const lanes = /** @type {Record<string, any[]>} */ ({ lifespring: [], imara: [], merged: [] });
-  ms.forEach((/** @type {any} */ m) => (lanes[m.lineage] ?? lanes.merged).push(m));
-  const names = store.get('about.history.lineages') ?? {};
-  const lane = (/** @type {string} */ k) =>
-    h('div', { class: `s-y__lane s-y__lane--${k}` }, h('p', { class: 's-y__name', text: names[k]?.short ?? k }), h('ol', { role: 'list' }, lanes[k].map((m) => h('li', { class: m === current ? 'is-current' : null }, h('span', { text: known(m.year) ? m.year : '?' }), ' ', m.title))));
-  return [h('h2', { class: 's-h3', text: 'The timeline' }), h('div', { class: 's-y' }, h('div', { class: 's-y__top' }, lane('lifespring'), lane('imara')), lane('merged'))];
-}
-
-/** @param {any} m @param {import('../app.js').Page} page */
-function ministryUpdates(m, page) {
-  const posts = (store.data().posts?.posts ?? []).filter((/** @type {any} */ p) => p.ministry === m.slug);
-  return [
-    h('h2', { class: 's-h3', text: 'Updates from this ministry' }),
-    posts.length ? h('ul', { class: 's-showing', role: 'list' }, posts.map((/** @type {any} */ p) => h('li', { class: 'is-on' }, icon('file-text'), h('span', { text: p.title })))) : h('p', { class: 's-field__help', text: 'No updates yet.' }),
-    h('a', { class: 's-btn s-btn--outline s-btn--small', href: page.href('/studio/posts/') }, icon('plus'), 'Post an update'),
-  ];
 }

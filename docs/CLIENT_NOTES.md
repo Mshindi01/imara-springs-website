@@ -8,6 +8,7 @@ Plain-language updates for the church team, newest first.
 - **The Studio** is the place where the church team will update the website themselves: locations, sermons, the "We're live" button, pillars, announcements, events, people, stories, giving details, the theme of the year and more.
 - This first version is **for trying out**. Anything you type stays on your own device and **doesn't change the website**. Press **Reset** at the top to start again.
 - A few things to try: upload a photo and crop it (it's made lighter automatically), import your events from an Excel sheet, change the theme colours and watch the home page change, and remove something and put it back.
+- **You can always see what you're changing:** beside each form is a small sketch of the page, and the part you're typing into lights up. Every field also says where it appears on the website. A small "Staff" link at the bottom of the website takes you to the Studio.
 - We'll walk through it together. Tell us what feels confusing, what's missing, and what you'd do every week. We'll change the screens until they're right, and then build the real thing.
 
 ## Update 12: getting ready to go live

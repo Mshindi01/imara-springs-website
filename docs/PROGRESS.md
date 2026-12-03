@@ -4,6 +4,9 @@
 
 ## Done
 
+### C1: live previews on every screen (2026-12-03)
+- After Dennis approved the Home example, every screen that edits the website got the **slim live sketch** (`preview.js` + `sketches.js`): the whole branch page for a location (hidden sections striped with the reason, replacing the "what's showing" panel), the pillar panel + circle, the history "Y", the announcement card + pop-up / the update's page, the event card, the ministry card, the person's card + full story (with "waiting for approval"), the story card + page (with "no permission recorded"), the resource row, the About page, the Give page (the location you're editing is picked), and Settings (where the links and cookie question show). The part being edited glows; on phones the sketch folds away behind "Show".
+
 ### C1: clearer screens + the first live preview (2026-12-03)
 - **Footer "Staff" link** to `/studio/` (`site.json` `footer.staff`, `rel="nofollow"`); `check.mjs` allows only this link into the Studio.
 - **Labels on every screen:** each field says **"On the website: …"** where it appears (schema `shows`); list buttons have words (**Up · Down · Remove**, icon-only on phones); a sticky **"You're editing: Screen › Item › Section › Field"** bar follows the focus.

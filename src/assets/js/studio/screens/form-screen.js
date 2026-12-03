@@ -2,15 +2,20 @@
 /**
  * A form screen (schema kind "form", and the head sections of collection screens):
  * sections of fields, each bound to a path in the data. `each` repeats a section's
- * fields for every item of a list (e.g. one paybill per location).
+ * fields for every item of a list (e.g. one paybill per location). Screens with a sketch
+ * (sketches.js FORM_SKETCHES) get the slim live preview beside the form.
  */
 import * as store from '../store.js';
 import { h } from '../dom.js';
 import { renderFields } from '../form.js';
+import { withPreview } from '../preview.js';
+import { FORM_SKETCHES } from '../sketches.js';
 
 /** @param {import('../app.js').Page} page */
 export function render(page) {
-  page.root.append(sections(page, page.screen.sections ?? []));
+  const form = sections(page, page.screen.sections ?? []);
+  const sketch = FORM_SKETCHES[page.screen.id];
+  page.root.append(sketch ? withPreview(form, sketch) : form);
 }
 
 /**
@@ -30,7 +35,7 @@ export function sections(page, list) {
             'div',
             { class: 's-each' },
             items.map((/** @type {any} */ item, /** @type {number} */ i) =>
-              h('div', { class: 's-each__item' }, h('h3', { class: 's-h3', text: item[section.each.title] ?? `#${i + 1}` }), renderFields(section.fields, item, { ...page.ctx, path: `${section.each.path}.${i}` }))
+              h('div', { class: 's-each__item', 'data-sec': `${section.each.path}.${i}` }, h('h3', { class: 's-h3', text: item[section.each.title] ?? `#${i + 1}` }), renderFields(section.fields, item, { ...page.ctx, path: `${section.each.path}.${i}` }))
             )
           )
         );
@@ -38,7 +43,7 @@ export function sections(page, list) {
         const obj = section.path ? store.get(section.path) : store.data();
         body.push(renderFields(section.fields, obj, { ...page.ctx, path: section.path ?? '' }));
       }
-      return h('section', { class: 's-card' }, h('h2', { class: 's-h2', text: section.title }), section.intro ? h('p', { class: 's-card__intro', text: section.intro }) : null, body);
+      return h('section', { class: 's-card', 'data-sec': section.each ? null : section.path ?? '' }, h('h2', { class: 's-h2', text: section.title }), section.intro ? h('p', { class: 's-card__intro', text: section.intro }) : null, body);
     })
   );
 }
