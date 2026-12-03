@@ -4,6 +4,12 @@
 
 ## Done
 
+### C1: clearer screens + the first live preview (2026-12-03)
+- **Footer "Staff" link** to `/studio/` (`site.json` `footer.staff`, `rel="nofollow"`); `check.mjs` allows only this link into the Studio.
+- **Labels on every screen:** each field says **"On the website: …"** where it appears (schema `shows`); list buttons have words (**Up · Down · Remove**, icon-only on phones); a sticky **"You're editing: Screen › Item › Section › Field"** bar follows the focus.
+- **Home: the first slim live preview** (`home-preview.js`): a sketch of the home page on the left, drawn from the draft as you type; the open section is outlined, the part you're typing into glows; click a section in the sketch to open it. Each section also says in one line what it is. On phones the sketch shows only the open section. **The example to approve before the other screens get previews.**
+- **Fixed:** several screens were wider than a phone (long one-line titles and button rows in grids); the width test now measures against the real screen width.
+
 ### C1: the Studio prototype, first build (2026-12-03)
 - **All 18 screens** at `/studio/` (sign in + dashboard, locations, pillars, home, announcements & updates, events, ministries, people, our story, stories, resources, giving, about, theme of the year, photos & media, users & roles, settings, recently removed + history), filled with the site's real data. Prototype bar + **Reset** on every page.
 - **One schema** (`assets/js/studio/schema.js`) draws the forms and generates `docs/STUDIO_SPEC.md` (`npm run studio:spec`).

@@ -78,27 +78,27 @@ Choose which sections show on the home page and in what order, and edit their wo
 
 | Field | Data path | Type | Needed | Limits | Who may edit | Shows on the site |
 |---|---|---|---|---|---|---|
-| Small heading | `home.sections[].eyebrow` | Short text |  | ≤ 60 chars | Admin, Editor |  |
-| Headline | `home.sections[].title` | Short text |  | ≤ 80 chars | Admin, Editor |  |
-| Handwritten line | `home.sections[].script` | Short text |  | ≤ 40 chars | Admin, Editor |  |
-| Text | `home.sections[].text` | Long text |  | ≤ 400 chars | Admin, Editor |  |
-| Opening line | `home.sections[].lead` | Long text |  | ≤ 300 chars | Admin, Editor |  |
-| Statement | `home.sections[].statement` | Long text |  | ≤ 300 chars | Admin, Editor |  |
-| Background photo or video | `home.sections[].image` | Photo (cropped + compressed) or YouTube video |  | shape 16:9 | Admin, Editor |  |
-| Photo or video | `home.sections[].media` | Photo (cropped + compressed) or YouTube video |  | shape 3:2 | Admin, Editor |  |
-| Link words | `home.sections[].linkLabel` | Short text |  | ≤ 40 chars | Admin, Editor |  |
-| How many to show | `home.sections[].count` | Number |  | 1–12 | Admin, Editor |  |
-| Button | `home.sections[].button` | Group |  |  | Admin, Editor |  |
+| Small heading | `home.sections[].eyebrow` | Short text |  | ≤ 60 chars | Admin, Editor | The small capital letters just above the headline |
+| Headline | `home.sections[].title` | Short text |  | ≤ 80 chars | Admin, Editor | The big bold words of this section |
+| Handwritten line | `home.sections[].script` | Short text |  | ≤ 40 chars | Admin, Editor | The line in handwriting under the headline |
+| Text | `home.sections[].text` | Long text |  | ≤ 400 chars | Admin, Editor | The paragraph under the headline |
+| Opening line | `home.sections[].lead` | Long text |  | ≤ 300 chars | Admin, Editor | The first line under the headline |
+| Statement | `home.sections[].statement` | Long text |  | ≤ 300 chars | Admin, Editor | The large sentence beside the numbers |
+| Background photo or video | `home.sections[].image` | Photo (cropped + compressed) or YouTube video |  | shape 16:9 | Admin, Editor | Behind the whole banner (a YouTube video plays silently, once visitors allow videos) |
+| Photo or video | `home.sections[].media` | Photo (cropped + compressed) or YouTube video |  | shape 3:2 | Admin, Editor | The picture beside the text |
+| Link words | `home.sections[].linkLabel` | Short text |  | ≤ 40 chars | Admin, Editor | The small link under each card |
+| How many to show | `home.sections[].count` | Number |  | 1–12 | Admin, Editor | How many cards appear in this section |
+| Button | `home.sections[].button` | Group |  |  | Admin, Editor | The button at the end of this section |
 | &nbsp;&nbsp;↳ Button words | `home.sections[].button.label` | Short text |  | ≤ 30 chars | Admin, Editor |  |
 | &nbsp;&nbsp;↳ Button link | `home.sections[].button.href` | Link (https://, tel:, mailto: or /page/; never WhatsApp) |  |  | Admin, Editor |  |
-| Link | `home.sections[].link` | Group |  |  | Admin, Editor |  |
+| Link | `home.sections[].link` | Group |  |  | Admin, Editor | The "see all" link at the end of this section |
 | &nbsp;&nbsp;↳ Button words | `home.sections[].link.label` | Short text |  | ≤ 30 chars | Admin, Editor |  |
 | &nbsp;&nbsp;↳ Button link | `home.sections[].link.href` | Link (https://, tel:, mailto: or /page/; never WhatsApp) |  |  | Admin, Editor |  |
-| Buttons | `home.sections[].buttons[]` | List (add, remove, reorder) |  |  | Admin, Editor |  |
+| Buttons | `home.sections[].buttons[]` | List (add, remove, reorder) |  |  | Admin, Editor | The buttons under the headline, left to right |
 | &nbsp;&nbsp;↳ Button words | `home.sections[].buttons[].label` | Short text |  | ≤ 30 chars | Admin, Editor |  |
 | &nbsp;&nbsp;↳ Link | `home.sections[].buttons[].href` | Link (https://, tel:, mailto: or /page/; never WhatsApp) |  |  | Admin, Editor |  |
 | &nbsp;&nbsp;↳ Style | `home.sections[].buttons[].variant` | Choice |  | primary / outline / ghost | Admin, Editor |  |
-| Items | `home.sections[].items[]` | List (add, remove, reorder) |  |  | Admin, Editor |  |
+| Items | `home.sections[].items[]` | List (add, remove, reorder) |  |  | Admin, Editor | The tiles or numbers in this section, in order |
 | &nbsp;&nbsp;↳ Title | `home.sections[].items[].title` | Short text |  | ≤ 60 chars | Admin, Editor |  |
 | &nbsp;&nbsp;↳ Number | `home.sections[].items[].value` | Number |  | 0– | Admin, Editor |  |
 | &nbsp;&nbsp;↳ After the number | `home.sections[].items[].suffix` | Short text |  | ≤ 4 chars | Admin, Editor |  |

@@ -16,7 +16,8 @@
  *    click-to-load), photos of children without consent, unapproved people's photos,
  *    GPS data in image EXIF (warning)
  *  - Studio (Part C1 prototype, /studio/): every Studio page is noindex, none is in the
- *    sitemap, robots.txt disallows /studio/, and no public page links to it
+ *    sitemap, robots.txt disallows /studio/, and no public page links to it except the
+ *    footer "Staff" link (site.json footer.staff, rel=nofollow, data-staff-link)
  */
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -194,6 +195,8 @@ function checkPage(page, pages, svgIds, basePath) {
     if (!/noindex/.test(robots)) errors.push(`${where}: Studio pages must be noindex`);
   } else {
     for (const tag of page.tags) {
+      // the one exception: the small footer "Staff" link (site.json footer.staff, rel=nofollow)
+      if (tag.attrs.has('data-staff-link') && /\bnofollow\b/.test(tag.attrs.get('rel') ?? '')) continue;
       for (const ref of linkRefs(tag)) {
         if (new RegExp(`^(?:https?://[^/]+)?${basePath}/studio(?:/|$)`).test(ref)) errors.push(`${where}: links to the Studio (${ref}). The Studio is never linked from the public site`);
       }

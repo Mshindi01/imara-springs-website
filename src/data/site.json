@@ -163,7 +163,12 @@
         "label": "Cookie policy",
         "href": "/cookies/"
       }
-    ]
+    ],
+    "staff": {
+      "label": "Staff",
+      "href": "/studio/",
+      "note": "Small link to the Studio (C1 prototype) for the church team. Remove at launch if the client prefers."
+    }
   },
   "social": [],
   "reviewBanner": {

@@ -69,6 +69,7 @@ export function studioShell(ctx, meta, body) {
         </div>
         <div class="studio-head__actions" data-studio-actions></div>
       </header>
+      <p class="s-context" data-studio-context hidden></p>
       <div class="studio-status" data-studio-status role="status" aria-live="polite"></div>
       ${body}
       <div class="studio-screen" data-studio-screen>

@@ -110,11 +110,14 @@ function wrap(field, id, control, value, o) {
     pending ? h('span', { class: 's-badge s-badge--warn', text: 'Still to confirm' }) : null
   );
   const help = field.help ? h('p', { class: 's-field__help', id: `${id}-help`, text: field.help }) : null;
-  if (help && control.setAttribute) control.setAttribute('aria-describedby', `${id}-help`);
+  const where = field.shows ? whereLine(field.shows, `${id}-where`) : null;
+  const described = [help && `${id}-help`, where && `${id}-where`].filter(Boolean).join(' ');
+  if (described && control.setAttribute) control.setAttribute('aria-describedby', described);
   return h(
     o.legend ? 'fieldset' : 'div',
-    { class: ['s-field', `s-field--${field.type}`, o.locked && 's-field--locked'] },
+    { class: ['s-field', `s-field--${field.type}`, o.locked && 's-field--locked'], 'data-key': field.key },
     label,
+    where,
     help,
     control,
     o.counter ?? null,
@@ -124,6 +127,22 @@ function wrap(field, id, control, value, o) {
 }
 
 const errorEl = () => h('p', { class: 's-field__error', hidden: true, role: 'alert' });
+
+/** "On the website: …": where a field appears on the public site. @param {string} text @param {string} [id] */
+export const whereLine = (text, id) => h('p', { class: 's-field__where', id }, icon('map-pin'), h('span', {}, h('strong', { text: 'On the website: ' }), text));
+
+/**
+ * A small list tool with a visible word (Up / Down / Remove), not just an icon.
+ * @param {string} word @param {string} iconName @param {string} label  full name for screen readers
+ * @param {() => void} on @param {{ disabled?: boolean, danger?: boolean, data?: Record<string, string> }} [o]
+ */
+export const tool = (word, iconName, label, on, o = {}) =>
+  h(
+    'button',
+    { type: 'button', class: ['s-tool', o.danger && 's-tool--danger'], 'aria-label': label, disabled: o.disabled, dataset: o.data ?? null, on: { click: (/** @type {Event} */ e) => (e.preventDefault(), on()) } },
+    icon(iconName),
+    h('span', { class: 's-tool__word', 'aria-hidden': 'true', text: word })
+  );
 
 /* ───────────── one field ───────────── */
 
@@ -221,7 +240,7 @@ export function renderField(field, obj, ctx) {
       const control = h('input', { id, class: 's-switch', type: 'checkbox', role: 'switch', checked: Boolean(value), disabled: Boolean(locked) });
       control.addEventListener('change', () => write(control.checked));
       const row = h('label', { class: 's-switch-row', for: id }, control, h('span', { class: 's-switch-row__text', text: field.label }));
-      return h('div', { class: ['s-field', 's-field--switch', locked && 's-field--locked'] }, row, field.help ? h('p', { class: 's-field__help', text: field.help }) : null, locked ? h('p', { class: 's-field__help', text: locked }) : null);
+      return h('div', { class: ['s-field', 's-field--switch', locked && 's-field--locked'], 'data-key': field.key }, row, field.shows ? whereLine(field.shows) : null, field.help ? h('p', { class: 's-field__help', text: field.help }) : null, locked ? h('p', { class: 's-field__help', text: locked }) : null);
     }
 
     case 'link': {
@@ -374,7 +393,7 @@ export function renderField(field, obj, ctx) {
         inner = {};
         store.set(field.key, inner, obj);
       }
-      return h('fieldset', { class: 's-group' }, h('legend', { class: 's-field__label', text: field.label }), renderFields(field.fields, inner, { ...ctx, path: `${ctx.path}.${field.key}` }));
+      return h('fieldset', { class: 's-group', 'data-key': field.key }, h('legend', { class: 's-field__label', text: field.label }), field.shows ? whereLine(field.shows) : null, renderFields(field.fields, inner, { ...ctx, path: `${ctx.path}.${field.key}` }));
     }
 
     case 'list':
@@ -487,14 +506,15 @@ function listField(field, obj, ctx) {
   const draw = () => {
     clear(ul);
     arr.forEach((item, i) => {
+      const name = itemTitle(item, field, i) || `${field.label} ${i + 1}`;
       const tools = h(
         'span',
         { class: 's-list__tools' },
         field.fixed && !field.sortable && field.type !== 'blocks' && !field.of ? null : [
-          h('button', { type: 'button', class: 's-icon-btn', 'aria-label': `Move up`, disabled: i === 0, dataset: { up: '' }, on: { click: (/** @type {Event} */ e) => (e.preventDefault(), move(i, i - 1, '[data-up]')) } }, icon('arrow-up')),
-          h('button', { type: 'button', class: 's-icon-btn', 'aria-label': `Move down`, disabled: i === arr.length - 1, dataset: { down: '' }, on: { click: (/** @type {Event} */ e) => (e.preventDefault(), move(i, i + 1, '[data-down]')) } }, icon('arrow-down')),
+          tool('Up', 'arrow-up', `Move "${name}" up`, () => move(i, i - 1, '[data-up]'), { disabled: i === 0, data: { up: '' } }),
+          tool('Down', 'arrow-down', `Move "${name}" down`, () => move(i, i + 1, '[data-down]'), { disabled: i === arr.length - 1, data: { down: '' } }),
         ],
-        field.fixed ? null : h('button', { type: 'button', class: 's-icon-btn s-icon-btn--danger', 'aria-label': 'Remove', on: { click: (/** @type {Event} */ e) => (e.preventDefault(), remove(i)) } }, icon('trash-2'))
+        field.fixed ? null : tool('Remove', 'trash-2', `Remove "${name}"`, () => remove(i), { danger: true })
       );
       const grip = field.fixed && !field.sortable && field.type !== 'blocks' && !field.of ? null : h('span', { class: 's-list__grip', 'aria-hidden': 'true', draggable: 'true' }, icon('grip-vertical'));
 
@@ -565,8 +585,9 @@ function listField(field, obj, ctx) {
   draw();
   return h(
     'fieldset',
-    { class: ['s-field', 's-field--list'] },
+    { class: ['s-field', 's-field--list'], 'data-key': field.key },
     h('legend', { class: 's-field__label', text: field.label }),
+    field.shows ? whereLine(field.shows) : null,
     field.help ? h('p', { class: 's-field__help', text: field.help }) : null,
     ul,
     empty,

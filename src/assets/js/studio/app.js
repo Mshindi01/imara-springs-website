@@ -163,6 +163,49 @@ export async function init() {
   const mod = await loader();
   mod.render(page);
   enter(root);
+  wireContext(screen, root);
+}
+
+/**
+ * "You're editing: Locations › ImaraLIFE › Sermons › Sermon title": a slim sticky line
+ * that follows the focus, so it's always clear which part of the website you're changing.
+ * @param {any} screen @param {HTMLElement} root
+ */
+function wireContext(screen, root) {
+  const bar = /** @type {HTMLElement | null} */ (document.querySelector('[data-studio-context]'));
+  const topBar = /** @type {HTMLElement | null} */ (document.querySelector('.studio-bar'));
+  if (!bar) return;
+  const measure = () => document.documentElement.style.setProperty('--studio-bar-h', `${topBar?.offsetHeight ?? 0}px`);
+  measure();
+  window.addEventListener('resize', measure);
+  const text = (/** @type {Element | null | undefined} */ el) => (el?.childNodes[0]?.textContent ?? el?.textContent ?? '').trim();
+  root.addEventListener('focusin', (e) => {
+    const t = /** @type {HTMLElement} */ (e.target);
+    /** @type {string[]} */
+    const trail = [screen.title];
+    const item = root.querySelector('.s-editor__head .s-h2');
+    if (item) trail.push(text(item));
+    const card = t.closest('.s-card, .s-each__item');
+    const heading = card?.querySelector('.s-h2:not([data-context-skip]), .s-h3');
+    if (heading && card?.contains(heading) && text(heading) !== trail[trail.length - 1]) trail.push(text(heading).replace(/ \(\d+\)$/, ''));
+    /** @type {string[]} */
+    const lists = [];
+    let d = t.closest('details');
+    while (d && root.contains(d)) {
+      const title = d.querySelector(':scope > summary .s-list__title');
+      if (title) lists.unshift(text(title));
+      d = d.parentElement?.closest('details') ?? null;
+    }
+    trail.push(...lists);
+    const field = t.closest('.s-field');
+    const label = field?.querySelector('.s-field__label, .s-switch-row__text');
+    if (label && !t.matches('summary, summary *')) trail.push(text(label));
+    clear(bar).append(
+      h('span', { class: 's-context__lead', text: 'You’re editing' }),
+      ...trail.map((x, i) => h(i === trail.length - 1 ? 'strong' : 'span', { class: 's-context__part', text: x }))
+    );
+    bar.hidden = trail.length < 2;
+  });
 }
 
 /** @param {string} role */

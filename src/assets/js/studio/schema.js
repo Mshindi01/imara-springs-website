@@ -906,22 +906,23 @@ export const screenById = (id) => SCREENS.find((s) => s.id === id);
 /** Home page sections: the fields each section can have (by key), for the Home screen. */
 /** @type {Record<string, any>} */
 export const HOME_FIELDS = {
-  eyebrow: { key: 'eyebrow', label: 'Small heading', type: 'text', max: 60 },
-  title: { key: 'title', label: 'Headline', type: 'text', max: 80 },
-  script: { key: 'script', label: 'Handwritten line', type: 'text', max: 40 },
-  text: { key: 'text', label: 'Text', type: 'textarea', max: 400 },
-  lead: { key: 'lead', label: 'Opening line', type: 'textarea', max: 300 },
-  statement: { key: 'statement', label: 'Statement', type: 'textarea', max: 300 },
-  image: { key: 'image', label: 'Background photo or video', type: 'media', ratio: '16:9' },
-  media: { key: 'media', label: 'Photo or video', type: 'media', ratio: '3:2' },
-  linkLabel: { key: 'linkLabel', label: 'Link words', type: 'text', max: 40 },
-  count: { key: 'count', label: 'How many to show', type: 'number', min: 1, max: 12 },
-  button: ctaButton('button', 'Button'),
-  link: ctaButton('link', 'Link'),
+  eyebrow: { key: 'eyebrow', label: 'Small heading', type: 'text', max: 60, shows: 'The small capital letters just above the headline' },
+  title: { key: 'title', label: 'Headline', type: 'text', max: 80, shows: 'The big bold words of this section' },
+  script: { key: 'script', label: 'Handwritten line', type: 'text', max: 40, shows: 'The line in handwriting under the headline' },
+  text: { key: 'text', label: 'Text', type: 'textarea', max: 400, shows: 'The paragraph under the headline' },
+  lead: { key: 'lead', label: 'Opening line', type: 'textarea', max: 300, shows: 'The first line under the headline' },
+  statement: { key: 'statement', label: 'Statement', type: 'textarea', max: 300, shows: 'The large sentence beside the numbers' },
+  image: { key: 'image', label: 'Background photo or video', type: 'media', ratio: '16:9', shows: 'Behind the whole banner (a YouTube video plays silently, once visitors allow videos)' },
+  media: { key: 'media', label: 'Photo or video', type: 'media', ratio: '3:2', shows: 'The picture beside the text' },
+  linkLabel: { key: 'linkLabel', label: 'Link words', type: 'text', max: 40, shows: 'The small link under each card' },
+  count: { key: 'count', label: 'How many to show', type: 'number', min: 1, max: 12, shows: 'How many cards appear in this section' },
+  button: { ...ctaButton('button', 'Button'), shows: 'The button at the end of this section' },
+  link: { ...ctaButton('link', 'Link'), shows: 'The "see all" link at the end of this section' },
   buttons: {
     key: 'buttons',
     label: 'Buttons',
     type: 'list',
+    shows: 'The buttons under the headline, left to right',
     add: 'Add a button',
     title: 'label',
     template: { label: '', href: '', variant: 'outline' },
@@ -935,6 +936,7 @@ export const HOME_FIELDS = {
     key: 'items',
     label: 'Items',
     type: 'list',
+    shows: 'The tiles or numbers in this section, in order',
     add: 'Add an item',
     title: 'title',
     fields: [
@@ -947,6 +949,23 @@ export const HOME_FIELDS = {
     ],
     onlyKeys: true,
   },
+};
+
+/** One plain sentence per home section: what it is on the page. */
+/** @type {Record<string, string>} */
+export const HOME_SECTION_HELP = {
+  hero: 'The big banner at the very top: the first thing everyone sees.',
+  'ways-in': 'The tiles under the banner: quick ways into the website.',
+  sunday: 'This Sunday: a short invitation and where to find us.',
+  pillars: 'The circle of pillars with a short introduction and a button.',
+  metrics: 'The numbers that tell our story, beside a photo.',
+  'new-here': 'The green "New here?" strip. Its words are shared by every page (Settings).',
+  happening: 'The latest announcements. Hidden by itself when there are none.',
+  'missed-sunday': 'The latest sermon from each location that has one.',
+  ministries: 'A taste of our care communities, with a link to all of them.',
+  locations: 'A card for each of our locations.',
+  stories: 'Stories of changed lives. Hidden by itself when there are none.',
+  cta: 'The closing band with the Get Connected button.',
 };
 
 /** Friendly names for the home sections (by id). */

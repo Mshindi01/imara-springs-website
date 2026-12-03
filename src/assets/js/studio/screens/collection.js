@@ -8,7 +8,7 @@
  */
 import * as store from '../store.js';
 import { h, icon, button, clear, enter, nextId } from '../dom.js';
-import { renderFields, optionLabel, isPending, optionsFrom, slugify } from '../form.js';
+import { renderFields, optionLabel, isPending, optionsFrom, slugify, tool } from '../form.js';
 import { picture, youtubeId } from '../media.js';
 import { sections as headSections } from './form-screen.js';
 
@@ -120,8 +120,8 @@ function listView(page) {
             ? h(
                 'span',
                 { class: 's-list__tools' },
-                h('button', { type: 'button', class: 's-icon-btn', 'aria-label': `Move ${it[col.title] ?? ''} up`, disabled: n === 0, on: { click: () => move(group.path, i, shown[n - 1].i, `[aria-label^="Move ${CSS.escape(it[col.title] ?? '')} up"]`) } }, icon('arrow-up')),
-                h('button', { type: 'button', class: 's-icon-btn', 'aria-label': `Move ${it[col.title] ?? ''} down`, disabled: n === shown.length - 1, on: { click: () => move(group.path, i, shown[n + 1].i, `[aria-label^="Move ${CSS.escape(it[col.title] ?? '')} down"]`) } }, icon('arrow-down'))
+                tool('Up', 'arrow-up', `Move ${it[col.title] ?? ''} up`, () => move(group.path, i, shown[n - 1].i, `[aria-label^="Move ${CSS.escape(it[col.title] ?? '')} up"]`), { disabled: n === 0 }),
+                tool('Down', 'arrow-down', `Move ${it[col.title] ?? ''} down`, () => move(group.path, i, shown[n + 1].i, `[aria-label^="Move ${CSS.escape(it[col.title] ?? '')} down"]`), { disabled: n === shown.length - 1 })
               )
             : null,
           h('a', { class: 's-btn s-btn--outline s-btn--small', href: `#edit=${g}:${encodeURIComponent(key)}` }, icon('pencil'), h('span', {}, 'Edit', h('span', { class: 'sr-only', text: ` ${it[col.title] ?? ''}` })))
