@@ -52,7 +52,7 @@ export function render(page) {
   const how = h(
     'section',
     { class: 's-how', 'aria-label': 'How the Studio works' },
-    h('p', { class: 's-hello', text: `Hello ${u?.name ?? ''}. You’re signed in as ${roleLabel(u?.role ?? 'admin')}${u?.branch ? ` at ${branchOf(u.branch)}` : ''}.` }),
+    h('p', { class: 's-hello', text: `Hello ${u?.name ?? ''}. You’re signed in as ${roleLabel(u?.role ?? 'church')}${u?.branch ? ` at ${branchOf(u.branch)}` : ''}.` }),
     h(
       'ol',
       { class: 's-how__steps', role: 'list' },
@@ -115,7 +115,7 @@ export function render(page) {
       'To approve',
       'Nothing goes on the website about a person or their story until it’s approved.',
       [
-        { show: can('people') && unapproved > 0, icon: 'user-round', text: `${unapproved} ${unapproved === 1 ? 'person' : 'people'} waiting for approval`, why: 'Their card stays off the website until an approver switches "Approved" on.', action: 'Review people', href: link('people') },
+        { show: can('people') && unapproved > 0, icon: 'user-round', text: `${unapproved} ${unapproved === 1 ? 'person' : 'people'} waiting for approval`, why: 'Their card stays off the website until a church editor switches "Approved" on.', action: 'Review people', href: link('people') },
         { show: can('stories') && storiesWaiting > 0, icon: 'book-open', text: `${storiesWaiting} ${storiesWaiting === 1 ? 'story' : 'stories'} waiting for approval`, why: 'Approved stories appear on Stories & Socials.', action: 'Review stories', href: link('stories') },
         { show: can('stories') && noPermission > 0, icon: 'shield', text: `${noPermission} ${noPermission === 1 ? 'story has' : 'stories have'} no permission recorded`, why: 'We never publish a story without the person’s permission.', action: 'Record permission', href: link('stories') },
         { show: can('media') && photosNoConsent > 0, icon: 'images', text: `${photosNoConsent} photo${photosNoConsent === 1 ? '' : 's'} without permission`, why: 'Everyone in a photo must agree before it is used.', action: 'Open Photos & media', href: link('media') },
@@ -175,7 +175,6 @@ export function render(page) {
     ['events', 'calendar-days', 'Add an event', 'Or import a term from Excel'],
     ['locations', 'radio', 'Go live on Sunday', 'Open your location, then "We’re live"'],
     ['people', 'user-round', 'Approve people', 'Pastors, elders and their stories'],
-    ['theme', 'palette', 'Theme of the year', 'The colours of the year'],
   ].filter(([id]) => can(id));
   const recent = store.history().slice(0, 6);
 

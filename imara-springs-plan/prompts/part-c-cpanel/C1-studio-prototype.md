@@ -58,21 +58,13 @@ Each screen edits the real fields from `src/data/`. Lists can be added to, edite
 11. **Resources:** documents (upload a PDF: title, category, description).
 12. **Giving:** paybill per branch, account wording, the M-Pesa steps text, bank/cheque details, "Why we give". No payment settings.
 13. **About:** who we are, rallying call, values, Vision 2030, statement of faith.
-14. **Theme of the year:** this one works for real in the browser:
-    - colour pickers (accent, deep, sky…) with a **live preview** of Home;
-    - an **automatic contrast check** that blocks unreadable pairs (reuse `tools/lib` contrast maths in the browser);
-    - theme name, tagline and hero image;
-    - a scheduled switch date;
-    - past themes to restore.
+14. ~~Theme of the year~~ (removed 2026-12-03: the colours stay as they are).
 15. **Media library:** every photo with its consent fields (who, permission given, children present), crop sizes, where it's used.
-16. **Users & roles** (mock):
-    - admin;
-    - editor;
-    - **branch editor** (only their branch);
-    - **ministry editor** (updates for their ministry at their branch);
-    - who approves.
+16. **Users & roles** (mock): only **two kinds of user** (the church's decision, 2026-12-03):
+    - **church editor:** the whole church, approvals, users and settings;
+    - **branch editor:** their own location only (its page, and its own announcements, updates, events and stories).
 
-    Shows what each role can see.
+    Shows what each role can see, and an **activity log** (who did what, when).
 17. **Settings:** the serve link, the ChurchTrac connect card link, cookie categories (bumping the version re-asks everyone), sample-label switch.
 18. **Recently removed** and **History** (revisions per item, restore).
 

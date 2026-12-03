@@ -25,7 +25,6 @@ const SCREENS = {
   signin: () => import('./screens/signin.js'),
   dashboard: () => import('./screens/dashboard.js'),
   home: () => import('./screens/home.js'),
-  theme: () => import('./screens/theme.js'),
   media: () => import('./screens/media-library.js'),
   users: () => import('./screens/users.js'),
   removed: () => import('./screens/removed.js'),
@@ -60,7 +59,8 @@ export async function init() {
   wireShell(screen, href, announce);
 
   if (!screen) return;
-  const user = store.user();
+  // a draft from before the two roles (admin, editor…): sign in again
+  const user = store.user() && ROLES.some((r) => r.id === store.user()?.role) ? store.user() : null;
   if (!user && screen.id !== 'signin') {
     location.replace(href('/studio/'));
     return;
@@ -79,7 +79,7 @@ export async function init() {
     root,
     screen,
     href,
-    ctx: { screen, path: '', role: user?.role ?? 'admin', validators: [], announce },
+    ctx: { screen, path: '', role: user?.role ?? 'church', validators: [], announce },
     beforeSave: (fn) => guards.push(fn),
     preview: (path, to) => openPreview(screen, href, path, to),
     saveDraft: () => saveDraft(),
@@ -136,7 +136,7 @@ export async function init() {
       },
     });
     discardBtn.hidden = true;
-    const previewBtn = screen.preview || screen.id === 'theme' ? button('Preview', { iconName: 'eye', on: () => page.preview(), attrs: { 'data-screen-preview': '' } }) : null;
+    const previewBtn = screen.preview ? button('Preview', { iconName: 'eye', on: () => page.preview(), attrs: { 'data-screen-preview': '' } }) : null;
     actions.append(dirtyChip, discardBtn, previewBtn ?? '', saveBtn);
     store.onChange(() => {
       dirtyChip.hidden = !store.isDirty();

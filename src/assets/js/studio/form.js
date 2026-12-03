@@ -159,7 +159,7 @@ export function renderField(field, obj, ctx) {
     store.set(field.key, v, obj);
     store.touch();
   };
-  const locked = field.roles && !field.roles.includes(ctx.role) ? `Only ${field.roles.includes('approver') ? 'an approver' : 'an admin'} can change this.` : null;
+  const locked = field.roles && !field.roles.includes(ctx.role) ? 'Only a church editor can change this.' : null;
   const error = errorEl();
   /** @param {HTMLElement} el @param {() => string | null} check */
   const validator = (el, check) => ctx.validators.push({ el, check, error });
@@ -222,7 +222,10 @@ export function renderField(field, obj, ctx) {
     }
 
     case 'select': {
-      const opts = field.options ?? optionsFrom(field.optionsFrom);
+      let opts = field.options ?? optionsFrom(field.optionsFrom);
+      // a branch editor posts for their own location only
+      const own = store.user()?.branch;
+      if (field.key === 'branch' && ctx.role === 'branch' && own) opts = opts.filter((/** @type {any} */ o) => o.value === own);
       const known = opts.some((/** @type {any} */ o) => o.value === value);
       const control = h(
         'select',

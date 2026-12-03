@@ -25,10 +25,10 @@ const COLLECTIONS = /** @type {[string, string, number, string][]} */ ([
 ]);
 
 /** Whole files edited by one form screen. */
-const FILES = /** @type {Record<string, string>} */ ({ home: 'home', about: 'about', give: 'giving', theme: 'theme', site: 'settings', cookies: 'settings', imnew: 'imnew', sermons: 'sermons', privacy: 'privacy' });
+const FILES = /** @type {Record<string, string>} */ ({ home: 'home', about: 'about', give: 'giving', site: 'settings', cookies: 'settings', imnew: 'imnew', sermons: 'sermons', privacy: 'privacy' });
 
 /** Pages that the Studio prototype doesn't edit yet (say so honestly). Every page has a screen now. */
-const NOT_YET = /** @type {Record<string, string>} */ ({});
+const NOT_YET = /** @type {Record<string, string>} */ ({ theme: 'The site\u2019s picture (fixed)' });
 
 /**
  * @param {string} path

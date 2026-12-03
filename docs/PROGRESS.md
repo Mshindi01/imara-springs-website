@@ -4,6 +4,13 @@
 
 ## Done
 
+### C1: two kinds of user, the activity log, no theme screen (2026-12-03)
+- **Only two roles** (the church's decision): **Church editor** (everything: approvals, users, settings) and **Branch editor** (their own location: its page and its own announcements, updates, events and stories; the location choice is fixed to theirs). Removed: editor, ministry editor, approver, and the ministries' "who may post updates" list. Old drafts with an old role go back to sign-in.
+- **Activity log** on Users & roles: every sign-in, save, removal, put-back and go-back with who (name, role, location), when, the screen and what changed; filter by person or action (`store.activity()`, latest 300). In C2: the audit_log table.
+- **Theme of the year screen removed** (the colours stay as they are; `theme.json` and the build's theme.css are unchanged).
+- **Fixed:** a location with link-less (hidden) social accounts couldn't be saved; an empty social link is now allowed (it simply doesn't show).
+- Docs: C1/C2 prompts (roles, audit log, no theme editor), STUDIO_REVIEW, CLIENT_NOTES, ROADMAP, plan README; spec regenerated (22 screens).
+
 ### C1: screens for I'm New, Sermons and Privacy (2026-12-03)
 - Three new form screens with live sketches: **I'm New page** (welcome, first-Sunday slides, connect card, nearest location), **Sermons page** (headline, card button words, the "Join us live" words) and **Privacy page** (Admin only: the promises, who to contact, the policy document). Every public page now has a Studio screen; Photos & media's "Used in" links to them. 23 screens in `docs/STUDIO_SPEC.md`.
 

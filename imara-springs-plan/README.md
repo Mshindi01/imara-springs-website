@@ -13,7 +13,7 @@ imara-springs-plan/
 │   ├── DESIGN_SYSTEM.md               ← colours, type, components, the pillars circle, OUR OWN MOTION (§5)
 │   ├── CONTENT.md                     ← structure, every page and section, microcopy, [CONFIRM] items
 │   ├── PRIVACY.md                     ← no WhatsApp links, click-to-load embeds, consent rules
-│   ├── LATER_CPANEL.md                ← Part C design (CMS + theme editor, ChurchTrac, newsletter, giving, posters)
+│   ├── LATER_CPANEL.md                ← Part C design (the Studio CMS, ChurchTrac, giving as "how to give")
 │   └── reference/                     ← logo, Mariners pillar-circle screenshot
 └── prompts/
     ├── part-a-website/   A1 foundations · A2 design system & motion · A3 home
@@ -27,7 +27,7 @@ imara-springs-plan/
 - **Our Pillars** (Connect · Follow · Belong · Grow): the Mariners-style circle on Home, and the whole vibe of the Pillars page. It turns slowly (8s) with eased dissolves, can be paused, and stops when someone picks.
 - **Branch pages** hold the sermons (one YouTube channel each), Give to <branch>, pastors, the Dream Team (hidden when empty) and announcements. `/watch/` is a branch chooser.
 - **Motion:** all our own, with no libraries. Handwriting **writes itself on** (the tagline, signatures, pillar taglines), key headlines **read out** word by word, and everything uses gentle ease-in-out curves.
-- **Theme of the year:** one `theme.json` now, a CMS screen with live preview + contrast check in Part C.
+- **Theme of the year:** one `theme.json`; the colours stay as they are (no Studio screen, decided 2026-12-03).
 - **Giving** is "how to give": paybills, bank details and steps. **No payment providers.** **Never:** WhatsApp group links.
 
 ## How to run it

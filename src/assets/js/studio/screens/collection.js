@@ -45,13 +45,12 @@ export function render(page) {
 
 /* ───────────── scoping by role ───────────── */
 
-/** Which items this role may see (branch and ministry editors see their own). @param {any} item */
+/** Which items this role may see (a branch editor sees their own location’s). @param {any} item */
 function inScope(item, /** @type {any} */ screen) {
   const u = store.user();
-  if (!u || u.role === 'admin' || u.role === 'editor' || u.role === 'approver') return true;
+  if (!u || u.role !== 'branch') return true;
   if (screen.id === 'locations') return u.role === 'branch' && item.slug === u.branch;
-  if (u.role === 'branch' && 'branch' in item) return item.branch === u.branch || item.branch === 'all';
-  if (u.role === 'ministry' && 'ministry' in item) return !item.ministry || item.ministry === u.ministry;
+  if ('branch' in item) return item.branch === u.branch;
   return true;
 }
 
@@ -204,7 +203,6 @@ function addItem(page, g) {
   const item = structuredClone(group.template ?? {});
   const u = store.user();
   if (u?.role === 'branch' && 'branch' in item) item.branch = u.branch;
-  if (u?.role === 'ministry' && 'ministry' in item) item.ministry = u.ministry;
   item[col.key] = `new-${Math.random().toString(36).slice(2, 7)}`;
   if (group.path === 'posts.posts') item.slug = '';
   arr.push(item);

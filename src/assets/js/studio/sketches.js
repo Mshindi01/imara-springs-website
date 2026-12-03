@@ -206,7 +206,6 @@ function ministry(m) {
     `/ministries/${m.branch && m.branch !== 'all' ? ` and /locations/${m.branch}/` : ' and every location page'}`,
     sec('Its card', {}, media('image', m.image), P('name', 'title', m.name), P('forWho', 'eyebrow', m.forWho), P('summary', 'text', m.summary), row(null, chip('branch', branchName(m.branch)), m.featured ? chip('featured', 'Shown first') : null)),
     updates.length ? sec('Its updates', { cls: 'mp__sec--soft' }, list('', updates.map((/** @type {any} */ p) => p.title))) : sec('Its updates', { hidden: 'no updates posted yet' }),
-    (m.posters ?? []).length ? sec('Who may post (not shown on the website)', { cls: 'mp__sec--aside' }, list('posters', m.posters.map((/** @type {any} */ p) => `${p.name} · ${branchName(p.branch)}`))) : null
   );
 }
 
@@ -215,7 +214,7 @@ function person(p, group) {
   const shown = p.approved || p.sample;
   return frame(
     group === 'people.executivePastors' ? `/about/our-people/ and /locations/${p.branch}/` : '/about/our-people/',
-    shown ? null : sec('Not on the website yet', { cls: 'mp__sec--warn' }, P('approved', 'text', 'Waiting for approval: the card stays hidden until an approver switches "Approved" on.')),
+    shown ? null : sec('Not on the website yet', { cls: 'mp__sec--warn' }, P('approved', 'text', 'Waiting for approval: the card stays hidden until a church editor switches "Approved" on.')),
     sec('Their card', {}, h('span', { class: ['mp__pic', 'mp__pic--portrait', !p.photo && 'mp__pic--none'], 'data-part': 'photo', text: p.photo ? 'Photo' : 'No photo yet' }), P('name', 'title', p.name), P('title', 'eyebrow', p.title), P('word', 'text', p.word), group === 'people.leadPastors' && (p.serves ?? []).length ? row('serves', p.serves.map((/** @type {string} */ s) => chip('serves', branchName(s)))) : null, group === 'people.executivePastors' ? chip('branch', branchName(p.branch)) : null),
     known(p.bio) ? sec('Their full story (opens from the card)', { cls: 'mp__sec--soft' }, P('name', 'title', p.name), P('spouse', 'eyebrow', known(p.spouse) ? `With ${p.spouse}` : ''), P('bio', 'text', p.bio, 160)) : sec('Full story', { hidden: 'add their story', part: 'bio' })
   );

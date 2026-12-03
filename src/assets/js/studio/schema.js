@@ -17,19 +17,21 @@
  *             title = the field shown as each item's heading
  */
 
-/** @typedef {'admin' | 'editor' | 'branch' | 'ministry' | 'approver'} Role */
+/**
+ * Two kinds of user (the church's decision, 2026-12-03):
+ *  - church: the whole church: every screen, approvals, users and settings;
+ *  - branch: one location: its page, and its own announcements, updates, events and stories.
+ * @typedef {'church' | 'branch'} Role
+ */
 
 /** @type {{ id: Role, label: string, text: string }[]} */
 export const ROLES = [
-  { id: 'admin', label: 'Admin', text: 'Everything, including users, roles and settings.' },
-  { id: 'editor', label: 'Editor', text: 'All website content. Not users or settings.' },
-  { id: 'branch', label: 'Branch editor', text: 'Only their own location: its page, its sermons, its events and updates.' },
-  { id: 'ministry', label: 'Ministry editor', text: 'Updates and events for their ministry at their location.' },
-  { id: 'approver', label: 'Approver', text: 'Approves people, photos and stories before they go live.' },
+  { id: 'church', label: 'Church editor', text: 'The whole church: every page and location, approving people, photos and stories, users and settings.' },
+  { id: 'branch', label: 'Branch editor', text: 'One location: its page (services, live, sermons, teams, giving) and its own announcements, updates, events and stories.' },
 ];
 
-const ALL = /** @type {Role[]} */ (['admin', 'editor', 'branch', 'ministry', 'approver']);
-const EDITORS = /** @type {Role[]} */ (['admin', 'editor']);
+const ALL = /** @type {Role[]} */ (['church', 'branch']);
+const CHURCH = /** @type {Role[]} */ (['church']);
 
 export const PLATFORMS = [
   { value: 'youtube', label: 'YouTube' },
@@ -107,7 +109,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'house',
     intro: 'Choose which sections show on the home page and in what order, and edit their words, photos and videos.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'custom',
     files: ['home'],
     preview: '/',
@@ -118,7 +120,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'map-pin',
     intro: 'Each location has its own page. Sections appear on the page only once they have something in them.',
-    roles: ['admin', 'editor', 'branch'],
+    roles: ALL,
     kind: 'collection',
     files: ['locations'],
     preview: '/locations/{key}/',
@@ -253,7 +255,7 @@ export const SCREENS = [
               template: { platform: 'facebook', url: '', handle: '' },
               fields: [
                 { key: 'platform', label: 'Platform', type: 'select', options: PLATFORMS },
-                { key: 'url', label: 'Link', type: 'link', required: true },
+                { key: 'url', label: 'Link', type: 'link', help: 'Leave it empty until the account is live: it won’t show without a link.' },
                 { key: 'handle', label: 'Handle', type: 'text', max: 40, help: 'e.g. @ImaraLIFEchapel' },
               ],
               shows: '"Follow" section on the branch page, Stories & Socials',
@@ -276,7 +278,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'circle-dot',
     intro: 'The five pillars around the circle. Each one has its words, a verse and the buttons people press to take a step.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'collection',
     files: ['pillars'],
     preview: '/pillars/',
@@ -361,7 +363,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'info',
     intro: 'Who we are, our rallying call, our values, Vision 2030 and what we believe.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'form',
     files: ['about'],
     preview: '/about/',
@@ -411,7 +413,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'sparkles',
     intro: 'The page every "Get Connected" button opens: the welcome, what to expect on a first Sunday, and the connect card.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'form',
     files: ['imnew'],
     preview: '/im-new/',
@@ -479,7 +481,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'play',
     intro: 'The words on the Sermons page. The sermons themselves are added on each location\u2019s screen.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'form',
     files: ['sermons'],
     preview: '/sermons/',
@@ -512,7 +514,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'shield',
     intro: 'How the website handles privacy, in plain words. Change it only when what the website does changes.',
-    roles: ['admin'],
+    roles: CHURCH,
     kind: 'form',
     files: ['privacy'],
     preview: '/privacy/',
@@ -556,7 +558,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'git-merge',
     intro: 'The milestones of Lifespring Chapel and Nairobi Chapel Imara, and how they became one church. Drag them, or use Move up and Move down.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'collection',
     files: ['about'],
     preview: '/about/#history',
@@ -597,7 +599,7 @@ export const SCREENS = [
     group: 'Website',
     icon: 'heart-handshake',
     intro: 'How people give: each location’s paybill, the account words, the steps and the bank details. There are no online payments.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'form',
     files: ['give', 'locations'],
     preview: '/give/',
@@ -662,7 +664,7 @@ export const SCREENS = [
     group: 'Content',
     icon: 'megaphone',
     intro: 'Announcements show on Home and the location pages. Ministry updates are short stories with photos; each gets its own page.',
-    roles: ['admin', 'editor', 'branch', 'ministry', 'approver'],
+    roles: ALL,
     kind: 'collection',
     files: ['announcements', 'posts'],
     preview: '/news/{key}/',
@@ -719,7 +721,7 @@ export const SCREENS = [
     group: 'Content',
     icon: 'calendar-days',
     intro: 'Add events one by one, or bring in a whole term at once from an Excel or CSV file.',
-    roles: ['admin', 'editor', 'branch', 'ministry'],
+    roles: ALL,
     kind: 'collection',
     files: ['events'],
     preview: '/events/',
@@ -763,8 +765,8 @@ export const SCREENS = [
     title: 'Ministries',
     group: 'Content',
     icon: 'users',
-    intro: 'Our care communities. Each one can share short updates; choose who may post them.',
-    roles: EDITORS,
+    intro: 'Our care communities. Their updates are posted in Announcements & updates.',
+    roles: CHURCH,
     kind: 'collection',
     files: ['ministries'],
     preview: '/ministries/',
@@ -774,7 +776,7 @@ export const SCREENS = [
           path: 'ministries.ministries',
           label: 'Care communities',
           add: 'Add a ministry',
-          template: { slug: '', name: '', kind: '', branch: 'all', summary: '', forWho: '', image: null, featured: false, posters: [] },
+          template: { slug: '', name: '', kind: '', branch: 'all', summary: '', forWho: '', image: null, featured: false },
         },
       ],
       key: 'slug',
@@ -794,24 +796,6 @@ export const SCREENS = [
             { key: 'featured', label: 'Show it first', type: 'switch' },
           ],
         },
-        {
-          title: 'Who may post updates',
-          intro: 'These people can post updates for this ministry (as Ministry editors).',
-          fields: [
-            {
-              key: 'posters',
-              label: 'People',
-              type: 'list',
-              add: 'Add a person',
-              title: 'name',
-              template: { name: '', branch: 'all' },
-              fields: [
-                { key: 'name', label: 'Name', type: 'text', max: 60 },
-                { key: 'branch', label: 'At', type: 'select', optionsFrom: 'branchesAll' },
-              ],
-            },
-          ],
-        },
       ],
     },
   },
@@ -821,7 +805,7 @@ export const SCREENS = [
     group: 'Content',
     icon: 'user-round',
     intro: 'Pastors and elders. Nobody appears on the website until their photo and words are approved.',
-    roles: ['admin', 'editor', 'approver'],
+    roles: CHURCH,
     kind: 'collection',
     files: ['people'],
     preview: '/about/our-people/',
@@ -848,7 +832,7 @@ export const SCREENS = [
             { key: 'photo', label: 'Photo', type: 'media', ratio: '4:5', photoOnly: true },
             { key: 'word', label: 'A short word', type: 'textarea', max: 240, shows: 'The card' },
             { key: 'bio', label: 'Their full story', type: 'textarea', max: 2000, shows: 'Opens from the card' },
-            { key: 'approved', label: 'Approved to show on the website', type: 'switch', roles: ['admin', 'approver'], help: 'Only an approver can switch this on.' },
+            { key: 'approved', label: 'Approved to show on the website', type: 'switch', roles: CHURCH, help: 'Only a church editor can switch this on.' },
           ],
         },
       ],
@@ -860,7 +844,7 @@ export const SCREENS = [
     group: 'Content',
     icon: 'book-open',
     intro: 'Testimonies of changed lives. Record the person’s permission before a story goes live.',
-    roles: ['admin', 'editor', 'branch', 'approver'],
+    roles: ALL,
     kind: 'collection',
     files: ['stories'],
     preview: '/stories/{key}/',
@@ -898,7 +882,7 @@ export const SCREENS = [
             { key: 'permission.given', label: 'They gave permission to share this story', type: 'switch', required: true },
             { key: 'permission.by', label: 'Who gave it', type: 'text', max: 60, help: 'Their name, or a parent’s for a child.' },
             { key: 'permission.date', label: 'When', type: 'date' },
-            { key: 'approved', label: 'Approved to go live', type: 'switch', roles: ['admin', 'approver'] },
+            { key: 'approved', label: 'Approved to go live', type: 'switch', roles: CHURCH, help: 'Only a church editor can switch this on.' },
           ],
         },
         { title: 'The full story', fields: BLOCKS },
@@ -912,7 +896,7 @@ export const SCREENS = [
     group: 'Content',
     icon: 'file-text',
     intro: 'Documents people can download: the Constitution, the Statement of Faith, policies.',
-    roles: EDITORS,
+    roles: CHURCH,
     kind: 'collection',
     files: ['resources'],
     preview: '/about/resources/',
@@ -941,22 +925,9 @@ export const SCREENS = [
     group: 'Content',
     icon: 'images',
     intro: 'Every photo on the website, where it is used, and the permission we have for it.',
-    roles: ['admin', 'editor', 'approver', 'branch'],
+    roles: ALL,
     kind: 'custom',
     files: ['studio'],
-  },
-
-  /* ── Look ── */
-  {
-    id: 'theme',
-    title: 'Theme of the year',
-    group: 'Look',
-    icon: 'palette',
-    intro: 'Each year’s theme brings its own colours. Pick them here: the preview updates as you go, and colours that are hard to read are blocked.',
-    roles: EDITORS,
-    kind: 'custom',
-    files: ['theme', 'studio'],
-    preview: '/',
   },
 
   /* ── Admin ── */
@@ -965,8 +936,8 @@ export const SCREENS = [
     title: 'Users & roles',
     group: 'Admin',
     icon: 'shield',
-    intro: 'Who can sign in to the Studio and what each person can do.',
-    roles: ['admin'],
+    intro: 'Who can sign in (church editors and branch editors), what each can do, and a log of who did what and when.',
+    roles: CHURCH,
     kind: 'custom',
     files: ['studio'],
   },
@@ -976,7 +947,7 @@ export const SCREENS = [
     group: 'Admin',
     icon: 'settings',
     intro: 'Links used across the website, the cookie choices, and switches for going live.',
-    roles: ['admin'],
+    roles: CHURCH,
     kind: 'form',
     files: ['site', 'cookies'],
     sections: [
@@ -1039,7 +1010,7 @@ export const SCREENS = [
 ];
 
 /** The sidebar groups, in order. */
-export const GROUPS = ['Overview', 'Website', 'Content', 'Look', 'Admin'];
+export const GROUPS = ['Overview', 'Website', 'Content', 'Admin'];
 
 /** @param {string} id */
 export const screenById = (id) => SCREENS.find((s) => s.id === id);

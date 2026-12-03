@@ -6,7 +6,7 @@
 |---|---|---|---|
 | **A: Website draft** | Netlify | Every page, the pillars circle, our own animations, data-driven content, the theme of the year | A1–A6 |
 | **B: Client rounds** | Netlify | Feedback → changes → redeploy, until sign-off | repeatable |
-| **C: CMS** | C1 Netlify (HTML prototype) → C2 cPanel (PHP + MySQL) | The Studio CMS (incl. the theme-of-the-year editor), giving shown as "how to give" (no payment providers), optional ChurchTrac import | C1, C2 |
+| **C: CMS** | C1 Netlify (HTML prototype) → C2 cPanel (PHP + MySQL) | The Studio CMS (two kinds of user: church editor, branch editor; activity log), giving shown as "how to give" (no payment providers), optional ChurchTrac import | C1, C2 |
 
 ```
 A1 Foundations ─► A2 Design system & motion ─► A3 Home ─► A4 Pillars, Locations & Watch

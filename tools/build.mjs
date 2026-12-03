@@ -11,8 +11,8 @@
  * render src/pages/**\/*.page.mjs and src/templates/*.mjs through the layout →
  * sitemap.xml, robots.txt, _headers + _redirects (Netlify), 404.html.
  * The Studio (Part C1 prototype, /studio/): its own stylesheet (css/studio/index.css →
- * assets/css/studio.css), its starting data (studio/seed.json) and the shared colour maths
- * (src/lib/color.mjs → assets/js/studio/color.js). Never linked from the public site.
+ * assets/css/studio.css) and its starting data (studio/seed.json). Linked only from the
+ * footer "Staff" link.
  *
  * Environment overrides:
  *   BASE_PATH   serve under a sub-path (default: site.json basePath, "" on Netlify)
@@ -74,10 +74,6 @@ async function build() {
     await mkdir(dirname(join(ASSETS_OUT, rel)), { recursive: true });
     await copyFile(file, join(ASSETS_OUT, rel));
   }
-
-  // 2b. The Studio reuses the build's colour maths in the browser (one source of truth)
-  await mkdir(join(ASSETS_OUT, 'js/studio'), { recursive: true });
-  await copyFile(join(SRC, 'lib/color.mjs'), join(ASSETS_OUT, 'js/studio/color.js'));
 
   // 3. Branded placeholders
   await mkdir(join(ASSETS_OUT, 'images/placeholders'), { recursive: true });

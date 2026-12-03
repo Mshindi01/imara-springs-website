@@ -876,3 +876,8 @@ a.s-cardrow__title:hover { color: var(--blue); text-decoration: underline; }
 .mp__pic--round { width: 40px; min-height: 40px; border-radius: 50%; }
 .mp__slides { display: grid; grid-auto-flow: column; grid-auto-columns: 70%; gap: 4px; width: 100%; overflow: hidden; }
 .mp__slides .mp__card { align-content: start; }
+.s-log td { font-size: .8125rem; }
+.s-log__when { white-space: nowrap; color: var(--muted); }
+.s-log__role, .s-log__label { display: block; color: var(--muted); font-size: .75rem; }
+.s-log__label { margin-top: 2px; color: var(--deep); }
+.s-log__paths ul { margin: 0; padding-left: 1em; color: var(--muted); }

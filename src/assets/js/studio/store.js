@@ -14,24 +14,23 @@
 const KEY = 'imara-studio-draft';
 const VERSION = 1;
 const MAX_HISTORY = 60;
+const MAX_LOG = 300;
 const REMOVED_DAYS = 30;
 
-/** Studio-only data that has no file in src/data yet (users, media consent, past themes). */
+/** Studio-only data that has no file in src/data yet (users, media consent). */
 const STUDIO_DEFAULT = {
   users: [
-    { id: 'u-office', name: 'Church office', email: 'office@example.org', role: 'admin', branch: '', ministry: '' },
-    { id: 'u-syokimau', name: 'SyokimauLIFE editor', email: 'syokimau@example.org', role: 'branch', branch: 'syokimau', ministry: '' },
-    { id: 'u-clublife', name: 'Club LIFE leader', email: 'clublife@example.org', role: 'ministry', branch: 'imara', ministry: 'club-life' },
-    { id: 'u-approver', name: 'Elder (approvals)', email: 'approvals@example.org', role: 'approver', branch: '', ministry: '' },
+    { id: 'u-office', name: 'Church office', email: 'office@example.org', role: 'church', branch: '' },
+    { id: 'u-imara', name: 'ImaraLIFE editor', email: 'imara@example.org', role: 'branch', branch: 'imara' },
+    { id: 'u-syokimau', name: 'SyokimauLIFE editor', email: 'syokimau@example.org', role: 'branch', branch: 'syokimau' },
   ],
   media: {},
-  pastThemes: [],
-  themeSchedule: { name: '', date: '', accent: '', deep: '', sky: '' },
 };
 
 /** @typedef {{ id: string, at: string, by: string, file: string, screen: string, label: string, before: any }} Revision */
 /** @typedef {{ id: string, at: string, by: string, path: string, index: number, item: any, label: string, screen: string }} Removed */
-/** @typedef {{ v: number, seedHash: string, files: Record<string, any>, removed: Removed[], history: Revision[], user: { name: string, role: string, branch?: string, ministry?: string } | null, savedAt: string }} Draft */
+/** @typedef {{ id: string, at: string, by: string, role: string, branch: string, action: string, screen: string, label: string, paths: string[] }} Activity */
+/** @typedef {{ v: number, seedHash: string, files: Record<string, any>, removed: Removed[], history: Revision[], log: Activity[], user: { name: string, role: string, branch?: string } | null, savedAt: string }} Draft */
 
 /** @type {{ hash: string, built: string, basePath: string, data: Record<string, any>, tokens: Record<string, string> }} */
 let seed;
@@ -52,7 +51,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 /** @returns {Draft} */
 function emptyDraft() {
-  return { v: VERSION, seedHash: '', files: {}, removed: [], history: [], user: null, savedAt: '' };
+  return { v: VERSION, seedHash: '', files: {}, removed: [], history: [], log: [], user: null, savedAt: '' };
 }
 
 /** @returns {Draft} */
@@ -80,6 +79,7 @@ function write() {
     } catch (error) {
       // Full: drop the oldest history and try again. No storage at all: keep it in memory.
       if (saved.history.length) saved.history.splice(-Math.max(1, Math.ceil(saved.history.length / 4)));
+      else if (saved.log.length > 50) saved.log.splice(-Math.ceil(saved.log.length / 4));
       else {
         persistent = false;
         return false;
@@ -120,6 +120,22 @@ export const isDirty = () => dirty;
 export const isPersistent = () => persistent;
 export const removed = () => removedWork;
 export const history = () => saved.history;
+/** Who did what, when (newest first). */
+export const activity = () => saved.log;
+
+/**
+ * Add a line to the activity log (written straight away; the log is never undone).
+ * @param {string} action  signed in · saved · removed · put back · went back · cleared
+ * @param {string} label  in plain words
+ * @param {string} screen
+ * @param {string[]} [paths]  the data that changed
+ */
+export function logActivity(action, label, screen, paths = []) {
+  const u = saved.user;
+  saved.log.unshift({ id: uid(), at: new Date().toISOString(), by: u?.name || 'Someone', role: u?.role ?? '', branch: u?.branch ?? '', action, screen, label, paths: paths.slice(0, 12) });
+  saved.log = saved.log.slice(0, MAX_LOG);
+  write();
+}
 export const savedAt = () => saved.savedAt;
 /** The website data changed since this draft was made (a newer build). */
 export const seedChanged = () => Boolean(saved.seedHash && saved.seedHash !== seed.hash && Object.keys(saved.files).length);
@@ -161,7 +177,8 @@ export const user = () => saved.user;
 /** @param {Draft['user']} u */
 export function setUser(u) {
   saved.user = u;
-  write();
+  if (u) logActivity('signed in', `Signed in as ${u.role === 'branch' ? 'Branch editor' : 'Church editor'}`, 'signin');
+  else write();
   emit();
 }
 
@@ -173,22 +190,31 @@ const by = () => saved.user?.name || 'Someone';
  * @param {string} screen
  * @returns {{ ok: boolean, changed: number }}
  */
-export function save(label, screen) {
+export function save(label, screen, action = 'saved') {
   let changed = 0;
   const at = new Date().toISOString();
+  /** @type {string[]} */
+  const paths = [];
   for (const file of Object.keys(work)) {
     const before = saved.files[file] ?? original(file);
     if (same(work[file], before)) continue;
     changed++;
+    paths.push(...diffPaths(before, work[file], file));
     saved.history.unshift({ id: uid(), at, by: by(), file, screen, label, before: clone(before) });
     if (same(work[file], original(file))) delete saved.files[file];
     else saved.files[file] = clone(work[file]);
   }
   if (!same(saved.removed, removedWork)) changed ||= 1;
+  const known = new Set(saved.removed.map((r) => r.id));
+  const newlyRemoved = removedWork.filter((r) => !known.has(r.id));
   saved.removed = clone(removedWork);
   saved.history = saved.history.slice(0, MAX_HISTORY);
   saved.seedHash = seed.hash;
   saved.savedAt = at;
+  const who = { by: by(), role: saved.user?.role ?? '', branch: saved.user?.branch ?? '' };
+  if (changed) saved.log.unshift({ id: uid(), at, ...who, action, screen, label, paths: paths.slice(0, 12) });
+  for (const r of newlyRemoved) saved.log.unshift({ id: uid(), at, ...who, action: 'removed', screen: r.screen, label: `Removed “${r.label}”`, paths: [r.path] });
+  saved.log = saved.log.slice(0, MAX_LOG);
   const ok = write();
   dirty = false;
   emit();
@@ -236,7 +262,7 @@ export function restoreRemoved(id) {
   }
   list.splice(Math.min(entry.index, list.length), 0, entry.item);
   dirty = true;
-  save(`Put back “${entry.label}”`, entry.screen);
+  save(`Put back “${entry.label}”`, entry.screen, 'put back');
   return true;
 }
 
@@ -246,7 +272,7 @@ export function restoreRevision(id) {
   if (!rev) return false;
   work[rev.file] = clone(rev.before);
   dirty = true;
-  save(`Went back to the version before “${rev.label}”`, rev.screen);
+  save(`Went back to the version before “${rev.label}”`, rev.screen, 'went back');
   return true;
 }
 
@@ -270,6 +296,25 @@ export function changes(files) {
     out.push({ path, before: a, after: b });
   };
   for (const f of files) walk(original(f), work[f], f);
+  return out;
+}
+
+/** The leaf paths that differ between two versions of a file (for the activity log). @param {any} a @param {any} b @param {string} base */
+function diffPaths(a, b, base) {
+  /** @type {string[]} */
+  const out = [];
+  /** @param {any} x @param {any} y @param {string} p */
+  const walk = (x, y, p) => {
+    if (out.length >= 12 || same(x, y)) return;
+    if (x && y && typeof x === 'object' && typeof y === 'object' && Array.isArray(x) === Array.isArray(y)) {
+      // a list that changed length: name the list, not every shifted item
+      if (Array.isArray(x) && x.length !== y.length) return void out.push(p);
+      for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], `${p}.${k}`);
+      return;
+    }
+    out.push(p);
+  };
+  walk(a, b, base);
   return out;
 }
 

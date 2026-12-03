@@ -59,15 +59,12 @@ Write **`docs/AUTH_DESIGN.md`**, then **STOP** for Dennis.
   - optional **TOTP two-factor** for admins;
   - an audit log of sign-ins and changes.
 - Mention the alternative of a vendored, well-known PHP auth library and why or why not.
-- **Roles and permissions** as data (users, roles, permissions, and user ↔ branch / ministry scopes):
-  - admin;
-  - editor;
-  - **branch editor** (only their branch);
-  - **ministry editor** (updates for their ministry at their branch);
-  - approver.
+- **Roles and permissions** as data (users, roles, and user ↔ branch scope). There are **only two kinds of user** (the church's decision, 2026-12-03):
+  - **church editor:** the whole church: every screen, approving people, photos and stories, users and settings;
+  - **branch editor:** one location: its page and its own announcements, updates, events and stories.
 
   Show a table of what each role can do on each Studio screen, matching the approved prototype.
-- Where each table from Gate 1 is touched by auth (users, sessions, tokens, audit log), cross-referenced.
+- Where each table from Gate 1 is touched by auth (users, sessions, tokens, audit log), cross-referenced. The **audit log** is shown to church editors on the Users screen (who did what, when, filterable), as in the approved prototype.
 
 ## Then build (after both gates)
 1. **Foundation:**
@@ -86,7 +83,6 @@ Write **`docs/AUTH_DESIGN.md`**, then **STOP** for Dennis.
    - YouTube links: thumbnails downloaded and stored on our server;
    - Excel/CSV event import with the review screen;
    - the "We're live" link with auto-expiry;
-   - the Theme of the Year editor with the contrast check;
    - role scopes enforced on the server, not just hidden in the UI.
 6. **ChurchTrac** (only what the church's account offers, per `PART_C_DECISIONS.md`): connect-card link, and optionally events/announcements by iCal/RSS import on a cron, with manual Studio entries as the fallback.
 7. **Launch on cPanel:**
