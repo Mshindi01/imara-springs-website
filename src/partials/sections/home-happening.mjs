@@ -6,7 +6,7 @@ import { announcementCard } from '../cards.mjs';
 
 /**
  * 6 · Announcements: 1 featured + 2 announcements + Full calendar →. Renders ONLY when
- * there are announcements (events have their own section, home-events.mjs).
+ * there are announcements.
  * @param {import('../../lib/types.mjs').BuildContext} ctx
  * @param {any} s  home.json section "happening"
  */

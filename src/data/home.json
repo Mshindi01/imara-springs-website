@@ -107,17 +107,6 @@
       }
     },
     {
-      "id": "events",
-      "visible": true,
-      "eyebrow": "Coming up",
-      "title": "Events",
-      "count": 3,
-      "link": {
-        "label": "All events",
-        "href": "/events/"
-      }
-    },
-    {
       "id": "missed-sunday",
       "visible": true,
       "eyebrow": "Sermons",

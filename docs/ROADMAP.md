@@ -79,7 +79,7 @@ See `docs/LATER_CPANEL.md`. Same URLs as the static site, so moving from Netlify
 ### Branch pages grow with their content (CMS rule)
 Every section of a branch page (`templates/location.mjs` `branchHas()`) renders **only when it has content**: map (address / map link / directions), pastors (lead pastor here or teams), sermons (at least one message), ministries (any for this branch or all), "Happening at" (announcements), the Dream Team, socials, give (paybill or write-up). Hero facts (service times, venue) and buttons (Watch sermons, Give, Join live) follow the same rule, and links into a section (Home "Missed Sunday?", the Sermons chooser → `#sermons`) only list branches that have it. A new branch starts as a short page and **grows as the admin adds things**. The CMS (Part C) must keep this: no empty sections, no "coming soon" placeholders on live branch pages.
 
-The same rule holds site-wide: on **Home**, "Announcements" and "Events" are separate sections and each renders only when there is something to show (the stories teaser too); on **Stories & Socials**, the stories part disappears when there are no stories yet and the page is just the socials.
+The same rule holds site-wide: on **Home**, "Announcements" renders only when there are announcements (the stories teaser too); on **Stories & Socials**, the stories part disappears when there are no stories yet and the page is just the socials.
 
 ### Branch pages as front doors (SEO)
 Many people will search for their branch directly ("NarokLIFE", "Imara Springs Syokimau") and land on its page without ever seeing Home, so each branch page must stand on its own:

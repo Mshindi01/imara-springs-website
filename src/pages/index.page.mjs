@@ -13,7 +13,6 @@ import { homeSunday } from '../partials/sections/home-sunday.mjs';
 import { homePillars } from '../partials/sections/home-pillars.mjs';
 import { homeMetrics } from '../partials/sections/home-metrics.mjs';
 import { homeHappening } from '../partials/sections/home-happening.mjs';
-import { homeEvents } from '../partials/sections/home-events.mjs';
 import { homeMissedSunday } from '../partials/sections/home-missed-sunday.mjs';
 import { homeMinistries } from '../partials/sections/home-ministries.mjs';
 import { homeLocations } from '../partials/sections/home-locations.mjs';
@@ -31,7 +30,6 @@ const SECTIONS = {
   metrics: homeMetrics,
   'new-here': (/** @type {BuildContext} */ ctx) => newHereBand(ctx),
   happening: homeHappening,
-  events: homeEvents,
   'missed-sunday': homeMissedSunday,
   ministries: homeMinistries,
   locations: homeLocations,
