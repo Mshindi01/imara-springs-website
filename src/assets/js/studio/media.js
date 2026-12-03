@@ -103,6 +103,7 @@ export function describe(value) {
   const yt = /youtu/i.test(v) ? youtubeId(v) : null;
   if (yt) return { kind: 'youtube', label: 'YouTube video', id: yt };
   if (v.startsWith('studio-photo:')) return { kind: 'device', label: 'Photo added on this device', id: v.slice(13) };
+  if (/^images\/placeholders\//.test(v)) return { kind: 'placeholder', label: `Placeholder: ${(v.split('/').pop() ?? v).replace(/\.svg$/, '').replace(/-/g, ' ')}`, src: `${store.basePath()}/assets/${v}` };
   if (/^images\//.test(v)) return { kind: 'image', label: v.split('/').pop() ?? v, src: `${store.basePath()}/assets/${v}` };
   const ph = (store.data().photos?.placeholders ?? []).find((/** @type {any} */ p) => p.id === v);
   if (ph) return { kind: 'placeholder', label: `Placeholder: ${ph.label}`, src: `${store.basePath()}/assets/images/placeholders/${v}.svg` };

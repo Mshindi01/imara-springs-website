@@ -4,6 +4,11 @@
 
 ## Done
 
+### C1: clearer Dashboard and Photos & media (2026-12-03)
+- **Dashboard:** "how the Studio works" in three steps; **your locations at a glance** (a bar per location: how many of its 8 page sections show, what it's waiting for, live now, Edit button); **things to do** grouped as To approve / To fill in / Coming up, each with why it matters and a button to the right screen; quick actions with a line each; recent changes link to their screen.
+- **Photos & media:** counts at the top (placeholders still to replace, photos without permission, real photos, videos), a legend of what each kind means, filter buttons with counts, and on each card **"Used in"** links straight to the screen and item that uses it (`links.js`), a Permission box for real photos, and a plain note for placeholders and videos. Placeholder drawings stored as paths now count as placeholders, not photos.
+- Found while doing this: the I'm New, Sermons and Privacy pages have no Studio screen yet; "Used in" says so honestly ("not in the Studio yet").
+
 ### C1: live previews on every screen (2026-12-03)
 - After Dennis approved the Home example, every screen that edits the website got the **slim live sketch** (`preview.js` + `sketches.js`): the whole branch page for a location (hidden sections striped with the reason, replacing the "what's showing" panel), the pillar panel + circle, the history "Y", the announcement card + pop-up / the update's page, the event card, the ministry card, the person's card + full story (with "waiting for approval"), the story card + page (with "no permission recorded"), the resource row, the About page, the Give page (the location you're editing is picked), and Settings (where the links and cookie question show). The part being edited glows; on phones the sketch folds away behind "Show".
 
